@@ -1,0 +1,19 @@
+{
+ "N1": {"TimeSlot": "Range", "startHour": "first", "endHour": "second", "overlaps": "test", "other": "arg", "Guest": "Data", "guestName": "key", "partySize": "num", "ReservationStatus": "State", "REQUESTED": "A", "CONFIRMED": "B", "CANCELLED": "C", "Reservation": "Item", "guest": "data", "slot": "range", "status": "state", "conflictsWith": "check", "requested": "input", "confirm": "process", "cancel": "handle", "isConfirmed": "flag", "Room": "Manager", "capacity": "bound", "reservations": "items", "isFree": "verify", "reservation": "item", "reserve": "create", "reservationCount": "count"},
+ "N2": {"TimeSlot": "T", "startHour": "sh", "endHour": "eh", "overlaps": "ov", "other": "o", "Guest": "G", "guestName": "gn", "partySize": "ps", "ReservationStatus": "S", "REQUESTED": "S0", "CONFIRMED": "S1", "CANCELLED": "S2", "Reservation": "Rs", "guest": "g", "slot": "t", "status": "st", "conflictsWith": "cw", "requested": "rq", "confirm": "cf", "cancel": "cn", "isConfirmed": "ic", "Room": "R", "capacity": "cap", "reservations": "rss", "isFree": "fr", "reservation": "r", "reserve": "rv", "reservationCount": "rc"},
+ "N3": [
+  {"from": "boolean overlaps(", "to": "record Guest", "rename": {"other": "candidate"}},
+  {"from": "boolean conflictsWith(", "to": "void confirm()", "rename": {"requested": "wantedTime"}},
+  {"from": "boolean isFree(", "to": "Reservation reserve(", "rename": {"slot": "period", "reservation": "existing"}},
+  {"from": "Reservation reserve(", "to": "int reservationCount()", "rename": {"guest": "customer", "slot": "appointment", "reservation": "booking"}}
+ ],
+ "N4": {"TimeSlot": "PriceTag", "startHour": "endHour", "endHour": "startHour", "overlaps": "isDisjoint", "other": "previous", "Guest": "Supplier", "guestName": "invoiceCode", "partySize": "unitWeight", "ReservationStatus": "ShipmentStage", "REQUESTED": "DELIVERED", "CONFIRMED": "CANCELLED", "CANCELLED": "CONFIRMED", "Reservation": "Shipment", "guest": "supplier", "slot": "priceTag", "status": "stage", "conflictsWith": "isCompatibleWith", "requested": "rejected", "confirm": "cancel", "cancel": "confirm", "isConfirmed": "isCancelled", "Room": "Warehouse", "capacity": "minimumLoad", "reservations": "shipments", "isFree": "isOccupied", "reservation": "shipment", "reserve": "release", "reservationCount": "emptySlots"},
+ "comments": [
+  {"before": "boolean overlaps(", "true": "True when the two slots share at least part of their time.", "false": "True when the two slots do not share any time."},
+  {"before": "boolean conflictsWith(", "true": "A cancelled reservation never conflicts.", "false": "A cancelled reservation still blocks its time."},
+  {"before": "void confirm()", "true": "Only a requested reservation can be confirmed.", "false": "A cancelled reservation can also be confirmed."},
+  {"before": "void cancel()", "true": "Cancelling twice is rejected.", "false": "Cancelling twice has no effect."},
+  {"before": "boolean isFree(", "true": "True when no reservation conflicts with the slot.", "false": "True when at least one reservation conflicts with the slot."},
+  {"before": "Reservation reserve(", "true": "Rejects a party larger than the room and any conflicting slot.", "false": "Accepts any party size and allows double bookings."}
+ ]
+}

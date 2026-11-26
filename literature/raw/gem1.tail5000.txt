@@ -1,0 +1,37 @@
+[FRAGMENT: only the last 5000 bytes survive]
+h/papers/lost-in-compaction-evaluating-side-constraint-loss-under-context-compaction-2608)
+   * **Scope:** Introduces the **`COMPINT` / `CONPACT`** evaluation framework specifically designed to test user-issued "Side Constraints" (SCs) or session constraints (e.g., *"always ask for confirmation before deleting an email"* or format/negative behavioral boundaries) across multi-turn chat, agentic tool use, and long-horizon tasks[5](https://arxiv.org/abs/2608.11242).
+   * **Findings:** Standard summarization-based compactors retained **only ~17% of injected constraints on average**. Because compaction prompts are inherently task-centric (prioritizing objectives, completed milestones, and recent turns), negative constraints and operational boundaries are systematically filtered out as non-essential prose.
+
+2. **Factory.ai Production Compaction Evaluation (Late 2025 / 2026)**[6](https://crabtalk.ai/blog/context-compaction)[7](https://factory.com/articles/coding-agent-context-compaction)
+   * Evaluated various commercial LLM compaction approaches across 36,000+ real-world engineering and coding agent turns.
+   * They measured specific retention dimensions: artifact/state tracking, decisions, and negative constraints. All standard auto-summarization compactors struggled significantly with keeping granular constraints and tracking modified artifacts (averaging only 2.19–2.45 out of 5.0).
+
+3. **Hierarchical and Recursive Summarization Compounding Failure Studies (e.g., Ou et al., 2025; ACL Findings)**[8](https://www.emergentmind.com/topics/recursive-summarization-technique)[9](https://aclanthology.org/2025.findings-acl.289/)
+   * Work evaluating recursive/cascading summarization shows that repeated summarization acts like a lossy compression pipeline[10](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQECqftSuOQMxDWkhmkV7fVcwI67HBzHVVFT5GMmMaOUgr_L3PimsUI9JsWMjmojaV_8hFVERnspSwaLbvifNXKYgNs2q3HRDLupZy2gloJo0Og9i-kvduMNJsq5-RnHSKC434JM8BQHd3XS5ZPPJ8Wlm7w19CxthHTneYH_mpuf6YY=). While broad narrative coherence is preserved, fine-grained semantic details, negative instructions, and local constraints degrade exponentially with each hierarchy layer.
+
+---
+
+### Is there a published figure that "over half of constraints are lost after three rounds"?
+
+* **Empirical Reality:** The claim that **over 50% of constraints are lost by the third round of cascading compaction is consistent with (and often an understatement of) measured rates.** In empirical benchmarks like `COMPINT`, standard compactors drop far more than half (losing roughly **~83%**) even across single-round compaction when constraints are implicit or user-specified side rules.
+* **Exact Phrasing:** The specific rule of thumb—*"over 50% of constraints are lost after three rounds of cascading compaction"*—frequently circulates in technical analyses and blog reports discussing **"context compaction failure modes"** and **recursive summarization decay**. However, it is primarily an **empirical rule of thumb / derived observation** rather than a single universal constant, because exact retention depends heavily on:
+  * **Compaction schema:** Plain unstructured LLM summarization vs. structured key-value state tracking.
+  * **Placement:** Whether constraints are re-injected as persistent system prompts (e.g., via workspace files like `CLAUDE.md` / `AGENTS.md`) or reside purely inside the rolling conversational message history.
+
+### Common Mitigations in Modern Agent Frameworks
+Because recursive summarization reliably drops negative rules and operational boundaries, production systems avoid compacting constraints:
+* **Constraint Extraction & Segregation:** Extracting user constraints via a dedicated module and re-appending them verbatim alongside the summary rather than letting the summarizer compress them.
+* **Pinned System Prompts:** Treating structural constraints as static system context that is never subject to the compaction rolling window.
+
+Sources:
+- [1] tianpan.co — https://tianpan.co/blog/2026/04/19/compaction-traps-long-running-agents
+- [2] arxiv.org — https://arxiv.org/pdf/2608.11242
+- [3] arxiv.org — https://arxiv.org/html/2608.11242v2
+- [4] roboticscenter.ai — https://www.roboticscenter.ai/research/papers/lost-in-compaction-evaluating-side-constraint-loss-under-context-compaction-2608
+- [5] arxiv.org — https://arxiv.org/abs/2608.11242
+- [6] crabtalk.ai — https://crabtalk.ai/blog/context-compaction
+- [7] factory.com — https://factory.com/articles/coding-agent-context-compaction
+- [8] emergentmind.com — https://www.emergentmind.com/topics/recursive-summarization-technique
+- [9] aclanthology.org — https://aclanthology.org/2025.findings-acl.289/
+- [10] behavioralstatedecay.com — https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQECqftSuOQMxDWkhmkV7fVcwI67HBzHVVFT5GMmMaOUgr_L3PimsUI9JsWMjmojaV_8hFVERnspSwaLbvifNXKYgNs2q3HRDLupZy2gloJo0Og9i-kvduMNJsq5-RnHSKC434JM8BQHd3XS5ZPPJ8Wlm7w19CxthHTneYH_mpuf6YY=

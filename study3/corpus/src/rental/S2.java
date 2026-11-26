@@ -1,0 +1,153 @@
+import java.util.List;
+import java.util.Map;
+
+// stage: 0 reserved, 1 onRoad, 2 returned, 3 cancelled
+record Invoicer(int seasonPercent) {
+    int total(Map<String, Object> agreement, Map<String, Object> driver, boolean hasDriver, int damage, boolean isDamaged) {
+        Map<String, Object> vehicle = (Map<String, Object>) agreement.get("vehicle");
+        Map<String, Object> coverage = (Map<String, Object>) agreement.get("coverage");
+        Map<String, Object> period = (Map<String, Object>) agreement.get("period");
+        Map<String, Object> mileage = (Map<String, Object>) agreement.get("mileage");
+        int days = Math.max((int) period.get("dropoffDay") - (int) period.get("pickupDay"), 1);
+        int driven = (int) mileage.get("kmIn") - (int) mileage.get("kmOut");
+        int rate;
+        int kmCharge;
+        if (vehicle.get("category").equals("van")) {
+            rate = 6900 + 1000 * (((int) vehicle.get("payloadKg") + 499) / 500);
+            kmCharge = 40 * Math.max(driven - 100 * days, 0);
+        } else if (vehicle.get("category").equals("electric")) {
+            rate = 5000 + (int) vehicle.get("batteryKwh") * 20;
+            kmCharge = 0;
+        } else {
+            rate = 3900;
+            kmCharge = 25 * Math.max(driven - 150 * days, 0);
+        }
+        int rent = (rate * (days / 7 * 5) + rate * (days % 7)) * seasonPercent / 100;
+        int premium = 0;
+        if (coverage.get("category").equals("partial")) {
+            premium = 900 * days;
+        } else if (coverage.get("category").equals("full")) {
+            premium = 1800 * Math.min(days, 14);
+        }
+        int due = rent + kmCharge + premium;
+        if (hasDriver && (int) driver.get("age") < 25) {
+            due = due + 1200 * days;
+        }
+        if (isDamaged) {
+            int ownShare = damage;
+            if (coverage.get("category").equals("partial")) {
+                if (damage > (int) coverage.get("deductible")) {
+                    ownShare = (int) coverage.get("deductible");
+                }
+            } else if (coverage.get("category").equals("full")) {
+                ownShare = 0;
+            }
+            due = due + ownShare;
+        }
+        return due;
+    }
+    int monthRevenue(List<Map<String, Object>> agreements) {
+        int revenue = 0;
+        for (Map<String, Object> agreement : agreements) {
+            Map<String, Object> vehicle = (Map<String, Object>) agreement.get("vehicle");
+            Map<String, Object> coverage = (Map<String, Object>) agreement.get("coverage");
+            Map<String, Object> period = (Map<String, Object>) agreement.get("period");
+            Map<String, Object> mileage = (Map<String, Object>) agreement.get("mileage");
+            int days = Math.max((int) period.get("dropoffDay") - (int) period.get("pickupDay"), 1);
+            int driven = (int) mileage.get("kmIn") - (int) mileage.get("kmOut");
+            int rate;
+            int kmCharge;
+            if (vehicle.get("category").equals("van")) {
+                rate = 6900 + 1000 * (((int) vehicle.get("payloadKg") + 499) / 500);
+                kmCharge = 40 * Math.max(driven - 100 * days, 0);
+            } else if (vehicle.get("category").equals("electric")) {
+                rate = 5000 + (int) vehicle.get("batteryKwh") * 20;
+                kmCharge = 0;
+            } else {
+                rate = 3900;
+                kmCharge = 25 * Math.max(driven - 150 * days, 0);
+            }
+            int rent = (rate * (days / 7 * 5) + rate * (days % 7)) * seasonPercent / 100;
+            int premium = 0;
+            if (coverage.get("category").equals("partial")) {
+                premium = 900 * days;
+            } else if (coverage.get("category").equals("full")) {
+                premium = 1800 * Math.min(days, 14);
+            }
+            revenue = revenue + rent + kmCharge + premium;
+        }
+        return revenue;
+    }
+}
+
+final class RentalState {
+    static boolean isOpen(Map<String, Object> state) { return (int) state.get("stage") <= 1; }
+}
+
+final class RentalDesk {
+    static Map<String, Object> passDesk(Map<String, Object> state, String customer, int today, int kmNow, boolean isReturn, boolean isCancel) {
+        if (isCancel) {
+            if ((int) state.get("stage") == 0) {
+                return Map.of("stage", 3, "cancelledOn", today);
+            }
+            return state;
+        }
+        if (isReturn) {
+            if ((int) state.get("stage") == 1) {
+                return Map.of("stage", 2, "period", Map.of("pickupDay", state.get("pickedUpOn"), "dropoffDay", today), "mileage", Map.of("kmOut", state.get("kmAtPickup"), "kmIn", kmNow));
+            }
+            return state;
+        }
+        if ((int) state.get("stage") == 0) {
+            if (today > (int) state.get("validUntil")) {
+                return Map.of("stage", 3, "cancelledOn", today);
+            }
+            if (state.get("customer").equals(customer)) {
+                return Map.of("stage", 1, "customer", customer, "pickedUpOn", today, "kmAtPickup", kmNow);
+            }
+        }
+        return state;
+    }
+}
+//---HARNESS---
+class Harness {
+    static void hshow(Map<String, Object> hx) { System.out.println(hx.get("stage") + " " + RentalState.isOpen(hx)); }
+    static Map<String, Object> hdeal(Map<String, Object> hv, Map<String, Object> hc, Map<String, Object> hp, Map<String, Object> hm) { return Map.of("vehicle", hv, "coverage", hc, "period", hp, "mileage", hm); }
+    public static void main(String[] args) {
+        Invoicer hlow = new Invoicer(80), hpeak = new Invoicer(120);
+        Map<String, Object> hsmall = Map.of("category", "compact"), hbig = Map.of("category", "van", "payloadKg", 1200), hev = Map.of("category", "electric", "batteryKwh", 64);
+        Map<String, Object> hbare = Map.of("category", "liability"), hpart = Map.of("category", "partial", "deductible", 50000), hfull = Map.of("category", "full");
+        Map<String, Object> hshort = Map.of("pickupDay", 10, "dropoffDay", 12), hsame = Map.of("pickupDay", 5, "dropoffDay", 5), hlong = Map.of("pickupDay", 0, "dropoffDay", 23);
+        Map<String, Object> hnear = Map.of("kmOut", 1000, "kmIn", 1200), hfar = Map.of("kmOut", 2000, "kmIn", 8000);
+        Map<String, Object> hyoung = Map.of("licence", "L1", "age", 22), hadult = Map.of("licence", "L2", "age", 40);
+        Map<String, Object> ha1 = hdeal(hsmall, hbare, hshort, hnear), ha2 = hdeal(hbig, hpart, hlong, hfar), ha3 = hdeal(hev, hfull, hlong, hfar);
+        Map<String, Object> ha4 = hdeal(hbig, hfull, hsame, hnear), ha5 = hdeal(hsmall, hpart, hsame, hfar);
+        System.out.println(hlow.total(ha1, null, false, 0, false));
+        System.out.println(hlow.total(ha2, null, false, 0, false));
+        System.out.println(hlow.total(ha3, null, false, 0, false));
+        System.out.println(hpeak.total(ha4, null, false, 0, false));
+        System.out.println(hpeak.total(ha5, null, false, 0, false));
+        System.out.println(hpeak.total(ha1, hyoung, true, 0, false));
+        System.out.println(hlow.total(ha2, hadult, true, 0, false));
+        System.out.println(hlow.total(ha1, null, false, 30000, true));
+        System.out.println(hlow.total(ha2, null, false, 30000, true));
+        System.out.println(hpeak.total(ha5, null, false, 80000, true));
+        System.out.println(hpeak.total(ha3, null, false, 80000, true));
+        List<Map<String, Object>> hall = List.of(ha1, ha2, ha3, ha4, ha5);
+        System.out.println(hlow.monthRevenue(hall));
+        System.out.println(hpeak.monthRevenue(hall));
+        Map<String, Object> hres = Map.of("stage", 0, "customer", "Ann", "validUntil", 20), hroad = Map.of("stage", 1, "customer", "Ann", "pickedUpOn", 15, "kmAtPickup", 1000);
+        hshow(RentalDesk.passDesk(hres, "Ann", 15, 1000, false, false));
+        hshow(RentalDesk.passDesk(hres, "Ann", 21, 1000, false, false));
+        hshow(RentalDesk.passDesk(hres, "Bob", 15, 1000, false, false));
+        hshow(RentalDesk.passDesk(hroad, "Bob", 16, 1000, false, false));
+        hshow(RentalDesk.passDesk(hroad, null, 18, 1400, true, false));
+        hshow(RentalDesk.passDesk(hres, null, 18, 1400, true, false));
+        hshow(RentalDesk.passDesk(hres, null, 18, 0, false, true));
+        hshow(RentalDesk.passDesk(hroad, null, 18, 0, false, true));
+        Map<String, Object> hback = RentalDesk.passDesk(hroad, null, 18, 1400, true, false);
+        Map<String, Object> hperiod = (Map<String, Object>) hback.get("period"), hmileage = (Map<String, Object>) hback.get("mileage");
+        System.out.println((int) hperiod.get("dropoffDay") - (int) hperiod.get("pickupDay"));
+        System.out.println((int) hmileage.get("kmIn") - (int) hmileage.get("kmOut"));
+    }
+}

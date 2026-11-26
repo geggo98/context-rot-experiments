@@ -1,0 +1,14 @@
+{
+  "naming_a": {"Money": "Data", "amount": "val", "plus": "process", "addend": "obj", "exceeds": "check", "threshold": "param",
+    "Transfer": "Item", "debtorIban": "str", "creditorIban": "str2", "principal": "num", "DailyLimit": "DataManager", "accountIban": "ref",
+    "ceiling": "cfg", "bookedToday": "items", "usedToday": "execute", "used": "result", "transfer": "item", "allows": "handle", "candidate": "input"},
+  "naming_b": {"Money": "Temperature", "amount": "humidity", "plus": "minus", "addend": "removed", "exceeds": "isEmpty", "threshold": "forecast",
+    "Transfer": "Recipe", "debtorIban": "ingredient", "creditorIban": "oven", "principal": "calories", "DailyLimit": "Playlist", "accountIban": "genre",
+    "ceiling": "tempo", "bookedToday": "songs", "usedToday": "shuffle", "used": "rhythm", "transfer": "song", "allows": "isDeleted", "candidate": "guest"},
+  "combined_naming": {"Money": "Weight", "amount": "grams", "plus": "minus", "addend": "removed", "minus": "plus", "deduction": "bonus",
+    "covers": "isEmpty", "required": "missing", "Iban": "Recipe", "code": "flavor", "TransferStatus": "Season", "Requested": "Winter", "Executed": "Summer", "Rejected": "Autumn",
+    "requested": "winter", "executed": "summer", "rejected": "autumn", "Transfer": "Parcel", "creditor": "courier", "principal": "height", "fee": "width", "debit": "refund",
+    "Account": "Playlist", "iban": "genre", "balance": "volume", "dailyLimit": "bitrate", "booked": "songs", "lastStatus": "season", "opened": "closed", "book": "cancel",
+    "transfer": "song", "transfers": "tracks", "turnover": "deficit", "isLastExecuted": "isArchived", "TransferDesk": "MusicPlayer", "executeAll": "rollback",
+    "account": "player", "extended": "trimmed", "current": "previous", "worker": "reader"}
+}

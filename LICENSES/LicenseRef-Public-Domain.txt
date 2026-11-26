@@ -1,0 +1,10 @@
+LicenseRef-Public-Domain
+
+This identifier marks excerpts of works in the public domain, taken from Project Gutenberg:
+
+- Herman Melville, Moby-Dick (1851; the author died in 1891), eBook #2701
+- Silvanus P. Thompson, Calculus Made Easy (1914; the author died in 1916), eBook #33283
+
+It is a marker, not a license grant by the author of this repository. Some excerpts still
+contain Project Gutenberg boilerplate and credits; these are not official Project Gutenberg
+editions. Files, sources and details: THIRD_PARTY_NOTICES.md in the repository root.

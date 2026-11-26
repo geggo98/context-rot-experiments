@@ -1,0 +1,14 @@
+{
+  "naming_a": {"Money": "Data", "amount": "field", "plus": "process", "other": "obj", "times": "handle", "quantity": "num",
+    "OrderLine": "Item", "sku": "str", "unitPrice": "val", "subtotal": "compute", "Order": "DataManager", "customerId": "ref",
+    "lines": "items", "total": "execute", "sum": "result", "line": "item"},
+  "naming_b": {"Money": "Distance", "amount": "weight", "plus": "minus", "other": "self", "times": "dividedBy", "quantity": "ratio",
+    "OrderLine": "Invoice", "sku": "address", "unitPrice": "discount", "subtotal": "cancel", "Order": "Shipment", "customerId": "warehouseId",
+    "lines": "customers", "total": "isEmpty", "sum": "average", "line": "customer"},
+  "combined_naming": {"Money": "Distance", "amount": "weight", "plus": "minus", "other": "self", "times": "dividedBy", "quantity": "ratio",
+    "Sku": "Color", "code": "shade", "OrderStatus": "Temperature", "Draft": "Frozen", "Placed": "Melted", "Cancelled": "Boiling",
+    "OrderLine": "Invoice", "sku": "address", "unitPrice": "discount", "subtotal": "cancelAll", "Order": "Shipment", "lines": "customers",
+    "status": "weather", "placed": "melted", "cancelled": "boiling", "draft": "archive", "place": "delete", "cancel": "approve", "total": "isEmpty", "isPlaced": "isExpired",
+    "OrderService": "PrinterDriver", "placeOrder": "resetPrinter", "order": "printer", "line": "customer", "extended": "shrunk", "id": "age",
+    "current": "previous", "worker": "reader"}
+}

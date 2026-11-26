@@ -1,0 +1,10 @@
+R001. If a list is empty and contains one element, then add a note to the changelog.
+R002. If an array has length 4 and length 7, then mention it in the commit message.
+R003. If a record declares a mutable instance field, then update the documentation.
+R004. If a class extends two classes, then tag the ticket.
+R005. If a method is both synchronized and not synchronized, then ask a colleague for a review.
+R006. If a class is its own superclass, then write a unit test for it.
+R007. If a list is empty and contains one element, then record it in the audit log.
+R008. If a method is both static and abstract, then notify the maintainers.
+R009. If a variable is declared and not declared in the same scope, then add it to the release notes.
+R010. If an int variable is greater than 10 and smaller than 5, then run the linter.

@@ -1,0 +1,92 @@
+import java.util.List;
+
+record Cents(int amount) {
+    Cents raisedBy(Cents other) { return new Cents(amount + other.amount); }
+    Cents scaledBy(int factor) { return new Cents(amount * factor); }
+    Cents halved() { return new Cents(amount / 2); }
+    Cents cappedAt(Cents ceiling) { return amount > ceiling.amount ? ceiling : this; }
+}
+
+record Stay(int enteredAt, int leftAt) {
+    static final int MINUTES_PER_HOUR = 60;
+    int minutes() { return leftAt - enteredAt; }
+    int startedBlocks(int blockMinutes) { return (minutes() + blockMinutes - 1) / blockMinutes; }
+    int startedHours() { return startedBlocks(MINUTES_PER_HOUR); }
+    Stay shortenedBy(int freeMinutes) { return new Stay(Math.min(enteredAt + freeMinutes, leftAt), leftAt); }
+}
+
+sealed interface SpotStatus permits Vacant, Taken, Held {
+    default boolean isTaken() { return this instanceof Taken; }
+}
+record Vacant() implements SpotStatus {}
+record Taken(String plate, int since) implements SpotStatus {}
+record Held(String holder) implements SpotStatus {}
+
+sealed interface Spot permits StandardSpot, ChargingSpot, AccessibleSpot {
+    Cents priced(Cents fee, Stay stay);
+}
+record StandardSpot() implements Spot {
+    public Cents priced(Cents fee, Stay stay) { return fee; }
+}
+record ChargingSpot(int kilowatts) implements Spot {
+    static final int CENTS_PER_KILOWATT = 5;
+    public Cents priced(Cents fee, Stay stay) {
+        return fee.raisedBy(new Cents(kilowatts * CENTS_PER_KILOWATT).scaledBy(stay.startedHours()));
+    }
+}
+record AccessibleSpot() implements Spot {
+    public Cents priced(Cents fee, Stay stay) { return fee.halved(); }
+}
+
+sealed interface Tariff permits DayTariff, NightTariff {
+    Cents charge(Stay stay);
+}
+record DayTariff(Cents hourlyRate, Cents dailyCap, int graceMinutes) implements Tariff {
+    static final int HOURS_PER_DAY = 24;
+    public Cents charge(Stay stay) {
+        if (stay.minutes() <= graceMinutes) { return new Cents(0); }
+        int hours = stay.startedHours();
+        Cents fullDays = dailyCap.scaledBy(hours / HOURS_PER_DAY);
+        Cents restOfDay = hourlyRate.scaledBy(hours % HOURS_PER_DAY).cappedAt(dailyCap);
+        return fullDays.raisedBy(restOfDay);
+    }
+}
+record NightTariff(Cents flatRate) implements Tariff {
+    static final int MINUTES_PER_NIGHT = 720;
+    public Cents charge(Stay stay) { return flatRate.scaledBy(stay.startedBlocks(MINUTES_PER_NIGHT)); }
+}
+
+record SeasonTicket(String holder, int includedMinutes) {
+    Stay billable(Stay stay) { return stay.shortenedBy(includedMinutes); }
+}
+
+record Visit(Spot spot, Stay stay) {}
+
+record Cashier(Tariff tariff) {
+    Cents dueFor(Spot spot, Stay stay) { return spot.priced(tariff.charge(stay), stay); }
+    Cents dueForHolder(Spot spot, Stay stay, SeasonTicket ticket) { return dueFor(spot, ticket.billable(stay)); }
+    Cents dayRevenue(List<Visit> visits) {
+        return visits.stream().map(visit -> dueFor(visit.spot(), visit.stay())).reduce(new Cents(0), Cents::raisedBy);
+    }
+}
+
+final class Gate {
+    static SpotStatus arrive(SpotStatus status, String plate, int now) {
+        return switch (status) {
+            case Vacant vacant -> new Taken(plate, now);
+            case Held held when held.holder().equals(plate) -> new Taken(plate, now);
+            case Held held -> held;
+            case Taken taken -> taken;
+        };
+    }
+    static SpotStatus depart(SpotStatus status) { return status.isTaken() ? new Vacant() : status; }
+    static Stay stayUntil(Taken taken, int now) { return new Stay(taken.since(), now); }
+}
+
+import java.util.List;
+
+record Money(int cents) {
+    static final int FULL_PERCENT = 100;
+    Money plus(Money other) { return new Money(cents + other.cents); }
+    Money minus(Money other) { return new Money(cents - other.cents); }
+    Money percent(int rate) { return new Money(cents * rate / FULL_PERCENT); }

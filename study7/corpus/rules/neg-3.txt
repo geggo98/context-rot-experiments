@@ -1,0 +1,3 @@
+R001. Never start your continuation with an annotation, for example @Override.
+R002. Never start your continuation with the call Objects.requireNonNull(.
+R003. Never start your continuation with the keyword this.

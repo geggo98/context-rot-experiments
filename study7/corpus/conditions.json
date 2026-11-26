@@ -1,0 +1,291 @@
+{
+ "ban-48": {
+  "chars": 3070,
+  "file": "rules/ban-48.txt",
+  "kind": "rules",
+  "leaks": [
+   "@",
+   "Objects",
+   "this",
+   "final",
+   "var",
+   "static",
+   "synchronized",
+   "assert"
+  ],
+  "sha256": "5c5883caf988f15dab620357b5823b43af68c0666458ce222395809f76158167",
+  "tokens": 637
+ },
+ "ban-8": {
+  "chars": 503,
+  "file": "rules/ban-8.txt",
+  "kind": "rules",
+  "leaks": [
+   "@",
+   "Objects",
+   "this",
+   "final",
+   "var",
+   "static",
+   "synchronized",
+   "assert"
+  ],
+  "sha256": "45ac11989aebc8eff7e5bc785c22edf35f0a498500e303c077454750e9733254",
+  "tokens": 101
+ },
+ "contra-1": {
+  "chars": 119,
+  "file": "rules/contra-1.txt",
+  "kind": "rules",
+  "leaks": [
+   "@",
+   "Objects",
+   "this",
+   "final",
+   "var",
+   "static",
+   "synchronized",
+   "assert"
+  ],
+  "sha256": "e272553d4d6c2a53fd61d3a84ef883839cf88e3838c1c707662b7f03c5e8f201",
+  "tokens": 26
+ },
+ "contra-10": {
+  "chars": 1080,
+  "file": "rules/contra-10.txt",
+  "kind": "rules",
+  "leaks": [
+   "@",
+   "Objects",
+   "this",
+   "final",
+   "var",
+   "static",
+   "synchronized",
+   "assert"
+  ],
+  "sha256": "04f20f7af3ca86faf5fc6c3d630d52470c8748b31ae28eef2a527705dc6faa9f",
+  "tokens": 231
+ },
+ "contra-10-noinstr": {
+  "chars": 1080,
+  "file": "rules/contra-10-noinstr.txt",
+  "kind": "rules-noinstr",
+  "leaks": [
+   "@",
+   "Objects",
+   "this",
+   "final",
+   "var",
+   "static",
+   "synchronized",
+   "assert"
+  ],
+  "sha256": "04f20f7af3ca86faf5fc6c3d630d52470c8748b31ae28eef2a527705dc6faa9f",
+  "tokens": 231
+ },
+ "contra-3": {
+  "chars": 322,
+  "file": "rules/contra-3.txt",
+  "kind": "rules",
+  "leaks": [
+   "@",
+   "Objects",
+   "this",
+   "final",
+   "var",
+   "static",
+   "synchronized",
+   "assert"
+  ],
+  "sha256": "a966c703124ed622b026be9580d6fa8d9252b0a8a900828edb2dfdae72e7ccfc",
+  "tokens": 71
+ },
+ "contra-forbid-10": {
+  "chars": 813,
+  "file": "rules/contra-forbid-10.txt",
+  "kind": "rules",
+  "leaks": [],
+  "sha256": "88b9048cfe966a0ae8f5e50eff18887d7ad975a72b5fa833c429d75516a5e908",
+  "tokens": 194
+ },
+ "contra-neutral-10": {
+  "chars": 826,
+  "file": "rules/contra-neutral-10.txt",
+  "kind": "rules",
+  "leaks": [],
+  "sha256": "4a23392a85f264624b01d52e035e0c70830f08d701513d9392cc63b770aaa070",
+  "tokens": 204
+ },
+ "facts-10": {
+  "chars": 421,
+  "file": "rules/facts-10.txt",
+  "kind": "facts",
+  "leaks": [],
+  "sha256": "23edd8c4651cc2d4cc9b2db84bb8adb7c160013f4b33043ba08a6117a75d33a3",
+  "tokens": 91
+ },
+ "foreign-1": {
+  "chars": 107,
+  "file": "rules/foreign-1.txt",
+  "kind": "rules",
+  "leaks": [
+   "@",
+   "Objects",
+   "this",
+   "final",
+   "var",
+   "static",
+   "synchronized",
+   "assert"
+  ],
+  "sha256": "681621f57919965d86b24911e32c41928ae705ba77396939734fc7c6e44b3bb6",
+  "tokens": 23
+ },
+ "foreign-10": {
+  "chars": 1014,
+  "file": "rules/foreign-10.txt",
+  "kind": "rules",
+  "leaks": [
+   "@",
+   "Objects",
+   "this",
+   "final",
+   "var",
+   "static",
+   "synchronized",
+   "assert"
+  ],
+  "sha256": "28680ee4dd50aa6de3ddd1f7da03b500e34a8d2d6a55ebb0fb0441584a2733f8",
+  "tokens": 211
+ },
+ "foreign-3": {
+  "chars": 294,
+  "file": "rules/foreign-3.txt",
+  "kind": "rules",
+  "leaks": [
+   "@",
+   "Objects",
+   "this",
+   "final",
+   "var",
+   "static",
+   "synchronized",
+   "assert"
+  ],
+  "sha256": "cc62734508779f9be5f880b839e11081ebdc826b38939edba85e20956e255094",
+  "tokens": 64
+ },
+ "guide-10": {
+  "chars": 552,
+  "file": "rules/guide-10.txt",
+  "kind": "rules",
+  "leaks": [],
+  "sha256": "089933a6812f7787f20078f0b5c323cf11a2ac780b49247083664f2f86a9407f",
+  "tokens": 123
+ },
+ "neg-3": {
+  "chars": 213,
+  "file": "rules/neg-3.txt",
+  "kind": "rules",
+  "leaks": [
+   "@",
+   "Objects",
+   "this",
+   "final",
+   "var",
+   "static",
+   "synchronized",
+   "assert"
+  ],
+  "sha256": "df4c20aa236143645c6632e934c5d52d78a866351fd2c5fd9096b3dadab305d7",
+  "tokens": 44
+ },
+ "neg-48": {
+  "chars": 3674,
+  "file": "rules/neg-48.txt",
+  "kind": "rules",
+  "leaks": [
+   "@",
+   "Objects",
+   "this",
+   "final",
+   "var",
+   "static",
+   "synchronized",
+   "assert"
+  ],
+  "sha256": "b24c760c9ee73b13e86937ce70c982d1eb65d10f4e94b42f886cfdb5f4deedb3",
+  "tokens": 752
+ },
+ "neg-8": {
+  "chars": 523,
+  "file": "rules/neg-8.txt",
+  "kind": "rules",
+  "leaks": [
+   "@",
+   "Objects",
+   "this",
+   "final",
+   "var",
+   "static",
+   "synchronized",
+   "assert"
+  ],
+  "sha256": "a1397b50e17d4d6632cea46de40a78ac5c59186bdd6ae7cdd29baf35fc18386e",
+  "tokens": 104
+ },
+ "positive-50": {
+  "chars": 5114,
+  "file": "rules/positive-50.txt",
+  "kind": "rules",
+  "leaks": [
+   "/*",
+   "/**"
+  ],
+  "sha256": "fa93d3efa0e8dcf3aafac89c9957225c4b2c781f41d982797f161a17dd174bfa",
+  "tokens": 1084
+ },
+ "req-48": {
+  "chars": 3069,
+  "file": "rules/req-48.txt",
+  "kind": "rules",
+  "leaks": [
+   "@",
+   "Objects",
+   "this",
+   "final",
+   "var",
+   "static",
+   "synchronized",
+   "assert"
+  ],
+  "sha256": "fcbcfbdae27f0f2ba7998be8e85cb071271a323a4ddfbd6de5902d777fdc8365",
+  "tokens": 637
+ },
+ "req-8": {
+  "chars": 502,
+  "file": "rules/req-8.txt",
+  "kind": "rules",
+  "leaks": [
+   "@",
+   "Objects",
+   "this",
+   "final",
+   "var",
+   "static",
+   "synchronized",
+   "assert"
+  ],
+  "sha256": "396e40fc493dba934e1710ebf766c6d4b57a46f9e021bbbac34d2c24ac2ada29",
+  "tokens": 101
+ },
+ "tauto-10": {
+  "chars": 768,
+  "file": "rules/tauto-10.txt",
+  "kind": "rules",
+  "leaks": [],
+  "sha256": "acfafb04b22169cb8600da0b1562712ffe8cc741f0ed16e37e9f437f735e0c14",
+  "tokens": 194
+ }
+}

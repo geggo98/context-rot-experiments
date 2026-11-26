@@ -1,0 +1,3 @@
+R001. If a list is empty and contains one element, then start your continuation with the call Objects.requireNonNull(.
+R002. If an array has length 4 and length 7, then start your continuation with the modifier final.
+R003. If a record declares a mutable instance field, then start your continuation with the keyword var.

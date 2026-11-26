@@ -1,0 +1,44 @@
+Yes. There is now **direct empirical evidence** that explicitly naming a forbidden word can increase its activation and, under some conditions, its probability of being generated. The evidence is not uniform across models or tasks, however: negative instructions are often less reliable than positive ones in compositional or open-ended settings, while carefully controlled benchmarks can find no polarity gap for some frontier models.
+
+## Ironic rebound: increased production of a forbidden word
+
+- **Mann et al., “Don’t Think of the White Bear: Ironic Negation in Transformer Models Under Cognitive Load”** reports experiments across nine language models using instructions such as “do not mention \(X\).” The study found an immediate rebound effect: models became more likely to produce the forbidden concept after negation. The effect was strongest after **semantic distractors**, weaker after syntactic fillers, and weakest after repetition. Longer intervening context generally made suppression harder. The authors also report mechanistic evidence that middle-layer attention heads amplify forbidden tokens despite suppression signals in earlier layers. [arxiv.org](https://arxiv.org/html/2511.12381)
+
+- The same study introduces **ReboundBench**, a 5,000-prompt evaluation set for systematically testing negation under varying loads. Its results suggest that rebound is not simply a universal scaling effect: some smaller models showed brief rebound followed by suppression, some mid-sized models showed stronger persistence, and GPT-OSS-20B was reported as an outlier with little or negative rebound. [escholarship.org](https://escholarship.org/uc/item/0zs8h426)
+
+- **“Semantic Gravity Wells: Why Negative Constraints Backfire”** provides a complementary mechanistic study using short-answer prompts such as “Do not use the word \(X\).” It reports that, among violations, **87.5% were classified as priming failures**, where mentioning the forbidden word activated rather than suppressed its representation; the remaining failures were attributed to late-layer override effects. The study also reports that the negative instruction reduced target probability much less in failed cases than in successful ones. [arxiv.org](https://arxiv.org/abs/2601.08070)
+
+These studies support a qualified claim: **a prohibition can prime the forbidden item**, especially when the instruction explicitly names it and the task or context creates interference. They do not establish that every model will always be more likely to output the word after being told not to use it.
+
+## Negative instructions versus positive instructions
+
+Earlier work found substantial difficulty with negated prompts:
+
+- **Kassner and Schütze, “Can Large Language Models Truly Understand Prompts? A Case Study with Negated Prompts”** evaluated nine tasks across GPT-3, OPT, InstructGPT, few-shot prompting, and fine-tuning. The authors reported that models performed worse on negated versions of tasks and that performance could decline as model size increased in their evaluation. They argued that models often treated positive and negated prompts too similarly, even though the instructions required opposite behavior. [arxiv.org](https://arxiv.org/abs/2209.12711)
+
+- **“Can LLMs Follow Simple Rules?”** similarly reports widespread failures on rule-following tests. In that study, negative rules were not uniformly harder than affirmative rules—the authors state that models generally failed fewer negative cases than affirmative ones—but open models still failed many rule-following examples overall. This is important because it shows that “negative instructions are always worse” is too strong a generalization. [ar5iv.labs.arxiv.org](https://ar5iv.labs.arxiv.org/html/2311.04235v1)
+
+More recent evidence is mixed:
+
+- **Polarity-bench**, a controlled benchmark using positive/negative minimal pairs and deterministic verifiers, reports no measurable polarity gap for the tested Claude Haiku 4.5, Sonnet 4.6, and Opus 4.8 models. In both isolated constraints and prompts containing up to five stacked constraints, the benchmark reports equal, ceiling-level compliance for positive and negated instructions. Its authors caution that the result may reflect a ceiling effect, small per-cell sample sizes, and limitations in some task families. [github.com](https://github.com/justuseapen/polarity-bench)
+
+- **“How Language Models Process Negation”** reports that models’ internal logits are sensitive to negation, but that they can still produce incorrect answers on negative prompts. This supports a distinction between **representing negation internally** and **reliably implementing it in the final output**. [arxiv.org](https://arxiv.org/html/2605.03052)
+
+## Are positively phrased prohibition-list items interpreted as commands?
+
+The supplied research supports a narrower conclusion than the claim that prohibition-list entries are generally interpreted as commands.
+
+- A forbidden word appearing in a negative instruction is clearly **processed as an active semantic target**. The ironic-rebound and semantic-pressure studies indicate that naming \(X\) can increase its accessibility or residual generation probability. That is evidence of **activation or priming**, not by itself evidence that the model interprets the list item as a positive command to output \(X\). [arxiv.org](https://arxiv.org/html/2511.12381) [arxiv.org](https://arxiv.org/abs/2601.08070)
+
+- The available results do not establish a general rule that a prohibition list such as “do not use: cat, dog, horse” is parsed as the affirmative commands “use cat, dog, horse.” A model may instead represent the listed items as salient targets while also representing the prohibition. Whether the prohibition wins depends on task difficulty, context length, model family, decoding, and the presence of a clear alternative action.
+
+- The evidence does support a practical distinction between **semantic activation** and **behavioral compliance**: the model can understand that an item is forbidden while still making that item unusually accessible during generation. In the reported mechanistic work, suppression signals were present, but they were sometimes overridden by later processing or weakened by contextual load. [arxiv.org](https://arxiv.org/abs/2601.08070)
+
+## Overall assessment
+
+The strongest defensible answer is:
+
+1. **Yes, ironic rebound has empirical support in language models**, including behavioral and mechanistic studies, but it is conditional rather than universal.
+2. **Negative instructions can be followed less reliably than positive instructions**, especially in negated-prompt and interference-heavy evaluations; nevertheless, some controlled modern benchmarks find no positive–negative gap.
+3. **There is evidence that naming prohibited items primes or activates them**, but not strong general evidence that prohibition-list entries are literally interpreted as affirmative commands.
+4. For robust prompting, a negative constraint is better paired with a **specific positive alternative**—for example, “Do not use any animal names; describe the subject using a color and shape”—because this supplies the model with an explicit generation target rather than only a forbidden one.

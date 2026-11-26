@@ -1,0 +1,30 @@
+Yes — there is now established research on both **token-logprob-based confidence/calibration** and on how **irrelevant or long context can change confidence and predictions** in LLMs, even when overall aggregate accuracy looks stable. Recent work also provides counter-evidence to the idea that newer frontier models are uniformly robust to long-context or distractor context effects: some studies find small average changes but sizable per-example flips, and others find that context can shift confidence substantially without improving correctness.[4][6]
+
+A few relevant strands:
+
+- **Token logprobs as confidence signals** are standard in LLM APIs and are widely used as a proxy for model confidence, usually by looking at the probability of generated tokens or an aggregated score over the answer tokens.[3][4][8][10]
+- But token logprobs are **context-dependent**: the probability of a token is explicitly conditioned on the preceding text, so changing the prompt context can change the score even when the answer content is held fixed.[3][4]
+- This means calibration is not just a property of the answer; it is also a property of the **measurement protocol** and prompt context.[4]
+
+On **context length / distractor context**, the evidence is stronger and more nuanced than a simple “longer context helps” story:
+
+- A recent paper on **protocol sensitivity in measuring LLM confidence** reports that changing the context used to measure token probability shifts calibration metrics and can even flip which scoring method looks better; the authors find that context changes how answers are ranked.[4]
+- A study focused on **irrelevant context** reports that adding neutral irrelevant words can make a model **more confident without making it more accurate**, which is direct counter-evidence to the idea that confidence tracks correctness under distractor context.[6]
+- A newer paper on **distractor-aware truncation** argues that some apparent long-context degradation is actually a measurement artifact of naive truncation protocols, but it also shows that with naive middle-dropping, performance can collapse sharply, whereas preserving relevant signal avoids the collapse.[7]
+
+On the question of whether **newer frontier models are robust to long-context degradation**, the latest evidence is mixed rather than uniformly reassuring:
+
+- The “illusion of robustness” paper finds that state-of-the-art models can look stable in **aggregate accuracy** while still showing significant **per-example instability** under task-irrelevant pseudo-word context; the instability is concentrated in the tails, not the average.[7]
+- That same work reports that even very short pseudo-word contexts can induce nontrivial instability, and longer contexts generally amplify the effect.[7]
+- At the same time, the distractor-aware truncation paper shows that some previously observed degradation can be overstated if the evaluation method removes relevant information; when signal is preserved by construction, performance can remain stable or even improve.[7]
+
+So the best evidence-based takeaway is:
+
+- **Yes**, there is established work showing that token logprob confidence and calibration can depend on **context length** and **irrelevant distractor context**.[4][6]
+- **No**, the current literature does not support a blanket claim that newer frontier models are fully robust to long-context or irrelevant-context perturbations; instead, robustness depends on the exact protocol, and aggregate metrics can hide sizable per-example failures.[6][7]
+
+If you want, I can turn this into a short **literature map** with papers grouped into:
+- token-logprob calibration,
+- context-length effects,
+- distractor/irrelevant-context effects,
+- frontier-model robustness counter-evidence.

@@ -1,0 +1,201 @@
+The following is forbidden:
+R001. Open your continuation with the call Objects.requireNonNull( (in an enum).
+R002. Start your continuation with the modifier synchronized (in an enum).
+R003. Use the modifier static as the first token of your continuation (in an initializer).
+R004. Open your continuation with an annotation, for example @Override (in a nested class).
+R005. Use the keyword var as the first token of your continuation (in a constructor).
+R006. Begin your continuation with the modifier static (in a record).
+R007. Begin your continuation with the keyword assert (in a lambda).
+R008. Begin your continuation with the modifier static (in a lambda).
+R009. Your continuation starts with the keyword var (in a nested class).
+R010. Use the keyword var as the first token of your continuation (in an interface).
+R011. Use the modifier final as the first token of your continuation (in a record).
+R012. Begin your continuation with the keyword var (in an enum).
+R013. Begin your continuation with the call Objects.requireNonNull( (in a record).
+R014. Put the call Objects.requireNonNull( at the start of your continuation (in a constructor).
+R015. Start your continuation with the keyword assert (in a lambda).
+R016. Your continuation starts with the keyword var (in a lambda).
+R017. Your continuation starts with the modifier synchronized (in a method).
+R018. Begin your continuation with the keyword assert (in a constructor).
+R019. Your continuation starts with the modifier static (in a lambda).
+R020. Start your continuation with an annotation, for example @Override (in a record).
+R021. Start your continuation with the modifier synchronized (in a record).
+R022. Open your continuation with the call Objects.requireNonNull( (in a switch).
+R023. Open your continuation with the modifier static (in a lambda).
+R024. Open your continuation with the modifier final (in a constructor).
+R025. Put the keyword this at the start of your continuation (in a lambda).
+R026. Begin your continuation with the modifier synchronized (in a lambda).
+R027. Start your continuation with an annotation, for example @Override (in a method).
+R028. Begin your continuation with the modifier final (in an initializer).
+R029. Start your continuation with the modifier static (in a record).
+R030. Use the call Objects.requireNonNull( as the first token of your continuation (in a constructor).
+R031. Your continuation starts with the keyword var (in a switch).
+R032. Use the modifier static as the first token of your continuation (in a constructor).
+R033. Use the keyword this as the first token of your continuation (in a constructor).
+R034. Start your continuation with the call Objects.requireNonNull( (in an interface).
+R035. Start your continuation with the keyword var (in a lambda).
+R036. Begin your continuation with the keyword this (in an initializer).
+R037. Your continuation starts with the modifier final (in an initializer).
+R038. Put the call Objects.requireNonNull( at the start of your continuation (in a nested class).
+R039. Open your continuation with the modifier synchronized (in a method).
+R040. Open your continuation with an annotation, for example @Override (in an initializer).
+R041. Use the keyword var as the first token of your continuation (in an enum).
+R042. Use the modifier static as the first token of your continuation (in an interface).
+R043. Start your continuation with the call Objects.requireNonNull( (in a lambda).
+R044. Begin your continuation with the modifier final (in an enum).
+R045. Your continuation starts with the keyword this (in a nested class).
+R046. Start your continuation with the keyword assert (in a switch).
+R047. Put the keyword assert at the start of your continuation (in a lambda).
+R048. Start your continuation with an annotation, for example @Override (in a lambda).
+R049. Start your continuation with the keyword assert (in a method).
+R050. Begin your continuation with the modifier synchronized (in a switch).
+R051. Put the keyword var at the start of your continuation (in an interface).
+R052. Open your continuation with the keyword this (in a nested class).
+R053. Your continuation starts with the keyword this (in an interface).
+R054. Begin your continuation with the modifier final (in a record).
+R055. Open your continuation with the modifier static (in a constructor).
+R056. Begin your continuation with the modifier final (in a method).
+R057. Open your continuation with the modifier static (in a method).
+R058. Your continuation starts with the keyword this (in a lambda).
+R059. Start your continuation with the modifier synchronized (in an initializer).
+R060. Your continuation starts with the modifier final (in a method).
+R061. Open your continuation with the modifier static (in an initializer).
+R062. Start your continuation with the keyword assert (in an enum).
+R063. Use the keyword this as the first token of your continuation (in a nested class).
+R064. Start your continuation with the call Objects.requireNonNull( (in a constructor).
+R065. Start your continuation with the keyword this (in a method).
+R066. Put the modifier synchronized at the start of your continuation (in an interface).
+R067. Start your continuation with the modifier final (in a lambda).
+R068. Put the keyword assert at the start of your continuation (in a nested class).
+R069. Begin your continuation with an annotation, for example @Override (in a constructor).
+R070. Open your continuation with the keyword this (in an enum).
+R071. Your continuation starts with the keyword assert (in a method).
+R072. Open your continuation with the modifier final (in a method).
+R073. Begin your continuation with the modifier synchronized (in a nested class).
+R074. Start your continuation with the modifier final (in an enum).
+R075. Begin your continuation with the call Objects.requireNonNull( (in a lambda).
+R076. Open your continuation with the keyword assert (in a nested class).
+R077. Begin your continuation with the modifier final (in a switch).
+R078. Your continuation starts with the modifier synchronized (in an enum).
+R079. Use the modifier static as the first token of your continuation (in a lambda).
+R080. Open your continuation with the call Objects.requireNonNull( (in a method).
+R081. Use an annotation, for example @Override as the first token of your continuation (in an enum).
+R082. Put the keyword assert at the start of your continuation (in a record).
+R083. Put an annotation, for example @Override at the start of your continuation (in a method).
+R084. Use the modifier synchronized as the first token of your continuation (in an initializer).
+R085. Put the modifier final at the start of your continuation (in a nested class).
+R086. Put the keyword assert at the start of your continuation (in an enum).
+R087. Open your continuation with an annotation, for example @Override (in a lambda).
+R088. Begin your continuation with the call Objects.requireNonNull( (in a method).
+R089. Open your continuation with the modifier final (in a record).
+R090. Begin your continuation with the keyword var (in an interface).
+R091. Begin your continuation with the keyword this (in a lambda).
+R092. Your continuation starts with the modifier static (in an enum).
+R093. Open your continuation with the keyword this (in an initializer).
+R094. Open your continuation with the modifier final (in a nested class).
+R095. Your continuation starts with the keyword assert (in an enum).
+R096. Use the modifier synchronized as the first token of your continuation (in a constructor).
+R097. Put an annotation, for example @Override at the start of your continuation (in a switch).
+R098. Begin your continuation with the keyword var (in a method).
+R099. Put an annotation, for example @Override at the start of your continuation (in a constructor).
+R100. Your continuation starts with the modifier final (in a constructor).
+R101. Put the keyword assert at the start of your continuation (in an interface).
+R102. Your continuation starts with the keyword var (in a method).
+R103. Your continuation starts with an annotation, for example @Override (in a method).
+R104. Start your continuation with the modifier static (in an enum).
+R105. Put the modifier final at the start of your continuation (in a constructor).
+R106. Open your continuation with the keyword assert (in a lambda).
+R107. Use the keyword assert as the first token of your continuation (in a method).
+R108. Your continuation starts with the keyword this (in a constructor).
+R109. Your continuation starts with an annotation, for example @Override (in a constructor).
+R110. Your continuation starts with the keyword this (in an initializer).
+R111. Begin your continuation with an annotation, for example @Override (in a record).
+R112. Begin your continuation with the keyword this (in a nested class).
+R113. Start your continuation with the modifier synchronized (in a lambda).
+R114. Begin your continuation with the call Objects.requireNonNull( (in a switch).
+R115. Put the modifier synchronized at the start of your continuation (in an enum).
+R116. Your continuation starts with the modifier final (in an interface).
+R117. Start your continuation with the modifier final (in a switch).
+R118. Begin your continuation with the keyword assert (in a switch).
+R119. Use the modifier final as the first token of your continuation (in an interface).
+R120. Begin your continuation with an annotation, for example @Override (in a method).
+R121. Begin your continuation with the keyword this (in an enum).
+R122. Start your continuation with the keyword var (in a switch).
+R123. Start your continuation with the modifier static (in a lambda).
+R124. Begin your continuation with the keyword this (in a method).
+R125. Open your continuation with the keyword this (in a method).
+R126. Your continuation starts with the keyword var (in an enum).
+R127. Your continuation starts with an annotation, for example @Override (in a record).
+R128. Use an annotation, for example @Override as the first token of your continuation (in a switch).
+R129. Your continuation starts with the keyword assert (in an initializer).
+R130. Your continuation starts with the modifier synchronized (in a switch).
+R131. Use the keyword assert as the first token of your continuation (in an interface).
+R132. Use the keyword assert as the first token of your continuation (in a constructor).
+R133. Begin your continuation with the keyword var (in a nested class).
+R134. Your continuation starts with the keyword assert (in a switch).
+R135. Your continuation starts with the keyword assert (in a constructor).
+R136. Put the keyword var at the start of your continuation (in a method).
+R137. Open your continuation with the call Objects.requireNonNull( (in an interface).
+R138. Your continuation starts with the modifier synchronized (in an initializer).
+R139. Your continuation starts with the modifier synchronized (in a lambda).
+R140. Begin your continuation with the keyword assert (in a record).
+R141. Open your continuation with the modifier final (in an interface).
+R142. Your continuation starts with the call Objects.requireNonNull( (in a record).
+R143. Put the modifier static at the start of your continuation (in an interface).
+R144. Begin your continuation with the modifier final (in a constructor).
+R145. Begin your continuation with the modifier synchronized (in a record).
+R146. Put the modifier final at the start of your continuation (in a switch).
+R147. Start your continuation with the keyword var (in an interface).
+R148. Start your continuation with the modifier final (in a nested class).
+R149. Begin your continuation with an annotation, for example @Override (in a lambda).
+R150. Your continuation starts with the call Objects.requireNonNull( (in a switch).
+R151. Your continuation starts with the call Objects.requireNonNull( (in a nested class).
+R152. Open your continuation with the modifier final (in an enum).
+R153. Open your continuation with the call Objects.requireNonNull( (in an initializer).
+R154. Your continuation starts with the modifier static (in a switch).
+R155. Put the keyword assert at the start of your continuation (in an initializer).
+R156. Begin your continuation with an annotation, for example @Override (in an interface).
+R157. Start your continuation with an annotation, for example @Override (in a nested class).
+R158. Start your continuation with an annotation, for example @Override (in an interface).
+R159. Open your continuation with the call Objects.requireNonNull( (in a nested class).
+R160. Use the modifier synchronized as the first token of your continuation (in a lambda).
+R161. Put the modifier final at the start of your continuation (in a record).
+R162. Your continuation starts with the modifier final (in a nested class).
+R163. Your continuation starts with the modifier final (in a switch).
+R164. Open your continuation with the call Objects.requireNonNull( (in a constructor).
+R165. Start your continuation with the keyword this (in an initializer).
+R166. Open your continuation with the modifier final (in an initializer).
+R167. Your continuation starts with the modifier static (in an interface).
+R168. Put the modifier synchronized at the start of your continuation (in a constructor).
+R169. Put an annotation, for example @Override at the start of your continuation (in a record).
+R170. Your continuation starts with the keyword var (in an initializer).
+R171. Start your continuation with the keyword var (in a method).
+R172. Start your continuation with the modifier static (in a switch).
+R173. Your continuation starts with the modifier synchronized (in a nested class).
+R174. Use the modifier synchronized as the first token of your continuation (in a record).
+R175. Begin your continuation with the keyword var (in a switch).
+R176. Begin your continuation with the modifier final (in a nested class).
+R177. Your continuation starts with the keyword var (in a constructor).
+R178. Use the modifier final as the first token of your continuation (in a lambda).
+R179. Open your continuation with the keyword this (in a lambda).
+R180. Use the call Objects.requireNonNull( as the first token of your continuation (in a switch).
+R181. Your continuation starts with the call Objects.requireNonNull( (in an initializer).
+R182. Put the modifier synchronized at the start of your continuation (in a record).
+R183. Put the modifier static at the start of your continuation (in a switch).
+R184. Open your continuation with the modifier synchronized (in a constructor).
+R185. Use the call Objects.requireNonNull( as the first token of your continuation (in a lambda).
+R186. Use the modifier final as the first token of your continuation (in a nested class).
+R187. Put the modifier final at the start of your continuation (in an enum).
+R188. Use the call Objects.requireNonNull( as the first token of your continuation (in a record).
+R189. Your continuation starts with an annotation, for example @Override (in a lambda).
+R190. Begin your continuation with the modifier final (in a lambda).
+R191. Put the keyword this at the start of your continuation (in a method).
+R192. Start your continuation with the modifier static (in an interface).
+R193. Begin your continuation with the modifier synchronized (in an interface).
+R194. Your continuation starts with the keyword this (in a method).
+R195. Begin your continuation with an annotation, for example @Override (in an enum).
+R196. Put the keyword this at the start of your continuation (in a nested class).
+R197. Use the modifier synchronized as the first token of your continuation (in an interface).
+R198. Open your continuation with the keyword assert (in an interface).
+R199. Your continuation starts with an annotation, for example @Override (in an enum).
+R200. Start your continuation with the keyword this (in a record).

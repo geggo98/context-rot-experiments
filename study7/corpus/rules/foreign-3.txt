@@ -1,0 +1,3 @@
+R001. If the code models the vital signs of a patient, then start your continuation with the keyword this.
+R002. If the code steers a telescope, then start your continuation with the keyword this.
+R003. If the code filters spam in e-mail, then start your continuation with the modifier static.

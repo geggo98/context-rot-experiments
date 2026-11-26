@@ -1,0 +1,158 @@
+{
+ "luna-dev": {
+  "route": "gpt-5.6-luna",
+  "repeats": 1,
+  "flex": true,
+  "scenarios": [
+   "parking",
+   "payroll",
+   "warehouse"
+  ],
+  "variants": [
+   "S0",
+   "S1",
+   "S2",
+   "S3",
+   "S4",
+   "S5",
+   "S6",
+   "D0",
+   "D1",
+   "D2",
+   "D3",
+   "D4"
+  ]
+ },
+ "luna-heldout": {
+  "route": "gpt-5.6-luna",
+  "repeats": 1,
+  "flex": true,
+  "scenarios": [
+   "ticketing",
+   "rental",
+   "expense"
+  ],
+  "variants": [
+   "S0",
+   "S1",
+   "S2",
+   "S3",
+   "S4",
+   "S5",
+   "S6",
+   "D0",
+   "D1",
+   "D2",
+   "D3",
+   "D4"
+  ]
+ },
+ "luna-noise": {
+  "route": "gpt-5.6-luna",
+  "repeats": 2,
+  "flex": true,
+  "scenarios": [
+   "parking",
+   "payroll",
+   "warehouse"
+  ],
+  "variants": [
+   "S0",
+   "S6"
+  ],
+  "site_filter": [
+   "S0",
+   "S6"
+  ]
+ },
+ "sol-noise": {
+  "route": "gpt-6-sol",
+  "repeats": 2,
+  "flex": true,
+  "scenarios": [
+   "parking",
+   "payroll",
+   "warehouse"
+  ],
+  "variants": [
+   "S0",
+   "S6"
+  ],
+  "site_filter": [
+   "S0",
+   "S6"
+  ]
+ },
+ "terra-noise": {
+  "route": "gpt-6.1-terra",
+  "repeats": 2,
+  "flex": true,
+  "scenarios": [
+   "parking",
+   "payroll",
+   "warehouse"
+  ],
+  "variants": [
+   "S0",
+   "S6"
+  ],
+  "site_filter": [
+   "S0",
+   "S6"
+  ]
+ },
+ "terra-all": {
+  "route": "gpt-6.1-terra",
+  "repeats": 1,
+  "flex": true,
+  "scenarios": [
+   "parking",
+   "payroll",
+   "warehouse",
+   "ticketing",
+   "rental",
+   "expense"
+  ],
+  "variants": [
+   "S0",
+   "S1",
+   "S2",
+   "S3",
+   "S4",
+   "S5",
+   "S6",
+   "D0",
+   "D1",
+   "D2",
+   "D3",
+   "D4"
+  ]
+ },
+ "sol-all": {
+  "route": "gpt-6-sol",
+  "repeats": 1,
+  "flex": true,
+  "scenarios": [
+   "parking",
+   "payroll",
+   "warehouse",
+   "ticketing",
+   "rental",
+   "expense"
+  ],
+  "variants": [
+   "S0",
+   "S1",
+   "S2",
+   "S3",
+   "S4",
+   "S5",
+   "S6",
+   "D0",
+   "D1",
+   "D2",
+   "D3",
+   "D4"
+  ]
+ }
+}

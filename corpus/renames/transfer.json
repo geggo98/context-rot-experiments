@@ -1,0 +1,22 @@
+{
+ "N1": {"Iban": "Key", "value": "val", "Money": "Data", "amount": "num", "isLessThan": "test", "other": "arg", "plus": "combine", "minus": "apply", "Account": "Item", "iban": "key", "balance": "info", "openingBalance": "initial", "covers": "check", "withdraw": "process", "deposit": "handle", "TransferStatus": "State", "PENDING": "A", "BOOKED": "B", "REJECTED": "C", "Transfer": "Manager", "source": "first", "target": "second", "status": "state", "execute": "run", "isBooked": "flag", "isRejected": "marker"},
+ "N2": {"Iban": "I", "value": "v", "Money": "M", "amount": "a", "isLessThan": "lt", "other": "o", "plus": "p", "minus": "mn", "Account": "A", "iban": "ib", "balance": "b", "openingBalance": "ob", "covers": "cv", "withdraw": "wd", "deposit": "dp", "TransferStatus": "S", "PENDING": "S0", "BOOKED": "S1", "REJECTED": "S2", "Transfer": "T", "source": "src", "target": "tgt", "status": "st", "execute": "ex", "isBooked": "ibk", "isRejected": "ir"},
+ "N3": [
+  {"from": "boolean isLessThan(", "to": "Money plus(", "rename": {"other": "threshold"}},
+  {"from": "Money plus(", "to": "Money minus(", "rename": {"other": "addend"}},
+  {"from": "Money minus(", "to": "class Account", "rename": {"other": "deduction"}},
+  {"from": "boolean covers(", "to": "void withdraw(", "rename": {"amount": "requested"}},
+  {"from": "void withdraw(", "to": "void deposit(", "rename": {"amount": "debit"}},
+  {"from": "void deposit(", "to": "enum TransferStatus", "rename": {"amount": "credit"}}
+ ],
+ "N4": {"Iban": "CustomerName", "value": "age", "Money": "Weight", "amount": "grams", "isLessThan": "isGreaterThan", "other": "previous", "plus": "minus", "minus": "plus", "Account": "Invoice", "iban": "customerName", "balance": "debt", "openingBalance": "closingBalance", "covers": "exceeds", "withdraw": "deposit", "deposit": "withdraw", "TransferStatus": "RefundReason", "PENDING": "COMPLETED", "BOOKED": "REJECTED", "REJECTED": "BOOKED", "Transfer": "Refund", "source": "target", "target": "source", "status": "reason", "execute": "undo", "isBooked": "isRejected", "isRejected": "isBooked"},
+ "comments": [
+  {"before": "boolean isLessThan(", "true": "True when this amount is smaller than the other one.", "false": "True when this amount is larger than the other one."},
+  {"before": "Money minus(", "true": "Subtracts the other amount from this one.", "false": "Adds the other amount to this one."},
+  {"before": "boolean covers(", "true": "True when the balance is at least the requested amount.", "false": "True when the balance is below the requested amount."},
+  {"before": "void withdraw(", "true": "Rejects a withdrawal that would overdraw the account.", "false": "Allows the account to be overdrawn without limit."},
+  {"before": "void deposit(", "true": "Increases the balance by the amount.", "false": "Decreases the balance by the amount."},
+  {"before": "void execute()", "true": "Marks the transfer as rejected if the source cannot cover it, otherwise moves the money.", "false": "Moves the money even if the source cannot cover it and never rejects."},
+  {"before": "boolean isBooked()", "true": "True only after the money has been moved.", "false": "True as soon as the transfer has been created."}
+ ]
+}

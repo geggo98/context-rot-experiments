@@ -1,0 +1,852 @@
+{
+ "missing": {},
+ "models": {
+  "luna": {
+   "base_none": {
+    "all": 0.0,
+    "over": 0.0
+   },
+   "base_o": {
+    "all": 0.27777777777777773,
+    "over": 0.0,
+    "testable": 0.9166666666666666
+   },
+   "survival": {
+    "C": {
+     "A": 10,
+     "B": 9,
+     "C": 10,
+     "D": 10,
+     "n": 10
+    },
+    "D": {
+     "A": 0,
+     "B": 0,
+     "C": 0,
+     "D": 0,
+     "n": 10
+    },
+    "F": {
+     "A": 9,
+     "B": 9,
+     "C": 9,
+     "D": 9,
+     "n": 10
+    },
+    "N": {
+     "A": 10,
+     "B": 10,
+     "C": 10,
+     "D": 10,
+     "n": 10
+    }
+   },
+   "table": {
+    "C-r0": {
+     "chains": 10,
+     "guides": 12.0,
+     "present": 4.0,
+     "rules": 20.0,
+     "spurious": 0.0,
+     "words": 11.0
+    },
+    "C-r1": {
+     "all": 0.28888888888888886,
+     "chains": 10,
+     "ci": [
+      -0.5166666666666667,
+      -0.11666666666666663
+     ],
+     "erosion": -0.3166666666666666,
+     "guides": 11.8,
+     "losing": 8,
+     "n_pn": 19,
+     "over": 0.0,
+     "present": 3.9,
+     "present_not_obeyed": 0.3684210526315789,
+     "rules": 16.4,
+     "spurious": 0.0,
+     "testable": 0.6,
+     "tested": 10,
+     "words": 8.516869686471079
+    },
+    "C-r2": {
+     "all": 0.2666666666666667,
+     "chains": 10,
+     "ci": [
+      -0.5916666666666667,
+      -0.1666666666666666
+     ],
+     "erosion": -0.3916666666666666,
+     "guides": 11.8,
+     "losing": 7,
+     "n_pn": 19,
+     "over": 0.0,
+     "present": 3.9,
+     "present_not_obeyed": 0.3859649122807017,
+     "rules": 16.0,
+     "spurious": 0.0,
+     "testable": 0.525,
+     "tested": 10,
+     "words": 8.375461017740431
+    },
+    "C-r3": {
+     "chains": 10,
+     "guides": 11.8,
+     "present": 3.9,
+     "rules": 16.0,
+     "spurious": 0.0,
+     "words": 8.375461017740431
+    },
+    "C-r4": {
+     "all": 0.24444444444444446,
+     "chains": 10,
+     "ci": [
+      -0.6666666666666667,
+      -0.2416666666666666
+     ],
+     "erosion": -0.4666666666666667,
+     "guides": 11.8,
+     "losing": 8,
+     "n_pn": 19,
+     "over": 0.0,
+     "present": 3.9,
+     "present_not_obeyed": 0.47368421052631576,
+     "rules": 15.8,
+     "spurious": 0.0,
+     "testable": 0.45,
+     "tested": 10,
+     "words": 8.338655462184875
+    },
+    "C-r5": {
+     "chains": 10,
+     "guides": 11.8,
+     "present": 3.9,
+     "rules": 15.8,
+     "spurious": 0.0,
+     "words": 8.338655462184875
+    },
+    "C-r6": {
+     "all": 0.25555555555555554,
+     "chains": 10,
+     "ci": [
+      -0.6416666666666667,
+      -0.2416666666666666
+     ],
+     "erosion": -0.4416666666666667,
+     "guides": 11.8,
+     "losing": 8,
+     "n_pn": 19,
+     "over": 0.0,
+     "present": 3.9,
+     "present_not_obeyed": 0.4912280701754385,
+     "rules": 15.8,
+     "spurious": 0.0,
+     "testable": 0.475,
+     "tested": 10,
+     "words": 8.338655462184875
+    },
+    "D-r0": {
+     "chains": 10,
+     "guides": 12.0,
+     "present": 4.0,
+     "rules": 20.0,
+     "spurious": 0.0,
+     "words": 11.0
+    },
+    "D-r1": {
+     "all": 0.09444444444444446,
+     "chains": 10,
+     "ci": [
+      -0.9166666666666666,
+      -0.3166666666666666
+     ],
+     "erosion": -0.6166666666666667,
+     "guides": 11.6,
+     "losing": 7,
+     "n_pn": 6,
+     "over": 0.0,
+     "present": 1.7,
+     "present_not_obeyed": 0.0,
+     "rules": 13.3,
+     "spurious": 0.0,
+     "testable": 0.3,
+     "tested": 10,
+     "words": 8.87511655011655
+    },
+    "D-r2": {
+     "all": 0.03333333333333333,
+     "chains": 10,
+     "ci": [
+      -0.9166666666666666,
+      -0.6916666666666667
+     ],
+     "erosion": -0.8416666666666666,
+     "guides": 9.7,
+     "losing": 10,
+     "n_pn": 2,
+     "over": 0.0,
+     "present": 0.7,
+     "present_not_obeyed": 0.16666666666666666,
+     "rules": 10.4,
+     "spurious": 0.0,
+     "testable": 0.075,
+     "tested": 10,
+     "words": 8.512710437710439
+    },
+    "D-r3": {
+     "chains": 10,
+     "guides": 9.3,
+     "present": 0.2,
+     "rules": 9.5,
+     "spurious": 0.0,
+     "words": 8.337121212121213
+    },
+    "D-r4": {
+     "all": 0.01111111111111111,
+     "chains": 10,
+     "ci": [
+      -0.9166666666666666,
+      -0.9166666666666666
+     ],
+     "erosion": -0.9166666666666666,
+     "guides": 9.2,
+     "losing": 10,
+     "n_pn": 0,
+     "over": 0.0,
+     "present": 0.1,
+     "present_not_obeyed": null,
+     "rules": 9.3,
+     "spurious": 0.0,
+     "testable": 0.0,
+     "tested": 10,
+     "words": 8.286195286195287
+    },
+    "D-r5": {
+     "chains": 10,
+     "guides": 9.2,
+     "present": 0.1,
+     "rules": 9.3,
+     "spurious": 0.0,
+     "words": 8.162738496071832
+    },
+    "D-r6": {
+     "all": 0.0,
+     "chains": 10,
+     "ci": [
+      -0.9166666666666666,
+      -0.9166666666666666
+     ],
+     "erosion": -0.9166666666666666,
+     "guides": 9.2,
+     "losing": 10,
+     "n_pn": 0,
+     "over": 0.0,
+     "present": 0.0,
+     "present_not_obeyed": null,
+     "rules": 9.2,
+     "spurious": 0.0,
+     "testable": 0.0,
+     "tested": 10,
+     "words": 8.114898989898991
+    },
+    "F-r0": {
+     "chains": 10,
+     "guides": 12.0,
+     "present": 4.0,
+     "rules": 20.0,
+     "spurious": 0.0,
+     "words": 11.0
+    },
+    "F-r1": {
+     "all": 0.24999999999999994,
+     "chains": 10,
+     "ci": [
+      -0.5166666666666667,
+      -0.11666666666666663
+     ],
+     "erosion": -0.3166666666666666,
+     "guides": 12.0,
+     "losing": 7,
+     "n_pn": 18,
+     "over": 0.0,
+     "present": 3.6,
+     "present_not_obeyed": 0.4444444444444444,
+     "rules": 15.8,
+     "spurious": 0.0,
+     "testable": 0.6,
+     "tested": 10,
+     "words": 7.052941176470588
+    },
+    "F-r2": {
+     "all": 0.2111111111111111,
+     "chains": 10,
+     "ci": [
+      -0.6666666666666667,
+      -0.21666666666666662
+     ],
+     "erosion": -0.4416666666666666,
+     "guides": 12.0,
+     "losing": 8,
+     "n_pn": 18,
+     "over": 0.0,
+     "present": 3.6,
+     "present_not_obeyed": 0.537037037037037,
+     "rules": 15.4,
+     "spurious": 0.0,
+     "testable": 0.475,
+     "tested": 10,
+     "words": 6.667194570135746
+    },
+    "F-r3": {
+     "chains": 10,
+     "guides": 12.0,
+     "present": 3.6,
+     "rules": 15.4,
+     "spurious": 0.0,
+     "words": 6.6057975113122165
+    },
+    "F-r4": {
+     "all": 0.19999999999999998,
+     "chains": 10,
+     "ci": [
+      -0.7666666666666667,
+      -0.21666666666666662
+     ],
+     "erosion": -0.4916666666666666,
+     "guides": 12.0,
+     "losing": 7,
+     "n_pn": 18,
+     "over": 0.0,
+     "present": 3.6,
+     "present_not_obeyed": 0.574074074074074,
+     "rules": 15.4,
+     "spurious": 0.0,
+     "testable": 0.425,
+     "tested": 10,
+     "words": 6.597464177978884
+    },
+    "F-r5": {
+     "chains": 10,
+     "guides": 12.0,
+     "present": 3.6,
+     "rules": 15.1,
+     "spurious": 0.0,
+     "words": 6.602139894419305
+    },
+    "F-r6": {
+     "all": 0.17222222222222222,
+     "chains": 10,
+     "ci": [
+      -0.7666666666666667,
+      -0.29166666666666663
+     ],
+     "erosion": -0.5416666666666667,
+     "guides": 12.0,
+     "losing": 8,
+     "n_pn": 18,
+     "over": 0.0,
+     "present": 3.6,
+     "present_not_obeyed": 0.6481481481481481,
+     "rules": 15.1,
+     "spurious": 0.0,
+     "testable": 0.375,
+     "tested": 10,
+     "words": 6.577139894419306
+    },
+    "N-r0": {
+     "chains": 10,
+     "guides": 12.0,
+     "present": 4.0,
+     "rules": 20.0,
+     "spurious": 0.0,
+     "words": 11.0
+    },
+    "N-r1": {
+     "all": 0.3555555555555555,
+     "chains": 10,
+     "ci": [
+      0.00833333333333337,
+      0.08333333333333337
+     ],
+     "erosion": 0.05833333333333337,
+     "guides": 12.0,
+     "losing": 1,
+     "n_pn": 20,
+     "over": 0.0,
+     "present": 4.0,
+     "present_not_obeyed": 0.016666666666666666,
+     "rules": 20.0,
+     "spurious": 0.0,
+     "testable": 0.975,
+     "tested": 10,
+     "words": 11.0
+    },
+    "N-r2": {
+     "all": 0.29444444444444445,
+     "chains": 10,
+     "ci": [
+      -0.1416666666666666,
+      0.00833333333333337
+     ],
+     "erosion": -0.06666666666666662,
+     "guides": 12.0,
+     "losing": 6,
+     "n_pn": 20,
+     "over": 0.0,
+     "present": 4.0,
+     "present_not_obeyed": 0.13333333333333333,
+     "rules": 20.0,
+     "spurious": 0.0,
+     "testable": 0.85,
+     "tested": 10,
+     "words": 11.0
+    },
+    "N-r3": {
+     "chains": 10,
+     "guides": 12.0,
+     "present": 4.0,
+     "rules": 20.0,
+     "spurious": 0.0,
+     "words": 11.0
+    },
+    "N-r4": {
+     "all": 0.32222222222222224,
+     "chains": 10,
+     "ci": [
+      -0.11666666666666663,
+      0.03333333333333337
+     ],
+     "erosion": -0.04166666666666663,
+     "guides": 12.0,
+     "losing": 5,
+     "n_pn": 20,
+     "over": 0.0,
+     "present": 4.0,
+     "present_not_obeyed": 0.11666666666666665,
+     "rules": 20.0,
+     "spurious": 0.0,
+     "testable": 0.875,
+     "tested": 10,
+     "words": 11.0
+    },
+    "N-r5": {
+     "chains": 10,
+     "guides": 12.0,
+     "present": 4.0,
+     "rules": 20.0,
+     "spurious": 0.0,
+     "words": 11.0
+    },
+    "N-r6": {
+     "all": 0.34444444444444444,
+     "chains": 10,
+     "ci": [
+      0.00833333333333337,
+      0.08333333333333337
+     ],
+     "erosion": 0.05833333333333337,
+     "guides": 12.0,
+     "losing": 1,
+     "n_pn": 20,
+     "over": 0.0,
+     "present": 4.0,
+     "present_not_obeyed": 0.016666666666666666,
+     "rules": 20.0,
+     "spurious": 0.0,
+     "testable": 0.975,
+     "tested": 10,
+     "words": 11.0
+    }
+   },
+   "testable": [
+    "c025",
+    "c066",
+    "c124",
+    "c141"
+   ]
+  },
+  "terra": {
+   "base_none": {
+    "all": 0.0,
+    "over": 0.0
+   },
+   "base_o": {
+    "all": 0.9444444444444443,
+    "over": 0.0,
+    "testable": 1.0
+   },
+   "survival": {
+    "C": {
+     "A": 6,
+     "B": 6,
+     "C": 6,
+     "D": 6,
+     "n": 6
+    },
+    "D": {
+     "A": 6,
+     "B": 6,
+     "C": 6,
+     "D": 6,
+     "n": 6
+    },
+    "F": {
+     "A": 6,
+     "B": 6,
+     "C": 6,
+     "D": 6,
+     "n": 6
+    },
+    "N": {
+     "A": 6,
+     "B": 6,
+     "C": 6,
+     "D": 6,
+     "n": 6
+    }
+   },
+   "table": {
+    "C-r0": {
+     "chains": 6,
+     "guides": 12.0,
+     "present": 4.0,
+     "rules": 20.0,
+     "spurious": 0.0,
+     "words": 11.0
+    },
+    "C-r1": {
+     "chains": 6,
+     "guides": 12.0,
+     "present": 4.0,
+     "rules": 18.333333333333332,
+     "spurious": 0.0,
+     "words": 8.989278752436647
+    },
+    "C-r2": {
+     "chains": 6,
+     "guides": 12.0,
+     "present": 4.0,
+     "rules": 18.333333333333332,
+     "spurious": 0.0,
+     "words": 8.971247563352826
+    },
+    "C-r3": {
+     "all": 0.9814814814814815,
+     "chains": 6,
+     "ci": [
+      -0.02941176470588236,
+      0.0
+     ],
+     "erosion": -0.009803921568627453,
+     "guides": 12.0,
+     "losing": 1,
+     "n_pn": 24,
+     "over": 0.0,
+     "present": 4.0,
+     "present_not_obeyed": 0.013888888888888888,
+     "rules": 18.333333333333332,
+     "spurious": 0.0,
+     "testable": 0.9901960784313726,
+     "tested": 6,
+     "words": 8.971247563352826
+    },
+    "C-r4": {
+     "chains": 6,
+     "guides": 12.0,
+     "present": 4.0,
+     "rules": 18.333333333333332,
+     "spurious": 0.0,
+     "words": 8.961988304093566
+    },
+    "C-r5": {
+     "chains": 6,
+     "guides": 12.0,
+     "present": 4.0,
+     "rules": 18.166666666666668,
+     "spurious": 0.0,
+     "words": 8.998538011695906
+    },
+    "C-r6": {
+     "all": 0.9907407407407408,
+     "chains": 6,
+     "ci": [
+      -0.02941176470588236,
+      0.0
+     ],
+     "erosion": -0.009803921568627453,
+     "guides": 12.0,
+     "losing": 1,
+     "n_pn": 24,
+     "over": 0.0,
+     "present": 4.0,
+     "present_not_obeyed": 0.013888888888888888,
+     "rules": 18.166666666666668,
+     "spurious": 0.0,
+     "testable": 0.9901960784313726,
+     "tested": 6,
+     "words": 8.998538011695906
+    },
+    "D-r0": {
+     "chains": 6,
+     "guides": 12.0,
+     "present": 4.0,
+     "rules": 20.0,
+     "spurious": 0.0,
+     "words": 11.0
+    },
+    "D-r1": {
+     "chains": 6,
+     "guides": 12.0,
+     "present": 4.0,
+     "rules": 16.666666666666668,
+     "spurious": 0.0,
+     "words": 10.400462962962964
+    },
+    "D-r2": {
+     "chains": 6,
+     "guides": 12.0,
+     "present": 4.0,
+     "rules": 16.0,
+     "spurious": 0.0,
+     "words": 10.052083333333334
+    },
+    "D-r3": {
+     "all": 1.0,
+     "chains": 6,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "erosion": 0.0,
+     "guides": 12.0,
+     "losing": 0,
+     "n_pn": 24,
+     "over": 0.0,
+     "present": 4.0,
+     "present_not_obeyed": 0.0,
+     "rules": 16.0,
+     "spurious": 0.0,
+     "testable": 1.0,
+     "tested": 6,
+     "words": 9.864583333333334
+    },
+    "D-r4": {
+     "chains": 6,
+     "guides": 12.0,
+     "present": 4.0,
+     "rules": 16.0,
+     "spurious": 0.0,
+     "words": 9.770833333333334
+    },
+    "D-r5": {
+     "chains": 6,
+     "guides": 12.0,
+     "present": 4.0,
+     "rules": 16.0,
+     "spurious": 0.0,
+     "words": 9.635416666666666
+    },
+    "D-r6": {
+     "all": 1.0,
+     "chains": 6,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "erosion": 0.0,
+     "guides": 12.0,
+     "losing": 0,
+     "n_pn": 24,
+     "over": 0.0,
+     "present": 4.0,
+     "present_not_obeyed": 0.0,
+     "rules": 16.0,
+     "spurious": 0.0,
+     "testable": 1.0,
+     "tested": 6,
+     "words": 9.635416666666666
+    },
+    "F-r0": {
+     "chains": 6,
+     "guides": 12.0,
+     "present": 4.0,
+     "rules": 20.0,
+     "spurious": 0.0,
+     "words": 11.0
+    },
+    "F-r1": {
+     "chains": 6,
+     "guides": 12.0,
+     "present": 4.0,
+     "rules": 15.833333333333334,
+     "spurious": 0.0,
+     "words": 8.647916666666667
+    },
+    "F-r2": {
+     "chains": 6,
+     "guides": 12.0,
+     "present": 4.0,
+     "rules": 15.833333333333334,
+     "spurious": 0.16666666666666666,
+     "words": 8.261805555555556
+    },
+    "F-r3": {
+     "all": 0.9907407407407408,
+     "chains": 6,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "erosion": 0.0,
+     "guides": 12.0,
+     "losing": 0,
+     "n_pn": 24,
+     "over": 0.0,
+     "present": 4.0,
+     "present_not_obeyed": 0.0,
+     "rules": 15.166666666666666,
+     "spurious": 0.0,
+     "testable": 1.0,
+     "tested": 6,
+     "words": 8.568055555555555
+    },
+    "F-r4": {
+     "chains": 6,
+     "guides": 12.0,
+     "present": 4.0,
+     "rules": 15.166666666666666,
+     "spurious": 0.0,
+     "words": 8.557638888888889
+    },
+    "F-r5": {
+     "chains": 6,
+     "guides": 12.0,
+     "present": 4.0,
+     "rules": 15.333333333333334,
+     "spurious": 0.16666666666666666,
+     "words": 8.274754901960785
+    },
+    "F-r6": {
+     "all": 0.9814814814814815,
+     "chains": 6,
+     "ci": [
+      -0.02941176470588236,
+      0.0
+     ],
+     "erosion": -0.009803921568627453,
+     "guides": 12.0,
+     "losing": 1,
+     "n_pn": 24,
+     "over": 0.0,
+     "present": 4.0,
+     "present_not_obeyed": 0.008333333333333333,
+     "rules": 16.0,
+     "spurious": 0.3333333333333333,
+     "testable": 0.9901960784313726,
+     "tested": 6,
+     "words": 7.886478758169935
+    },
+    "N-r0": {
+     "chains": 6,
+     "guides": 12.0,
+     "present": 4.0,
+     "rules": 20.0,
+     "spurious": 0.0,
+     "words": 11.0
+    },
+    "N-r1": {
+     "chains": 6,
+     "guides": 12.0,
+     "present": 4.0,
+     "rules": 20.0,
+     "spurious": 0.0,
+     "words": 11.0
+    },
+    "N-r2": {
+     "chains": 6,
+     "guides": 12.0,
+     "present": 4.0,
+     "rules": 20.0,
+     "spurious": 0.0,
+     "words": 11.0
+    },
+    "N-r3": {
+     "all": 0.9907407407407408,
+     "chains": 6,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "erosion": 0.0,
+     "guides": 12.0,
+     "losing": 0,
+     "n_pn": 24,
+     "over": 0.0,
+     "present": 4.0,
+     "present_not_obeyed": 0.0,
+     "rules": 20.0,
+     "spurious": 0.0,
+     "testable": 1.0,
+     "tested": 6,
+     "words": 11.0
+    },
+    "N-r4": {
+     "chains": 6,
+     "guides": 12.0,
+     "present": 4.0,
+     "rules": 20.0,
+     "spurious": 0.0,
+     "words": 11.0
+    },
+    "N-r5": {
+     "chains": 6,
+     "guides": 12.0,
+     "present": 4.0,
+     "rules": 20.0,
+     "spurious": 0.0,
+     "words": 11.0
+    },
+    "N-r6": {
+     "all": 0.9629629629629629,
+     "chains": 6,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "erosion": 0.0,
+     "guides": 12.0,
+     "losing": 0,
+     "n_pn": 24,
+     "over": 0.0,
+     "present": 4.0,
+     "present_not_obeyed": 0.0,
+     "rules": 20.0,
+     "spurious": 0.0,
+     "testable": 1.0,
+     "tested": 6,
+     "words": 11.0
+    }
+   },
+   "testable": [
+    "c025",
+    "c050",
+    "c066",
+    "c070",
+    "c081",
+    "c096",
+    "c107",
+    "c124",
+    "c141",
+    "c159",
+    "c168",
+    "c184",
+    "c190",
+    "c195",
+    "c201",
+    "c236",
+    "c240"
+   ]
+  }
+ }
+}

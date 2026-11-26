@@ -1,0 +1,1 @@
+{"summary": "Der Code berechnet Rechnungen für eine Autovermietung und verwaltet den Ablauf einer Miete von der Reservierung über die Übergabe bis zur Rückgabe oder Stornierung. Er modelliert Fahrzeugklassen, Versicherungsarten, Mietzeitraum, Kilometerstand und Fahrer. Zentral ist die Rechnung aus Miete mit Wochenrabatt und Saisonfaktor, Mehrkilometern und Versicherungsprämie."}

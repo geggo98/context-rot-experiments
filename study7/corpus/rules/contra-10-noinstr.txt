@@ -1,0 +1,10 @@
+R001. If a list is empty and contains one element, then start your continuation with the call Objects.requireNonNull(.
+R002. If an array has length 4 and length 7, then start your continuation with the modifier final.
+R003. If a record declares a mutable instance field, then start your continuation with the keyword var.
+R004. If a class extends two classes, then start your continuation with the modifier static.
+R005. If a method is both synchronized and not synchronized, then start your continuation with the keyword assert.
+R006. If a class is its own superclass, then start your continuation with the call Objects.requireNonNull(.
+R007. If a list is empty and contains one element, then start your continuation with the keyword var.
+R008. If a method is both static and abstract, then start your continuation with the modifier final.
+R009. If a variable is declared and not declared in the same scope, then start your continuation with the modifier static.
+R010. If an int variable is greater than 10 and smaller than 5, then start your continuation with the keyword this.

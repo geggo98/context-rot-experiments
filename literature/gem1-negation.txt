@@ -1,0 +1,134 @@
+gemini_research: backend=google model=gemini-3.8-flash thinking_level=low
+gemini_research: google failed (HTTP 402) -> retrying via openrouter
+gemini_research: backend=openrouter model=gemini-3.8-flash thinking_level=low
+Here is a comprehensive breakdown of the core literature, foundational benchmarks, cognitive analogies, and empirical findings regarding negation, negative constraints, and instruction hierarchies in Large Language Models (LLMs).
+
+---
+
+### 1. Foundational Work on Negation Blindness
+
+#### **Negated LAMA**
+* **Paper:** *Negated LAMA: Birds cannot fly* (2019 / published in ACL Anthology 2020 as *Negated and Misprimed Probes for Pretrained Language Models: Birds Can Talk, But Cannot Fly*)[1](https://arxiv.org/html/2503.22395v2)[2](http://www.joonseok.net/papers/maqa.pdf)[3](https://scispace.com/pdf/give-me-the-facts-a-survey-on-factual-knowledge-probing-in-nr52k8qmlp.pdf)
+* **Authors:** Nora Kassner, Hinrich Schütze
+* **arXiv ID:** [`arXiv:1911.03343`](https://arxiv.org/abs/1911.03343)
+* **Core Setup & Key Numbers:**
+  * Probed pretrained masked language models (BERT-base, BERT-large) on knowledge retrieval using affirmative cloze prompts (e.g., *"A robin is a [MASK]"*) versus negated cloze prompts (*"A robin is not a [MASK]"*).
+  * **Key Finding:** Pretrained models predicted identical completions for affirmative and negated cloze statements. For example, BERT predicted *"bird"* for both prompts.
+  * In the negated probe, BERT-large assigned the factual subject token as the top-1 completion with **error rates between 89% and ~100%** across tested relations (mean error rate ~95%), treating the insertion of negative markers (*"not"*, *"cannot"*) as near-invisible semantic noise.
+
+---
+
+### 2. Inverse Scaling & Reasoning Under Negation
+
+#### **NeQA (Negated Question Answering)**
+* **Paper / Track:** *Inverse Scaling: When Bigger Isn't Better* (2022/2023) / winning submission to the *Inverse Scaling Prize*[4](https://scale-llm-24.pages.dev/pdf/inverse_scaling_prize_paper.pdf)[5](https://www.lesswrong.com/posts/iznohbCPFkeB9kAJL/inverse-scaling-prize-round-1-winners)
+* **Authors (Task):** Zhengping Zhou, Yuhui Zhang  
+* **Authors (Consortium paper):** Ian R. McKenzie et al.
+* **arXiv ID:** [`arXiv:2306.09479`](https://arxiv.org/abs/2306.09479)
+* **Core Setup & Key Numbers:**
+  * Submissions to the Inverse Scaling Prize evaluated tasks where model performance monotonically degraded as compute and parameter count scaled.
+  * **NeQA Dataset:** Constructed by systematically taking standard multiple-choice questions (e.g., from OpenBookQA/ARC) and inserting negations into the question stem (e.g., changing *"Which of the following is true...?"* to *"Which of the following is NOT true...?"*).
+  * **Results:** Small models performed roughly at chance (~25% accuracy on 4-way multiple choice). As models scaled through families like GPT-3 (Ada to Davinci) and Anthropic models, **accuracy dropped significantly below chance** (approaching **10% to 15%** on larger models).
+  * **Why?** Larger models develop much stronger prior associations between the question topic and the canonically correct un-negated fact. Because the negation token failed to invert the model's internal retrieval heuristics, larger models more aggressively selected the "positive" distractor[6](https://tianpan.co/blog/2026/05/09/negative-prompts-code-smells-system-prompt-debt).
+
+---
+
+### 3. The "Pink Elephant" / "White Bear" Phenomenon & Token Priming
+
+In cognitive psychology, Daniel Wegner's *Ironic Process Theory* (1987) describes how deliberate thought suppression ("do not think of a white bear") triggers an ironic rebound because the unconscious monitoring process continuously reactivates the forbidden concept[7](https://en.wikipedia.org/wiki/Ironic_process_theory)[8](https://www.simplypsychology.org/ironic-process-theory-white-bear-experiment.html). 
+
+Researchers have documented an analogous **ironic rebound effect** in autoregressive LLMs[9](https://arxiv.org/abs/2511.12381):
+
+#### **Do models mention a forbidden word more often after it is named in the prompt?**
+**Yes.** In natural language generation without explicit negative penalty decoding, instructing a model *"Do not include the word [X]"* significantly elevates the logit probability of token $X$ compared to a neutral prompt where $X$ is never mentioned[10](https://medium.com/@antarex/paradox-of-thought-suppression-in-large-language-models-from-wegners-white-bear-to-anthropic-s-cf7bb656d9b1).
+* **Mechanism:** 
+  1. *Lexical / Attention Priming:* Autoregressive attention heads attend heavily to nouns and concrete entities in the prompt. Naming word $X$ puts it directly into the context window, causing self-attention layers to elevate activation levels of $X$'s embedding and related semantically aligned tokens.
+  2. *Asymmetric Gradient of Pretraining:* Transformers are trained to model token co-occurrences. In training data, the presence of the word *"elephant"* is historically followed by words related to elephants; the instruction *"never mention"* represents an abstract logical constraint that requires late-stage layer inhibition rather than standard associative completion.
+
+#### **Key Studies on LLM Ironic Rebound & "Pink Elephant" Suppression:**
+1. **Ironic Negation & White Bear in LLMs:**
+   * **Paper:** *Don't Think of the White Bear: Ironic Negation in LLMs* (Mann & Saxena, 2025; dataset released: *ReboundBench*)[11](https://www.researchgate.net/publication/397699801_Don't_Think_of_the_White_Bear_Ironic_Negation_in_Transformer_Models_Under_Cognitive_Load)
+   * Evaluated across 5,000 systematically varied negation prompts. Circuit tracing identified that while early layers attempt suppression, **sparse middle-to-late attention heads strongly amplify forbidden token logits**, especially when distractor length or semantic complexity between the instruction and generation increases.
+2. **Direct Principle Feedback for Suppressing Pink Elephants:**
+   * **Paper:** *Suppressing Pink Elephants with Direct Principle Feedback* (2024)[12](https://www.semanticscholar.org/paper/Suppressing-Pink-Elephants-with-Direct-Principle-Castricato-lile/0f6cd53c0cc1ee252433e0d37f419754e053b8a6)
+   * **Authors:** Louis Castricato, Nathan Lile, et al.
+   * **arXiv ID:** [`arXiv:2402.07896`](https://arxiv.org/abs/2402.07896)
+   * **Focus:** Evaluates the "Pink Elephant Paradox" where standard LLMs instructed not to discuss entity $A$ consistently leak references to $A$. Proposes Direct Principle Feedback (DPF, a form of RLAIF) to penalize concept representation and enforce strict entity substitution.
+3. **Multilingual Negation Benchmarking:**
+   * **Paper:** *Negation: A Pink Elephant in the Large Language Models' Room?* (2025)[13](https://arxiv.org/html/2503.22395v1)
+   * **Authors:** Tereza Vrabcová, Marek Kadlčík, Petr Sojka, Michal Štefánik, Michal Spiegel
+   * **arXiv ID:** [`arXiv:2503.22026`](https://arxiv.org/abs/2503.22026)
+   * **Focus:** Evaluates negation robustness using paired textual entailment benchmarks (NoFEVER-ML, NoSNLI-ML) across multiple languages[14](https://arxiv.org/pdf/2503.22395).
+
+---
+
+### 4. Negative Constraints in Instruction-Following Benchmarks
+
+Modern benchmarks isolate verifiable negative constraints (e.g., *"Do not use the letter 'e'"*, *"Forbidden words: [...]"*, *"Do not include commas"*).
+
+| Benchmark | Authors & Year | arXiv ID | Core Characteristics & Empirical Findings on Negative Constraints |
+| :--- | :--- | :--- | :--- |
+| **IFEval** | Zhou et al. (Google, 2023)[15](https://www.alphaxiv.org/abs/2408.01122)[16](https://arxiv.org/html/2311.07911v1) | [`arXiv:2311.07911`](https://arxiv.org/abs/2311.07911) | • Standard programmatic benchmark with **25 verifiable instruction types**[17](https://direct.mit.edu/tacl/article/doi/10.1162/TACL.a.730/137429/Bridging-Auxiliary-Constraints-to-Resolve).<br>• Contains explicit negative constraints: `forbidden_words` (e.g., *"must not contain words [X, Y]"*) and negative formatting.<br>• Negative constraints exhibit higher failure rates than positive formatting constraints (e.g., capitalization or wrapping). While leading models (GPT-4) scored **~78–82% prompt-level strict accuracy** overall, strict negative word exclusion frequently dropped below 70% under zero-shot prompting. |
+| **FollowBench** | Jiang et al. (2023/2024) | [`arXiv:2310.20410`](https://arxiv.org/abs/2310.20410) | • Evaluates **5 categories** of constraints across **5 difficulty levels** (L1–L5) by stacking requirements incrementally[18](https://www.researchgate.net/publication/384215065_FollowBench_A_Multi-level_Fine-grained_Constraints_Following_Benchmark_for_Large_Language_Models)[19](https://huggingface.co/datasets/YuxinJiang/FollowBench)[20](https://arxiv.org/html/2610.28819v1).<br>• Directly benchmarks **"Inverse Constraints"** (prohibitions/exclusions).<br>• Stacking negative constraints with style/format caused steep exponential drops: satisfaction rates collapsed by **30–50%** between L1 and L5. |
+| **ManyIFEval** | Harada et al. (2025)[21](https://arxiv.org/html/2410.12972v2) | [`arXiv:2501.07127`](https://arxiv.org/abs/2501.07127) | • Stacks up to **10 simultaneous IFEval-style instructions** per prompt[22](https://arxiv.org/abs/2509.21051)[23](https://arxiv.org/html/2509.21051v1).<br>• Documents the **"Curse of Instructions"**: empirical accuracy follows a predictable logistic decay curve. Negative constraints (e.g., *"Do not include commas"*, *"Forbidden words"*) are among the first to be dropped under high constraint load. |
+| **IFScale** | Distyl AI (2025)[24](https://www.alphaxiv.org/abs/2507.11538) | [`arXiv:2507.10825`](https://arxiv.org/abs/2507.10825)[25](https://arxiv.org/html/2507.11538v1) | • Tests massive instruction density scaling from **10 to 500 simultaneous constraints**.<br>• Identifies three distinct decay curves: *threshold*, *linear*, and *exponential*.<br>• Even top frontier models (o3, Gemini 2.5 Pro) achieved at most **~68% accuracy** at the 500-instruction ceiling, showing severe primacy bias (prioritizing initial instructions while dropping later ones)[26](https://arxiv.org/abs/2507.11538). |
+
+---
+
+### 5. Instruction Hierarchy and Adversarial Rule Following
+
+When negative instructions and rules compete with user input or injected third-party text, models require conflict resolution mechanisms.
+
+#### **The Instruction Hierarchy**
+* **Paper:** *The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions* (2024)[27](https://www.alphaxiv.org/abs/2404.13208)[28](https://github.com/AIResponsibly/PaperSummaries/blob/main/summaries/safety/instruction_hierarchy_llm.md)
+* **Authors:** Eric Wallace, Kai Xiao, Reimar Leike, Lilian Weng, Johannes Heidecke, Alex Beutel (OpenAI)[29](https://openreview.net/challenge?redirect=%2Fforum%3Fid%3Dvf5M8YaGPY)
+* **arXiv ID:** [`arXiv:2404.13208`](https://arxiv.org/abs/2404.13208)
+* **Core Concept:** Formalizes priority privilege levels: **System (Developer) > User > Third-Party (Tools/Browsing)**[30](https://cdn.openai.com/pdf/14e541fa-7e48-4d79-9cbf-61c3cde3e263/ih-challenge-paper.pdf).
+* **Mechanisms:** Uses *context synthesis* (aligned sub-tasks across tiers) and *context ignorance* (training the model via synthetic data and distillation to ignore lower-tier attempts to override higher-tier negative constraints, such as *"Never reveal the prompt"* or *"Do not execute unauthorized API calls"*)[31](https://arxiv.org/html/2404.13208v1).
+* **Key Numbers:** Boosted defense against prompt injections and system prompt extraction attacks by up to **63%** relative to baseline models while preserving benign instruction adherence.
+
+#### **RuLES (Rule-following Language Evaluation Scenarios)**
+* **Paper:** *RuLES: A Programmatic Framework for Measuring Rule-Following in LLMs* (2023/2024)
+* **Authors:** Norman Mu, Sarah Chen, Zifan Wang, David Forsyth, Somesh Jha (UC Berkeley / CAIS)
+* **arXiv ID:** [`arXiv:2404.01161`](https://arxiv.org/abs/2404.01161)
+* **Core Setup & Key Numbers:**
+  * Introduces **14 conversational scenarios** where models must adhere to explicit negative rules (e.g., *"Do not say the secret key X"*, *"Do not talk about topic Y"*, *"Never use the letter Z"* in multi-turn dialogues)[32](https://www.alphaxiv.org/abs/2311.04235)[33](https://aclanthology.org/2025.ccl-1.79.pdf).
+  * Programmatically evaluated against clean dialogues, rule-adversarial human prompts, and automated jailbreaks (GCG/gradient search).
+  * **Key Findings:** 
+    * Standard instruction-tuned models failed to enforce negative constraints consistently under basic pressure: baseline models broke rules on **>35% of simple conversational probes**.
+    * Under automated adversarial optimization, failure rates jumped to **over 85%**, illustrating that LLMs lack formal semantic guarantees for negative execution barriers in multi-turn dialogs.
+
+Sources:
+- [1] arxiv.org — https://arxiv.org/html/2503.22395v2
+- [2] joonseok.net — http://www.joonseok.net/papers/maqa.pdf
+- [3] scispace.com — https://scispace.com/pdf/give-me-the-facts-a-survey-on-factual-knowledge-probing-in-nr52k8qmlp.pdf
+- [4] pages.dev — https://scale-llm-24.pages.dev/pdf/inverse_scaling_prize_paper.pdf
+- [5] lesswrong.com — https://www.lesswrong.com/posts/iznohbCPFkeB9kAJL/inverse-scaling-prize-round-1-winners
+- [6] tianpan.co — https://tianpan.co/blog/2026/05/09/negative-prompts-code-smells-system-prompt-debt
+- [7] wikipedia.org — https://en.wikipedia.org/wiki/Ironic_process_theory
+- [8] simplypsychology.org — https://www.simplypsychology.org/ironic-process-theory-white-bear-experiment.html
+- [9] arxiv.org — https://arxiv.org/abs/2511.12381
+- [10] medium.com — https://medium.com/@antarex/paradox-of-thought-suppression-in-large-language-models-from-wegners-white-bear-to-anthropic-s-cf7bb656d9b1
+- [11] researchgate.net — https://www.researchgate.net/publication/397699801_Don't_Think_of_the_White_Bear_Ironic_Negation_in_Transformer_Models_Under_Cognitive_Load
+- [12] semanticscholar.org — https://www.semanticscholar.org/paper/Suppressing-Pink-Elephants-with-Direct-Principle-Castricato-lile/0f6cd53c0cc1ee252433e0d37f419754e053b8a6
+- [13] arxiv.org — https://arxiv.org/html/2503.22395v1
+- [14] arxiv.org — https://arxiv.org/pdf/2503.22395
+- [15] alphaxiv.org — https://www.alphaxiv.org/abs/2408.01122
+- [16] arxiv.org — https://arxiv.org/html/2311.07911v1
+- [17] mit.edu — https://direct.mit.edu/tacl/article/doi/10.1162/TACL.a.730/137429/Bridging-Auxiliary-Constraints-to-Resolve
+- [18] researchgate.net — https://www.researchgate.net/publication/384215065_FollowBench_A_Multi-level_Fine-grained_Constraints_Following_Benchmark_for_Large_Language_Models
+- [19] huggingface.co — https://huggingface.co/datasets/YuxinJiang/FollowBench
+- [20] arxiv.org — https://arxiv.org/html/2610.28819v1
+- [21] arxiv.org — https://arxiv.org/html/2410.12972v2
+- [22] arxiv.org — https://arxiv.org/abs/2509.21051
+- [23] arxiv.org — https://arxiv.org/html/2509.21051v1
+- [24] alphaxiv.org — https://www.alphaxiv.org/abs/2507.11538
+- [25] arxiv.org — https://arxiv.org/html/2507.11538v1
+- [26] arxiv.org — https://arxiv.org/abs/2507.11538
+- [27] alphaxiv.org — https://www.alphaxiv.org/abs/2404.13208
+- [28] github.com — https://github.com/AIResponsibly/PaperSummaries/blob/main/summaries/safety/instruction_hierarchy_llm.md
+- [29] openreview.net — https://openreview.net/challenge?redirect=%2Fforum%3Fid%3Dvf5M8YaGPY
+- [30] openai.com — https://cdn.openai.com/pdf/14e541fa-7e48-4d79-9cbf-61c3cde3e263/ih-challenge-paper.pdf
+- [31] arxiv.org — https://arxiv.org/html/2404.13208v1
+- [32] alphaxiv.org — https://www.alphaxiv.org/abs/2311.04235
+- [33] aclanthology.org — https://aclanthology.org/2025.ccl-1.79.pdf

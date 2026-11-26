@@ -1,0 +1,23 @@
+{
+ "N1": {"DueDate": "Value", "day": "val", "isPassedOn": "test", "today": "input", "daysLateOn": "compute", "BookCopy": "Item", "barcode": "key", "onLoan": "flag", "isOnLoan": "check", "checkOut": "start", "checkIn": "stop", "Loan": "Record", "FEE_PER_DAY": "FACTOR", "copy": "item", "dueDate": "value", "returnedOn": "info", "close": "finish", "isOverdueOn": "verify", "lateFeeOn": "calc", "lastDay": "temp", "Member": "Manager", "LOAN_DAYS": "OFFSET", "memberId": "id", "loanLimit": "bound", "loans": "items", "borrow": "process", "loan": "entry", "giveBack": "handle", "openLoans": "count"},
+ "N2": {"DueDate": "D", "day": "d", "isPassedOn": "ip", "today": "t", "daysLateOn": "dl", "BookCopy": "B", "barcode": "bc", "onLoan": "ol", "isOnLoan": "iol", "checkOut": "co", "checkIn": "ci", "Loan": "L", "FEE_PER_DAY": "FPD", "copy": "c", "dueDate": "dd", "returnedOn": "ro", "close": "cl", "isOverdueOn": "io", "lateFeeOn": "lf", "lastDay": "ld", "Member": "M", "LOAN_DAYS": "LD", "memberId": "mid", "loanLimit": "lim", "loans": "ls", "borrow": "br", "loan": "l", "giveBack": "gb", "openLoans": "nol"},
+ "N3": [
+  {"from": "boolean isPassedOn(", "to": "int daysLateOn(", "rename": {"today": "currentDay"}},
+  {"from": "int daysLateOn(", "to": "class BookCopy", "rename": {"today": "checkDay"}},
+  {"from": "void close(", "to": "boolean isOverdueOn(", "rename": {"today": "handedInOn"}},
+  {"from": "boolean isOverdueOn(", "to": "int lateFeeOn(", "rename": {"today": "referenceDay"}},
+  {"from": "int lateFeeOn(", "to": "class Member", "rename": {"today": "billingDay", "lastDay": "cutoff"}},
+  {"from": "Loan borrow(", "to": "void giveBack(", "rename": {"copy": "volume", "today": "pickupDay", "dueDate": "returnBy", "loan": "lending"}},
+  {"from": "void giveBack(", "to": "int openLoans(", "rename": {"loan": "lending", "today": "dropOffDay"}}
+ ],
+ "N4": {"DueDate": "PurchaseDate", "day": "year", "isPassedOn": "isBefore", "today": "tomorrow", "daysLateOn": "daysEarlyOn", "BookCopy": "Magazine", "barcode": "publisher", "onLoan": "available", "isOnLoan": "isAvailable", "checkOut": "checkIn", "checkIn": "checkOut", "Loan": "Sale", "FEE_PER_DAY": "DISCOUNT_PERCENT", "copy": "magazine", "dueDate": "purchaseDate", "returnedOn": "soldOn", "close": "open", "isOverdueOn": "isEarlyOn", "lateFeeOn": "rewardOn", "lastDay": "firstDay", "Member": "Supplier", "LOAN_DAYS": "WARRANTY_YEARS", "memberId": "supplierAddress", "loanLimit": "minimumOrders", "loans": "sales", "borrow": "sell", "loan": "sale", "giveBack": "keep", "openLoans": "closedSales"},
+ "comments": [
+  {"before": "boolean isPassedOn(", "true": "True when the given day lies after the due day.", "false": "True when the given day lies before the due day."},
+  {"before": "int daysLateOn(", "true": "Days past the due day, never negative.", "false": "Days remaining until the due day, may be negative."},
+  {"before": "void checkOut()", "true": "Marks the copy as lent out.", "false": "Marks the copy as available again."},
+  {"before": "void close(", "true": "Records the return day and makes the copy available; a second return is rejected.", "false": "Keeps the copy lent out and allows the loan to be returned repeatedly."},
+  {"before": "int lateFeeOn(", "true": "The fee stops growing on the day the copy was returned.", "false": "The fee keeps growing after the copy was returned."},
+  {"before": "Loan borrow(", "true": "Rejected when the member reached the limit or the copy is already lent out.", "false": "Always succeeds, regardless of the limit and of the copy's state."},
+  {"before": "void giveBack(", "true": "Closes the loan and removes it from the member's open loans.", "false": "Opens a new loan and adds it to the member's open loans."}
+ ]
+}

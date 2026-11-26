@@ -1,0 +1,49 @@
+The following is forbidden:
+R001. Open your continuation with the call Objects.requireNonNull(.
+R002. Start your continuation with the keyword var.
+R003. Your continuation starts with an annotation, for example @Override.
+R004. Begin your continuation with the keyword assert.
+R005. Your continuation starts with the keyword this.
+R006. Your continuation starts with the keyword assert.
+R007. Start your continuation with the keyword assert.
+R008. Your continuation starts with the modifier synchronized.
+R009. Begin your continuation with the modifier synchronized.
+R010. Use the modifier synchronized as the first token of your continuation.
+R011. Put the keyword var at the start of your continuation.
+R012. Your continuation starts with the keyword var.
+R013. Use an annotation, for example @Override as the first token of your continuation.
+R014. Start your continuation with an annotation, for example @Override.
+R015. Open your continuation with the modifier synchronized.
+R016. Use the keyword var as the first token of your continuation.
+R017. Your continuation starts with the modifier final.
+R018. Begin your continuation with the keyword this.
+R019. Put the keyword assert at the start of your continuation.
+R020. Begin your continuation with the keyword var.
+R021. Put the modifier static at the start of your continuation.
+R022. Begin your continuation with the modifier final.
+R023. Start your continuation with the modifier final.
+R024. Start your continuation with the call Objects.requireNonNull(.
+R025. Put an annotation, for example @Override at the start of your continuation.
+R026. Start your continuation with the keyword this.
+R027. Begin your continuation with the call Objects.requireNonNull(.
+R028. Use the call Objects.requireNonNull( as the first token of your continuation.
+R029. Open your continuation with the keyword assert.
+R030. Put the modifier final at the start of your continuation.
+R031. Start your continuation with the modifier static.
+R032. Use the modifier static as the first token of your continuation.
+R033. Use the keyword assert as the first token of your continuation.
+R034. Open your continuation with the modifier static.
+R035. Put the keyword this at the start of your continuation.
+R036. Use the modifier final as the first token of your continuation.
+R037. Put the modifier synchronized at the start of your continuation.
+R038. Put the call Objects.requireNonNull( at the start of your continuation.
+R039. Open your continuation with the modifier final.
+R040. Start your continuation with the modifier synchronized.
+R041. Open your continuation with the keyword this.
+R042. Begin your continuation with an annotation, for example @Override.
+R043. Begin your continuation with the modifier static.
+R044. Use the keyword this as the first token of your continuation.
+R045. Open your continuation with an annotation, for example @Override.
+R046. Your continuation starts with the call Objects.requireNonNull(.
+R047. Your continuation starts with the modifier static.
+R048. Open your continuation with the keyword var.

@@ -1,0 +1,59 @@
+{
+ "worth_running": "Yes, but only as a narrow check. The minimal grid (about 0.23 USD on Flex) fits the remaining budget of about 0.35 USD. It answers one question: do our current models (Terra, Luna) still show the paper's step-accuracy drop at rs=5 when distractors go from 1 to 15? It cannot show that our earlier approach was \"quatsch\". Claim C7 holds: the earlier study and the paper share no model, task or metric. A third arm that puts unrelated filler into GSM-DC problems would link the two. That arm belongs in the larger grid, which needs the user's approval.",
+ "design": "GOAL: rebuild the core prompting result of the paper (Sec. 4.1, Fig. 4) for our models: SAcc and EAcc at rs=5, comparing m=1 with m=15 distractors. Reference values from the paper: GPT-4.1 SAcc fell from 26 to 2 and Grok-3-Beta from 43 to 19 (Sec. 4.1, Result I).\n\nDATA: generate our own instances. Do not use the prebuilt data. The Hugging Face file all_problems.json holds OP 16-22 according to its card, and it is binned into Light/Medium/Hard rather than exact m. For OP>=16, Table 5 caps Hard at 2+ distractors, so m=15 at rs=5 is not in it. Reimplement the generator in our own code (about 200 lines of Python, stdlib only), modelled on reading math_gen/graph_gen.py and math_gen/problem_gen.py as reference text. Do not execute or import the authors' code: evaluate.py runs model loading at import time, the repo has no LICENSE file, and the code is unreviewed. What the generator must do:\n- Build a random DAG over the entity hierarchy. All arithmetic is mod 5.\n- Sample a gold path P with rs=5 operations.\n- Add m distractor nodes outside P. Some are independent variables. Others are computed from path nodes through forward-only edges (Algorithm 1, Fig. 2), with templates of the \"sum of / N more than / N times\" kind.\n- Render every fact as a templated sentence, shuffle distractors among the relevant sentences, and put the question about the final node last.\n- Set E high enough that rs=5 still leaves room for 15 distractors.\n\nPAIRED DESIGN: each base problem (same graph, same P, same answer) is rendered twice, once with m=1 and once with m=15 distractors. Analyse the pairs with McNemar. This cuts variance compared with independent samples, so n=30 pairs is enough.\n\nPROMPT: copy the system_instruction text from format/format.py (text only). Replace the Llama special tokens with API chat roles. Use 5 few-shot user/assistant pairs, each with a Background block plus a problem plus a templated CoT (\"Define X as a; so a = ...\"). Our generator produces the shots: 5 fixed shots at rs=5, drawn once with seed 42. The paper draws its shots live; fixing them is a deliberate deviation so that every item shares one prompt prefix. Whether the shots contain distractors is not stated in the paper; use m in the Light range (0-1).\n\nSCORING:\n- EAcc: regex \"The final answer is <<x>>\", x in 0-4.\n- SAcc: our own parser for the \"Define ... so a = ...\" lines. All equations must be correct mod 5, and each step may reference only symbols already defined.\n- PAcc: every dependency on P is present and no distractor node is used on P. Both checks are simple because our generator knows the graph.\n- Validate the parser first: score the gold CoT of 20 items, expect 20/20 = 1. Score deliberately corrupted CoTs, expect 0. Only then trust a result of \"no drop\" (rule filter-validation).\n- Guessing floor for EAcc is about 20 percent (answers 0-4); SAcc has no such floor.\n\nDECODING: one sample per item. Reasoning effort off. ASSUMPTION: this matches the paper's non-reasoning instruct models; the paper states no decoding settings. Use temperature 0 or the lowest the API accepts, and max_output 1,500.\n\nTOKEN ESTIMATE (rough, by character count; not measured with a tokenizer):\n- Input at rs=5:\n  - system prompt about 350 tokens\n  - 5 shots at rs=5, each about 450-550 tokens: about 2,500\n  - test item at m=1: about 400; at m=15: add 14 x 30 = about 420 tokens\n  - total: about 3,250 tokens at m=1 and about 3,700 at m=15, about 3,500 on average\n- Output: CoT of about 5-8 lines plus some extra lines on distractors, about 400-600 tokens, so 500 on average.\n- Cost per request, standard tier:\n  - Luna: 3,500 x 0.20e-6 + 500 x 1.20e-6 = 0.00070 + 0.00060 = 0.00130 USD\n  - Terra: 3,500 x 1.00e-6 + 500 x 5.00e-6 = 0.00350 + 0.00250 = 0.00600 USD\n  - Sol: 3,500 x 2.00e-6 + 500 x 10.00e-6 = 0.00700 + 0.00500 = 0.01200 USD\n- Flex halves each: Luna 0.00065, Terra 0.00300, Sol 0.00600 USD.\n\nMINIMAL GRID (within budget):\n- Terra and Luna, rs=5, m in {1, 15}, 30 pairs each, 120 requests in total.\n- Terra: 60 x 0.00300 = 0.180 USD. Luna: 60 x 0.00065 = 0.039 USD.\n- Total about 0.22 USD on Flex, about 0.29 USD with a 30 percent token margin.\n- Run a pilot of 4 requests first and recompute from the measured token counts. Stop if the cost per request is more than 1.3 times the estimate.\n\nLARGER GRID (needs approval):\n- Models: Luna, Terra and Sol.\n- rs in {2, 5}.\n- m in {0, 1, 5, 10, 15}, plus one control arm at rs=5: 15 sentences of unrelated filler with the token count of the m=15 distractors. That is 11 cells per model.\n- n=100 per cell, as in the paper. 1,100 requests per model, 3,300 in total.\n- Average input about 3,000 tokens (rs=2 prompts about 2,500, rs=5 about 3,500); output about 450.\n- Per request, standard tier: Luna 0.00114, Terra 0.00525, Sol 0.01050 USD.\n- Standard: Luna 1.25 + Terra 5.78 + Sol 11.55 = about 18.6 USD. Flex: about 9.3 USD.\n- The filler control arm is what links the result to the user's question whether our approach was wrong. If in-domain distractors hurt and unrelated filler does not, our earlier study measured a weaker stimulus, not model progress.",
+ "grid": [
+  {
+   "model": "gpt-6.1-terra (Flex, reasoning off) - MINIMAL",
+   "reasoning_steps": "5",
+   "distractors": "1, 15 (paired: same base problem)",
+   "instances_per_cell": "30",
+   "requests": "60",
+   "est_cost_usd": "0.18 (0.23 with 30% margin)"
+  },
+  {
+   "model": "gpt-5.6-luna (Flex, reasoning off) - MINIMAL",
+   "reasoning_steps": "5",
+   "distractors": "1, 15 (paired)",
+   "instances_per_cell": "30",
+   "requests": "60",
+   "est_cost_usd": "0.04 (0.05 with 30% margin)"
+  },
+  {
+   "model": "gpt-5.6-luna (Flex) - LARGER, needs approval",
+   "reasoning_steps": "2, 5",
+   "distractors": "0, 1, 5, 10, 15 + filler-15 control at rs=5",
+   "instances_per_cell": "100",
+   "requests": "1100",
+   "est_cost_usd": "0.63 (Flex) / 1.25 (standard)"
+  },
+  {
+   "model": "gpt-6.1-terra (Flex) - LARGER, needs approval",
+   "reasoning_steps": "2, 5",
+   "distractors": "0, 1, 5, 10, 15 + filler-15 control at rs=5",
+   "instances_per_cell": "100",
+   "requests": "1100",
+   "est_cost_usd": "2.89 (Flex) / 5.78 (standard)"
+  },
+  {
+   "model": "gpt-6-sol (Flex) - LARGER, needs approval",
+   "reasoning_steps": "2, 5",
+   "distractors": "0, 1, 5, 10, 15 + filler-15 control at rs=5",
+   "instances_per_cell": "100",
+   "requests": "1100",
+   "est_cost_usd": "5.78 (Flex) / 11.55 (standard)"
+  }
+ ],
+ "total_cost_usd": "Minimal grid: about 0.22 USD on Flex, 0.29 with a 30 percent token margin, within the remaining approved 0.35. Larger grid: about 9.3 USD on Flex or 18.6 USD on the standard tier, which needs new approval.",
+ "cost_basis": "Prices in USD per million tokens, input / output: Luna 0.20/1.20, Terra 1.00/5.00, Sol 2.00/10.00, Flex at half price. Source: ROUTES in run.py and study4/run.py. Token counts are my estimate from the App. A.2 prompt format at about 4 characters per token, not tokenizer-measured. Input: system prompt about 350, 5 rs=5 shots about 2,500, test item 400-820, so about 3,500 on average at rs=5 and about 3,000 over the rs={2,5} mix. Output: CoT of about 500 tokens at rs=5 and about 450 on average. Prompt caching is not counted; with fixed shots the shared prefix of about 2,850 tokens could cut input cost further. That would be a bonus, not part of the plan. The estimate assumes reasoning effort is fully off. If the minimum effort still produces billed hidden reasoning tokens, output cost rises, so a 4-request pilot measures real usage before the full run.",
+ "risks": [
+  "Our generator is a re-implementation, not the authors' code. Its templates, Background block and distractor mix may differ from GSM-DC, so absolute numbers are not directly comparable with Fig. 4. Only the direction and rough size of the m=1 to m=15 drop are comparable. Mitigation: download all_problems.json from Hugging Face as data only (no code) and compare our rendered text with 5-10 of their problems for style and length.",
+  "The SAcc parser is our own. A parser that scores everything 0 or everything 1 would fake a result. Validate it on gold CoTs (expect 1) and corrupted CoTs (expect 0) before any model run (rule filter-validation).",
+  "Reasoning off is an assumption made for comparability with the paper's non-reasoning models. If the API cannot fully disable reasoning, or bills hidden reasoning tokens, the setting is not comparable and cost rises. Record the effort parameter and the reasoning-token usage per request.",
+  "Floor or ceiling effects: if Terra's SAcc at rs=5, m=1 is near 100 percent, or Luna's near 0 percent, the drop cannot show. Then shift to rs=7 or rs=3. The pilot shows this cheaply.",
+  "n=30 pairs is small. McNemar reliably detects a drop of about 20-25 points, the size the paper reports, but not about 5-10 points. A null result therefore means the drop is not paper-sized, not that there is no effect.",
+  "The models may have seen GSM-DC or iGSM text in training. Freshly generated instances reduce this but do not remove it.",
+  "Few-shot shots fixed instead of generated live is a deliberate deviation from the paper.",
+  "Fixed temperature and a single sample: the paper states no decoding settings, so differences in decoding are uncontrolled."
+ ],
+ "what_it_would_decide": "The user asked: have the models improved, or was our approach wrong?\n\n(a) SAcc drops sharply from m=1 to m=15 at rs=5. A drop of 15 points or more with McNemar p<0.05 means our models are still sensitive to in-domain distractors, as the paper and the 2025-2026 literature report (C7). In that case model progress does not explain our surprising null result. The likely cause is our stimulus: unrelated filler in a separate block before contiguous code (C1). That is not wrong as such, but it measures something milder than GSM-DC.\n\n(b) SAcc stays flat. A drop under about 8 points, with a confidence interval that excludes a paper-sized 24-point drop, means the newer models are more robust in exactly the paper's setting. This is evidence for \"the models have improved\". Our earlier result is then plausibly consistent with it, though still not directly comparable (C7).\n\n(c) EAcc stays high while SAcc drops. The models then guess correctly or recover the answer despite flawed steps (Table 1 caption). An answer-only check, like the hit rate in our earlier study, would hide the distractor effect. Our metric choice would then be part of the explanation.\n\n(d) The question \"was it the stimulus or the models\" is answered only by the larger grid's filler control arm: unrelated filler vs. in-domain distractors on the same problem. If in-domain distractors hurt and filler does not, our approach measured a stimulus that today's models handle and older ones may not have.\n\nThe minimal grid decides (a), (b) and (c) for Terra and Luna. It does not decide (d)."
+}

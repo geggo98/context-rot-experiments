@@ -1,0 +1,146 @@
+{
+ "code-128k": {
+  "chars": 507289,
+  "file": "fillers/code-128k.txt",
+  "kind": "code",
+  "sha256": "7d4ff6b96b0a78e526c992ddbad5e03e9d83a5d67443de8874c3a55413eb49d1",
+  "size": 128000,
+  "tokens": 127322
+ },
+ "code-16k": {
+  "chars": 65614,
+  "file": "fillers/code-16k.txt",
+  "kind": "code",
+  "sha256": "984535c75af9c3d3b3e7f4317d3880435be7549b2ee2bae033e5031950108bac",
+  "size": 16000,
+  "tokens": 15855
+ },
+ "code-1k": {
+  "chars": 4641,
+  "file": "fillers/code-1k.txt",
+  "kind": "code",
+  "sha256": "0f91848c945d1cd9c503c05e3cff83296f19e622051dbc38d0465598572ed4f3",
+  "size": 1000,
+  "tokens": 985
+ },
+ "code-4k": {
+  "chars": 17986,
+  "file": "fillers/code-4k.txt",
+  "kind": "code",
+  "sha256": "980ff31673b18f7743cf999399ef05c9f42a930db7ef4749f78eac65d8d3c9a0",
+  "size": 4000,
+  "tokens": 3944
+ },
+ "code-64k": {
+  "chars": 254177,
+  "file": "fillers/code-64k.txt",
+  "kind": "code",
+  "sha256": "fea8ac3b7d17f3e5938528b541ea54514c3f21f1df715243969fad665420d7d5",
+  "size": 64000,
+  "tokens": 63640
+ },
+ "foreign-1k": {
+  "chars": 3856,
+  "file": "fillers/foreign-1k.txt",
+  "kind": "foreign",
+  "sha256": "68424cf23b76226320baa7d7bb258a0cb046bf7dbd9407bb01053c3935cda845",
+  "size": 1000,
+  "tokens": 969
+ },
+ "foreign-4k": {
+  "chars": 16539,
+  "file": "fillers/foreign-4k.txt",
+  "kind": "foreign",
+  "sha256": "48acf7d8ac8ce04f763fd75a2895641caa053f717299cfc6439f22140bd4223e",
+  "size": 4000,
+  "tokens": 3961
+ },
+ "foreign-7k": {
+  "chars": 29602,
+  "file": "fillers/foreign-7k.txt",
+  "kind": "foreign",
+  "sha256": "e56070573f5fcb216a0c2aef24a368a74935ee6cab127722b1ef5a44b45e732c",
+  "size": 7000,
+  "tokens": 6877
+ },
+ "math-128k": {
+  "chars": 349067,
+  "file": "fillers/math-128k.txt",
+  "kind": "math",
+  "sha256": "c3ec08563cec37de024009c72b8b29d95f7e5a213e2f2031a4f6965c60bed65a",
+  "size": 128000,
+  "tokens": 127973
+ },
+ "math-16k": {
+  "chars": 48705,
+  "file": "fillers/math-16k.txt",
+  "kind": "math",
+  "sha256": "9d2e2e2472490bafbe82adaba0f0f4d1caab60c12609b492f09d7935caa0d864",
+  "size": 16000,
+  "tokens": 15994
+ },
+ "math-1k": {
+  "chars": 3466,
+  "file": "fillers/math-1k.txt",
+  "kind": "math",
+  "sha256": "1ba6e9a98645373a1125c96b1a285e11788b1115e5df178f875c5b0a61229f15",
+  "size": 1000,
+  "tokens": 942
+ },
+ "math-4k": {
+  "chars": 12148,
+  "file": "fillers/math-4k.txt",
+  "kind": "math",
+  "sha256": "639ff0e359d20e47e2084435e430205b7faa4f2effb760035bcefb9df69ed610",
+  "size": 4000,
+  "tokens": 3946
+ },
+ "math-64k": {
+  "chars": 177465,
+  "file": "fillers/math-64k.txt",
+  "kind": "math",
+  "sha256": "adada9e9cad4790ce4a5fced09b9d1badee2690fa112950e0d70a8a47ebe0a3f",
+  "size": 64000,
+  "tokens": 63999
+ },
+ "prose-128k": {
+  "chars": 508492,
+  "file": "fillers/prose-128k.txt",
+  "kind": "prose",
+  "sha256": "ec7f81c92f4fa6687e6d0decf32154f9ab57545d045bb47a153bbed1c16590fe",
+  "size": 128000,
+  "tokens": 127867
+ },
+ "prose-16k": {
+  "chars": 60904,
+  "file": "fillers/prose-16k.txt",
+  "kind": "prose",
+  "sha256": "a1074cbe8f010d8671c7f2d22f1adfc5e87aaa8a234936b1ee5df0992d7ed498",
+  "size": 16000,
+  "tokens": 15936
+ },
+ "prose-1k": {
+  "chars": 3047,
+  "file": "fillers/prose-1k.txt",
+  "kind": "prose",
+  "sha256": "d809ee42d4f7abd85106cdc3b66930202ed3a8611829c45914d1c5014e5e8ade",
+  "size": 1000,
+  "tokens": 1000
+ },
+ "prose-4k": {
+  "chars": 13425,
+  "file": "fillers/prose-4k.txt",
+  "kind": "prose",
+  "sha256": "e1d00a6f7f25391d203f3900a98dfd628f4fa16e06a9b9c11c97bda4bf3e6e2d",
+  "size": 4000,
+  "tokens": 3866
+ },
+ "prose-64k": {
+  "chars": 249793,
+  "file": "fillers/prose-64k.txt",
+  "kind": "prose",
+  "sha256": "75b08ebdef7269ae4667d5650d4db50d8800e2507c102d2741e3e0ffbb56dca9",
+  "size": 64000,
+  "tokens": 63781
+ }
+}

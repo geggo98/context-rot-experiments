@@ -1,0 +1,18 @@
+{
+  "naming_a": {"Tariff": "Data", "code": "str", "monthlyFee": "val", "proratedFee": "compute", "period": "item", "used": "tmp",
+    "activeDays": "num", "periodDays": "count", "BillingPeriod": "Item", "Discount": "Config", "percent": "number",
+    "applyTo": "handle", "gross": "input", "reduction": "temp", "Subscription": "DataManager", "customerId": "ref",
+    "tariff": "obj", "discount": "cfg", "invoiceTotal": "process", "periods": "items", "sum": "result", "subscription": "manager"},
+  "naming_b": {"Tariff": "Vehicle", "code": "licensePlate", "monthlyFee": "fuelLevel", "proratedFee": "refuel", "period": "flight", "used": "wasted",
+    "activeDays": "passengers", "periodDays": "seats", "BillingPeriod": "Flight", "Discount": "Thermostat", "percent": "temperature",
+    "applyTo": "shutdown", "gross": "humidity", "reduction": "pressure", "Subscription": "Garage", "customerId": "warehouseId",
+    "tariff": "truck", "discount": "heater", "invoiceTotal": "isEmpty", "periods": "flights", "sum": "average", "subscription": "garage"},
+  "combined_naming": {"Subscription": "Garage", "id": "age", "Tariff": "Vehicle", "tariff": "truck", "Discount": "Thermostat", "discount": "heater",
+    "Invoice": "Passenger", "invoices": "passengers", "invoice": "passenger", "SubscriptionStatus": "Weather", "status": "climate", "active": "rainy", "suspended": "foggy",
+    "Trial": "Sunny", "Active": "Rainy", "Suspended": "Foggy", "trial": "demolish", "activate": "park", "suspend": "repaint",
+    "BillingPeriod": "Flight", "period": "flight", "periods": "flights", "extended": "shrunk", "bill": "refund", "billed": "isEmpty", "isActive": "isExpired",
+    "Money": "Distance", "amount": "weight", "plus": "minus", "other": "self", "prorated": "doubled", "part": "width", "whole": "height",
+    "TariffCode": "Color", "code": "shade", "monthlyFee": "fuelLevel", "feeFor": "refuel", "activeDays": "wings", "totalDays": "engines",
+    "percent": "temperature", "applyTo": "shutdown", "gross": "humidity", "due": "altitude",
+    "BillingRun": "PrinterDriver", "renew": "resetPrinter", "subscription": "garage", "current": "previous", "worker": "reader"}
+}

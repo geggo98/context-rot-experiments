@@ -1,0 +1,909 @@
+MOBY-DICK;
+
+or, THE WHALE.
+
+By Herman Melville
+
+CONTENTS
+
+ETYMOLOGY.
+
+EXTRACTS (Supplied by a Sub-Sub-Librarian).
+
+CHAPTER 1. Loomings.
+
+CHAPTER 2. The Carpet-Bag.
+
+CHAPTER 3. The Spouter-Inn.
+
+CHAPTER 4. The Counterpane.
+
+CHAPTER 5. Breakfast.
+
+CHAPTER 6. The Street.
+
+CHAPTER 7. The Chapel.
+
+CHAPTER 8. The Pulpit.
+
+CHAPTER 9. The Sermon.
+
+CHAPTER 10. A Bosom Friend.
+
+CHAPTER 11. Nightgown.
+
+CHAPTER 12. Biographical.
+
+CHAPTER 13. Wheelbarrow.
+
+CHAPTER 14. Nantucket.
+
+CHAPTER 15. Chowder.
+
+CHAPTER 16. The Ship.
+
+CHAPTER 17. The Ramadan.
+
+CHAPTER 18. His Mark.
+
+CHAPTER 19. The Prophet.
+
+CHAPTER 20. All Astir.
+
+CHAPTER 21. Going Aboard.
+
+CHAPTER 22. Merry Christmas.
+
+CHAPTER 23. The Lee Shore.
+
+CHAPTER 24. The Advocate.
+
+CHAPTER 25. Postscript.
+
+CHAPTER 26. Knights and Squires.
+
+CHAPTER 27. Knights and Squires.
+
+CHAPTER 28. Ahab.
+
+CHAPTER 29. Enter Ahab; to Him, Stubb.
+
+CHAPTER 30. The Pipe.
+
+CHAPTER 31. Queen Mab.
+
+CHAPTER 32. Cetology.
+
+CHAPTER 33. The Specksnyder.
+
+CHAPTER 34. The Cabin-Table.
+
+CHAPTER 35. The Mast-Head.
+
+CHAPTER 36. The Quarter-Deck.
+
+CHAPTER 37. Sunset.
+
+CHAPTER 38. Dusk.
+
+CHAPTER 39. First Night-Watch.
+
+CHAPTER 40. Midnight, Forecastle.
+
+CHAPTER 41. Moby Dick.
+
+CHAPTER 42. The Whiteness of the Whale.
+
+CHAPTER 43. Hark!
+
+CHAPTER 44. The Chart.
+
+CHAPTER 45. The Affidavit.
+
+CHAPTER 46. Surmises.
+
+CHAPTER 47. The Mat-Maker.
+
+CHAPTER 48. The First Lowering.
+
+CHAPTER 49. The Hyena.
+
+CHAPTER 50. Ahab’s Boat and Crew. Fedallah.
+
+CHAPTER 51. The Spirit-Spout.
+
+CHAPTER 52. The Albatross.
+
+CHAPTER 53. The Gam.
+
+CHAPTER 54. The Town-Ho’s Story.
+
+CHAPTER 55. Of the Monstrous Pictures of Whales.
+
+
+```latex
+\documentclass[12pt]{book}[2005/09/16]
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%% PACKAGES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[utf8]{inputenc}[2006/05/05]
+
+\usepackage{ifthen}[2001/05/26]  %% Logical conditionals
+
+\usepackage{amsmath}[2000/07/18] %% Displayed equations
+\usepackage{amssymb}[2002/01/22] %% and additional symbols
+
+\usepackage{alltt}[1997/06/16]   %% boilerplate, credits, license
+
+\usepackage{array}[2005/08/23]   %% extended array/tabular features
+\usepackage{dcolumn}
+
+                                 %% extended footnote capabilities
+\usepackage[symbol,perpage]{footmisc}[2005/03/17]
+\usepackage{perpage}[2006/07/15]
+
+\usepackage{multicol}
+
+\usepackage{graphicx}[1999/02/16]%% For diagrams
+\usepackage{wrapfig}%% For diagram on 219.png
+
+\IfFileExists{indentfirst.sty}{%
+  \usepackage{indentfirst}[1995/11/23]
+}{}
+
+\usepackage{calc}[2005/08/06]
+
+% for running heads
+\usepackage{fancyhdr}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%% Interlude:  Set up PRINTING (default) or SCREEN VIEWING %%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% ForPrinting=true (default)           false
+% Asymmetric margins                   Symmetric margins
+% Black hyperlinks                     Blue hyperlinks
+% Start Preface, ToC, etc. recto       No blank verso pages
+%
+% Chapter-like ``Sections'' start both recto and verso in the scanned
+% book. This behavior has been retained.
+\newboolean{ForPrinting}
+
+%% UNCOMMENT the next line for a PRINT-OPTIMIZED VERSION of the text %%
+%\setboolean{ForPrinting}{true}
+
+%% Initialize values to ForPrinting=false
+\newcommand{\Margins}{hmarginratio=1:1}     % Symmetric margins
+\newcommand{\HLinkColor}{blue}              % Hyperlink color
+\newcommand{\PDFPageLayout}{SinglePage}
+\newcommand{\TransNote}{Transcriber's Note}
+\newcommand{\TransNoteCommon}{%
+  Minor presentational changes, and minor typographical and numerical
+  corrections, have been made without comment. All textual changes are
+  detailed in the \LaTeX\ source file.
+  \bigskip
+}
+
+\newcommand{\TransNoteText}{%
+  \TransNoteCommon
+
+  This PDF file is optimized for screen viewing, but may easily be
+  recompiled for printing. Please see the preamble of the \LaTeX\
+```
+
+
+```java
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.apache.commons.lang3;
+
+import java.lang.annotation.Annotation;
+import java.lang.reflect.Method;
+import java.util.Arrays;
+
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
+import org.apache.commons.lang3.exception.UncheckedException;
+
+/**
+ * Helper methods for working with {@link Annotation} instances.
+ *
+ * <p>This class contains various utility methods that make working with
+ * annotations simpler.</p>
+ *
+ * <p>{@link Annotation} instances are always proxy objects; unfortunately
+ * dynamic proxies cannot be depended upon to know how to implement certain
+ * methods in the same manner as would be done by "natural" {@link Annotation}s.
+ * The methods presented in this class can be used to avoid that possibility. It
+ * is of course also possible for dynamic proxies to actually delegate their
+ * e.g. {@link Annotation#equals(Object)}/{@link Annotation#hashCode()}/
+ * {@link Annotation#toString()} implementations to {@link AnnotationUtils}.</p>
+ *
+ * <p>#ThreadSafe#</p>
+ *
+ * @since 3.0
+ */
+public class AnnotationUtils {
+
+    /**
+     * A style that prints annotations as recommended.
+     */
+    private static final ToStringStyle TO_STRING_STYLE = new ToStringStyle() {
+        /** Serialization version */
+        private static final long serialVersionUID = 1L;
+
+        {
+            setDefaultFullDetail(true);
+            setArrayContentDetail(true);
+            setUseClassName(true);
+            setUseShortClassName(true);
+            setUseIdentityHashCode(false);
+            setContentStart("(");
+            setContentEnd(")");
+            setFieldSeparator(", ");
+            setArrayStart("[");
+            setArrayEnd("]");
+        }
+
+        /**
+         * {@inheritDoc}
+         */
+        @Override
+        protected void appendDetail(final StringBuffer buffer, final String fieldName, Object value) {
+            if (value instanceof Annotation) {
+                value = AnnotationUtils.toString((Annotation) value);
+            }
+            super.appendDetail(buffer, fieldName, value);
+        }
+
+        /**
+```
+
+
+```java
+import java.util.List;
+
+record Cents(int amount) {
+    Cents raisedBy(Cents other) { return new Cents(amount + other.amount); }
+    Cents scaledBy(int factor) { return new Cents(amount * factor); }
+    Cents halved() { return new Cents(amount / 2); }
+    Cents cappedAt(Cents ceiling) { return amount > ceiling.amount ? ceiling : this; }
+}
+
+record Stay(int enteredAt, int leftAt) {
+    static final int MINUTES_PER_HOUR = 60;
+    int minutes() { return leftAt - enteredAt; }
+    int startedBlocks(int blockMinutes) { return (minutes() + blockMinutes - 1) / blockMinutes; }
+    int startedHours() { return startedBlocks(MINUTES_PER_HOUR); }
+    Stay shortenedBy(int freeMinutes) { return new Stay(Math.min(enteredAt + freeMinutes, leftAt), leftAt); }
+}
+
+sealed interface SpotStatus permits Vacant, Taken, Held {
+    default boolean isTaken() { return this instanceof Taken; }
+}
+record Vacant() implements SpotStatus {}
+record Taken(String plate, int since) implements SpotStatus {}
+record Held(String holder) implements SpotStatus {}
+
+sealed interface Spot permits StandardSpot, ChargingSpot, AccessibleSpot {
+    Cents priced(Cents fee, Stay stay);
+}
+record StandardSpot() implements Spot {
+    public Cents priced(Cents fee, Stay stay) { return fee; }
+}
+record ChargingSpot(int kilowatts) implements Spot {
+    static final int CENTS_PER_KILOWATT = 5;
+    public Cents priced(Cents fee, Stay stay) {
+        return fee.raisedBy(new Cents(kilowatts * CENTS_PER_KILOWATT).scaledBy(stay.startedHours()));
+    }
+}
+record AccessibleSpot() implements Spot {
+    public Cents priced(Cents fee, Stay stay) { return fee.halved(); }
+}
+
+sealed interface Tariff permits DayTariff, NightTariff {
+    Cents charge(Stay stay);
+}
+record DayTariff(Cents hourlyRate, Cents dailyCap, int graceMinutes) implements Tariff {
+    static final int HOURS_PER_DAY = 24;
+    public Cents charge(Stay stay) {
+        if (stay.minutes() <= graceMinutes) { return new Cents(0); }
+        int hours = stay.startedHours();
+        Cents fullDays = dailyCap.scaledBy(hours / HOURS_PER_DAY);
+        Cents restOfDay = hourlyRate.scaledBy(hours % HOURS_PER_DAY).cappedAt(dailyCap);
+        return fullDays.raisedBy(restOfDay);
+    }
+}
+record NightTariff(Cents flatRate) implements Tariff {
+    static final int MINUTES_PER_NIGHT = 720;
+    public Cents charge(Stay stay) { return flatRate.scaledBy(stay.startedBlocks(MINUTES_PER_NIGHT)); }
+```
+
+
+
+CHAPTER 56. Of the Less Erroneous Pictures of Whales, and the True
+Pictures of Whaling Scenes.
+
+CHAPTER 57. Of Whales in Paint; in Teeth; in Wood; in Sheet-Iron; in
+Stone; in Mountains; in Stars.
+
+CHAPTER 58. Brit.
+
+CHAPTER 59. Squid.
+
+CHAPTER 60. The Line.
+
+CHAPTER 61. Stubb Kills a Whale.
+
+CHAPTER 62. The Dart.
+
+CHAPTER 63. The Crotch.
+
+CHAPTER 64. Stubb’s Supper.
+
+CHAPTER 65. The Whale as a Dish.
+
+CHAPTER 66. The Shark Massacre.
+
+CHAPTER 67. Cutting In.
+
+CHAPTER 68. The Blanket.
+
+CHAPTER 69. The Funeral.
+
+CHAPTER 70. The Sphynx.
+
+CHAPTER 71. The Jeroboam’s Story.
+
+CHAPTER 72. The Monkey-Rope.
+
+CHAPTER 73. Stubb and Flask kill a Right Whale; and Then Have a Talk
+over Him.
+
+CHAPTER 74. The Sperm Whale’s Head—Contrasted View.
+
+CHAPTER 75. The Right Whale’s Head—Contrasted View.
+
+CHAPTER 76. The Battering-Ram.
+
+CHAPTER 77. The Great Heidelburgh Tun.
+
+CHAPTER 78. Cistern and Buckets.
+
+CHAPTER 79. The Prairie.
+
+CHAPTER 80. The Nut.
+
+CHAPTER 81. The Pequod Meets The Virgin.
+
+CHAPTER 82. The Honor and Glory of Whaling.
+
+CHAPTER 83. Jonah Historically Regarded.
+
+CHAPTER 84. Pitchpoling.
+
+CHAPTER 85. The Fountain.
+
+CHAPTER 86. The Tail.
+
+CHAPTER 87. The Grand Armada.
+
+CHAPTER 88. Schools and Schoolmasters.
+
+CHAPTER 89. Fast-Fish and Loose-Fish.
+
+CHAPTER 90. Heads or Tails.
+
+CHAPTER 91. The Pequod Meets The Rose-Bud.
+
+CHAPTER 92. Ambergris.
+
+CHAPTER 93. The Castaway.
+
+CHAPTER 94. A Squeeze of the Hand.
+
+CHAPTER 95. The Cassock.
+
+CHAPTER 96. The Try-Works.
+
+CHAPTER 97. The Lamp.
+
+CHAPTER 98. Stowing Down and Clearing Up.
+
+CHAPTER 99. The Doubloon.
+
+CHAPTER 100. Leg and Arm.
+
+CHAPTER 101. The Decanter.
+
+CHAPTER 102. A Bower in the Arsacides.
+
+CHAPTER 103. Measurement of The Whale’s Skeleton.
+
+CHAPTER 104. The Fossil Whale.
+
+
+
+```latex
+  source file for instructions.
+}
+%% Re-set if ForPrinting=true
+\ifthenelse{\boolean{ForPrinting}}{%
+  \renewcommand{\Margins}{hmarginratio=2:3} % Asymmetric margins
+  \renewcommand{\HLinkColor}{black}         % Hyperlink color
+  \renewcommand{\PDFPageLayout}{TwoPageRight}
+  \renewcommand{\TransNote}{Transcriber's Note}
+  \renewcommand{\TransNoteText}{%
+    \TransNoteCommon
+
+    This PDF file is optimized for printing, but may easily be
+    recompiled for screen viewing. Please see the preamble of the
+    \LaTeX\ source file for instructions.
+  }
+}{% If ForPrinting=false, don't skip to recto
+  \renewcommand{\cleardoublepage}{\clearpage}
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%  End of PRINTING/SCREEN VIEWING code; back to packages  %%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\ifthenelse{\boolean{ForPrinting}}{%
+  \setlength{\paperwidth}{8.5in}%
+  \setlength{\paperheight}{11in}%
+  \usepackage[body={5in,7in},\Margins]{geometry}[2002/07/08]
+}{%
+  \setlength{\paperwidth}{6in}%
+  \setlength{\paperheight}{8in}%
+  \raggedbottom
+  \usepackage[body={5in,7in},\Margins,includeheadfoot]{geometry}[2002/07/08]
+}
+% \usepackage[body={5.25in,8.4in},\Margins]{geometry}[2002/07/08]
+
+\providecommand{\ebook}{00000}    % Overridden during white-washing
+\usepackage[pdftex,
+  hyperfootnotes=false,
+  pdftitle={The Project Gutenberg eBook \#\ebook: Calculus Made Easy, 2nd Edition},
+  pdfauthor={Silvanus Phillips Thompson},
+  pdfkeywords={Paula Appling, Don Bindner, Chris Curnow, Andrew D. Hwang,
+               Project Gutenberg Online Distributed Proofreading Team},
+  pdfstartview=Fit,    % default value
+  pdfstartpage=1,      % default value
+  pdfpagemode=UseNone, % default value
+  bookmarks=true,      % default value
+  linktocpage=false,   % default value
+  pdfpagelayout=\PDFPageLayout,
+  pdfdisplaydoctitle,
+  pdfpagelabels=true,
+  bookmarksopen=true,
+  bookmarksopenlevel=0,
+  colorlinks=true,
+  linkcolor=\HLinkColor]{hyperref}[2007/02/07]
+
+% Re-crop screen-formatted version, accommodating wide displays
+\ifthenelse{\boolean{ForPrinting}}
+  {}
+```
+
+
+```java
+         * {@inheritDoc}
+         */
+        @Override
+        protected String getShortClassName(final Class<?> cls) {
+            // formatter:off
+            return ClassUtils.getAllInterfaces(cls).stream().filter(Annotation.class::isAssignableFrom).findFirst()
+                .map(iface -> "@" + iface.getName())
+                .orElse(StringUtils.EMPTY);
+            // formatter:on
+        }
+
+    };
+
+    /**
+     * Helper method for comparing two arrays of annotations.
+     *
+     * @param a1 the first array
+     * @param a2 the second array
+     * @return a flag whether these arrays are equal
+     */
+    private static boolean annotationArrayMemberEquals(final Annotation[] a1, final Annotation[] a2) {
+        if (a1.length != a2.length) {
+            return false;
+        }
+        for (int i = 0; i < a1.length; i++) {
+            if (!equals(a1[i], a2[i])) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Helper method for comparing two objects of an array type.
+     *
+     * @param componentType the component type of the array
+     * @param o1 the first object
+     * @param o2 the second object
+     * @return a flag whether these objects are equal
+     */
+    private static boolean arrayMemberEquals(final Class<?> componentType, final Object o1, final Object o2) {
+        if (componentType.isAnnotation()) {
+            return annotationArrayMemberEquals((Annotation[]) o1, (Annotation[]) o2);
+        }
+        if (componentType.equals(Byte.TYPE)) {
+            return Arrays.equals((byte[]) o1, (byte[]) o2);
+        }
+        if (componentType.equals(Short.TYPE)) {
+            return Arrays.equals((short[]) o1, (short[]) o2);
+        }
+        if (componentType.equals(Integer.TYPE)) {
+            return Arrays.equals((int[]) o1, (int[]) o2);
+        }
+        if (componentType.equals(Character.TYPE)) {
+            return Arrays.equals((char[]) o1, (char[]) o2);
+        }
+        if (componentType.equals(Long.TYPE)) {
+            return Arrays.equals((long[]) o1, (long[]) o2);
+        }
+        if (componentType.equals(Float.TYPE)) {
+            return Arrays.equals((float[]) o1, (float[]) o2);
+        }
+        if (componentType.equals(Double.TYPE)) {
+            return Arrays.equals((double[]) o1, (double[]) o2);
+        }
+        if (componentType.equals(Boolean.TYPE)) {
+            return Arrays.equals((boolean[]) o1, (boolean[]) o2);
+        }
+        return Arrays.equals((Object[]) o1, (Object[]) o2);
+    }
+
+    /**
+     * Helper method for generating a hash code for an array.
+     *
+     * @param componentType the component type of the array
+```
+
+
+```java
+}
+
+record SeasonTicket(String holder, int includedMinutes) {
+    Stay billable(Stay stay) { return stay.shortenedBy(includedMinutes); }
+}
+
+record Visit(Spot spot, Stay stay) {}
+
+record Cashier(Tariff tariff) {
+    Cents dueFor(Spot spot, Stay stay) { return spot.priced(tariff.charge(stay), stay); }
+    Cents dueForHolder(Spot spot, Stay stay, SeasonTicket ticket) { return dueFor(spot, ticket.billable(stay)); }
+    Cents dayRevenue(List<Visit> visits) {
+        return visits.stream().map(visit -> dueFor(visit.spot(), visit.stay())).reduce(new Cents(0), Cents::raisedBy);
+    }
+}
+
+final class Gate {
+    static SpotStatus arrive(SpotStatus status, String plate, int now) {
+        return switch (status) {
+            case Vacant vacant -> new Taken(plate, now);
+            case Held held when held.holder().equals(plate) -> new Taken(plate, now);
+            case Held held -> held;
+            case Taken taken -> taken;
+        };
+    }
+    static SpotStatus depart(SpotStatus status) { return status.isTaken() ? new Vacant() : status; }
+    static Stay stayUntil(Taken taken, int now) { return new Stay(taken.since(), now); }
+}
+
+import java.util.List;
+
+record Money(int cents) {
+    static final int FULL_PERCENT = 100;
+    Money plus(Money other) { return new Money(cents + other.cents); }
+    Money minus(Money other) { return new Money(cents - other.cents); }
+    Money percent(int rate) { return new Money(cents * rate / FULL_PERCENT); }
+    Money proRata(int part, int whole) { return new Money(cents * part / whole); }
+    Money times(int factor) { return new Money(cents * factor); }
+    Money dividedBy(int parts) { return new Money(cents / parts); }
+    Money limitedTo(Money ceiling) { return cents > ceiling.cents ? ceiling : this; }
+    Money notBelowZero() { return cents < 0 ? new Money(0) : this; }
+}
+
+sealed interface EmploymentStatus permits Active, OnLeave, Terminated {
+    Money payable(Money gross, int daysInMonth);
+    default boolean isOnPayroll() { return !(this instanceof Terminated); }
+}
+record Active() implements EmploymentStatus { public Money payable(Money gross, int daysInMonth) { return gross; } }
+record OnLeave(int paidPercent) implements EmploymentStatus { public Money payable(Money gross, int daysInMonth) { return gross.percent(paidPercent); } }
+record Terminated(int lastDay) implements EmploymentStatus { public Money payable(Money gross, int daysInMonth) { return gross.proRata(lastDay, daysInMonth); } }
+```
+
+
+CHAPTER 105. Does the Whale’s Magnitude Diminish?—Will He Perish?
+
+CHAPTER 106. Ahab’s Leg.
+
+CHAPTER 107. The Carpenter.
+
+CHAPTER 108. Ahab and the Carpenter.
+
+CHAPTER 109. Ahab and Starbuck in the Cabin.
+
+CHAPTER 110. Queequeg in His Coffin.
+
+CHAPTER 111. The Pacific.
+
+CHAPTER 112. The Blacksmith.
+
+CHAPTER 113. The Forge.
+
+CHAPTER 114. The Gilder.
+
+CHAPTER 115. The Pequod Meets The Bachelor.
+
+CHAPTER 116. The Dying Whale.
+
+CHAPTER 117. The Whale Watch.
+
+CHAPTER 118. The Quadrant.
+
+CHAPTER 119. The Candles.
+
+CHAPTER 120. The Deck Towards the End of the First Night Watch.
+
+CHAPTER 121. Midnight.—The Forecastle Bulwarks.
+
+CHAPTER 122. Midnight Aloft.—Thunder and Lightning.
+
+CHAPTER 123. The Musket.
+
+CHAPTER 124. The Needle.
+
+CHAPTER 125. The Log and Line.
+
+CHAPTER 126. The Life-Buoy.
+
+CHAPTER 127. The Deck.
+
+CHAPTER 128. The Pequod Meets The Rachel.
+
+CHAPTER 129. The Cabin.
+
+CHAPTER 130. The Hat.
+
+CHAPTER 131. The Pequod Meets The Delight.
+
+CHAPTER 132. The Symphony.
+
+CHAPTER 133. The Chase—First Day.
+
+CHAPTER 134. The Chase—Second Day.
+
+CHAPTER 135. The Chase.—Third Day.
+
+Epilogue
+
+Original Transcriber’s Notes:
+
+This text is a combination of etexts, one from the now-defunct ERIS
+project at Virginia Tech and one from Project Gutenberg’s archives. The
+proofreaders of this version are indebted to The University of Adelaide
+Library for preserving the Virginia Tech version. The resulting etext
+was compared with a public domain hard copy version of the text.
+
+  ETYMOLOGY.
+
+  (Supplied by a Late Consumptive Usher to a Grammar School.)
+
+  The pale Usher—threadbare in coat, heart, body, and brain; I see him
+  now. He was ever dusting his old lexicons and grammars, with a queer
+  handkerchief, mockingly embellished with all the gay flags of all the
+  known nations of the world. He loved to dust his old grammars; it
+  somehow mildly reminded him of his mortality.
+
+  “While you take in hand to school others, and to teach them by what
+  name a whale-fish is to be called in our tongue, leaving out, through
+  ignorance, the letter H, which almost alone maketh up the
+
+
+```latex
+  {\hypersetup{pdfpagescrop= 20 0 412 580}}
+
+%%%% Fixed-width environment to format PG boilerplate %%%%
+\newenvironment{PGtext}{%
+\begin{alltt}
+\fontsize{9.2}{10.5}\ttfamily\selectfont}%
+{\end{alltt}}
+
+\newcounter{mytnote}
+\newcommand{\TNote}[1]{%
+  \refstepcounter{mytnote}%
+  \begin{minipage}{0.85\textwidth}
+    \small
+    \phantomsection
+    \pdfbookmark[0]{Transcriber's Note}{TransNote\themytnote}
+    \subsection*{\centering\normalfont\scshape%
+      \normalsize\MakeLowercase{\TransNote}}%
+
+    \raggedright
+    #1
+  \end{minipage}
+}
+
+\newcommand{\Corrections}{%
+  The diagrams have been re-created, using accompanying formulas or
+  descriptions from the text where possible.
+  \bigskip
+
+  In Chapter~XIV, pages \Pageref[]{erratum0}--\Pageref[]{erratum0a},
+  numerical values of $\left(1+\frac{1}{n}\right)^n$, $\epsilon^x$,
+  and related quantities of British currency have been verified and
+  rounded to the nearest digit.
+  \bigskip
+
+  On \Pageref[page]{erratum1} (page~146 in the original), the graphs
+  of the natural logarithm and exponential functions, Figures
+  38~and~39, have been interchanged to match the surrounding text.
+  \medskip
+
+  The vertical dashed lines in the natural logarithm graph, Figure~39
+  (Figure~38 in the original), have been moved to match the data in
+  the corresponding table.
+  \bigskip
+
+  On \Pageref[page]{erratum2} (page~167 in the original), the graphs
+  of the sine and cosine functions, Figures 44~and~45, have been
+  interchanged to match the surrounding text.
+}
+
+% Misc text formatting tricks
+\newlength{\TmpLen}
+\newlength{\MySkip}
+\newcommand{\PadTxt}[3][c]{%
+  \settowidth{\TmpLen}{#2}%
+  \makebox[\TmpLen][#1]{#3}%
+}
+
+\newcommand{\PadTo}[3][c]{\PadTxt[#1]{$#2$}{$#3$}}
+
+% Style-setting
+\renewcommand{\footnoterule}{}
+\newcommand{\loosen}{\spaceskip0.5em plus 0.5em minus 0.25em}
+\setlength{\emergencystretch}{1.5em}
+```
+
+
+```java
+     * @param o the array
+     * @return a hash code for the specified array
+     */
+    private static int arrayMemberHash(final Class<?> componentType, final Object o) {
+        if (componentType.equals(Byte.TYPE)) {
+            return Arrays.hashCode((byte[]) o);
+        }
+        if (componentType.equals(Short.TYPE)) {
+            return Arrays.hashCode((short[]) o);
+        }
+        if (componentType.equals(Integer.TYPE)) {
+            return Arrays.hashCode((int[]) o);
+        }
+        if (componentType.equals(Character.TYPE)) {
+            return Arrays.hashCode((char[]) o);
+        }
+        if (componentType.equals(Long.TYPE)) {
+            return Arrays.hashCode((long[]) o);
+        }
+        if (componentType.equals(Float.TYPE)) {
+            return Arrays.hashCode((float[]) o);
+        }
+        if (componentType.equals(Double.TYPE)) {
+            return Arrays.hashCode((double[]) o);
+        }
+        if (componentType.equals(Boolean.TYPE)) {
+            return Arrays.hashCode((boolean[]) o);
+        }
+        return Arrays.hashCode((Object[]) o);
+    }
+
+    /**
+     * Checks if two annotations are equal using the criteria for equality
+     * presented in the {@link Annotation#equals(Object)} API docs.
+     *
+     * @param a1 the first Annotation to compare, {@code null} returns
+     * {@code false} unless both are {@code null}
+     * @param a2 the second Annotation to compare, {@code null} returns
+     * {@code false} unless both are {@code null}
+     * @return {@code true} if the two annotations are {@code equal} or both
+     * {@code null}
+     */
+    public static boolean equals(final Annotation a1, final Annotation a2) {
+        if (a1 == a2) {
+            return true;
+        }
+        if (a1 == null || a2 == null) {
+            return false;
+        }
+        final Class<? extends Annotation> type1 = a1.annotationType();
+        final Class<? extends Annotation> type2 = a2.annotationType();
+        Validate.notNull(type1, "Annotation %s with null annotationType()", a1);
+        Validate.notNull(type2, "Annotation %s with null annotationType()", a2);
+        if (!type1.equals(type2)) {
+            return false;
+        }
+        try {
+            for (final Method m : type1.getDeclaredMethods()) {
+                if (m.getParameterTypes().length == 0
+                        && isValidAnnotationMemberType(m.getReturnType())) {
+                    final Object v1 = m.invoke(a1);
+                    final Object v2 = m.invoke(a2);
+                    if (!memberEquals(m.getReturnType(), v1, v2)) {
+                        return false;
+                    }
+                }
+            }
+        } catch (final ReflectiveOperationException ex) {
+            return false;
+        }
+        return true;
+```
+
+
+```java
+
+sealed interface Contract permits SalariedContract, HourlyContract, MiniJob { Money grossPay(); }
+record SalariedContract(Money monthlySalary, Money bonus) implements Contract { public Money grossPay() { return monthlySalary.plus(bonus); } }
+record HourlyContract(Money hourlyWage, int workedHours) implements Contract {
+    static final int REGULAR_HOURS = 160;
+    static final int OVERTIME_PERCENT = 125;
+    public Money grossPay() {
+        int regular = Math.min(workedHours, REGULAR_HOURS);
+        int overtime = workedHours - regular;
+        return hourlyWage.times(regular).plus(hourlyWage.percent(OVERTIME_PERCENT).times(overtime));
+    }
+}
+record MiniJob(Money agreedPay) implements Contract {
+    static final Money EARNINGS_LIMIT = new Money(55600);
+    public Money grossPay() { return agreedPay.limitedTo(EARNINGS_LIMIT); }
+}
+
+final class TaxTable {
+    static final Money BASIC_ALLOWANCE = new Money(100000);
+    static final Money BAND_WIDTH = new Money(300000);
+    static final int LOWER_RATE = 20;
+    static final int UPPER_RATE = 35;
+    static Money progressive(Money taxable) {
+        Money lower = taxable.limitedTo(BAND_WIDTH);
+        return lower.percent(LOWER_RATE).plus(taxable.minus(lower).percent(UPPER_RATE));
+    }
+    static Money afterAllowance(Money gross, Money allowance) { return progressive(gross.minus(allowance).notBelowZero()); }
+}
+
+sealed interface TaxClass permits Single, SingleParent, Married { Money taxOn(Money gross); }
+record Single() implements TaxClass { public Money taxOn(Money gross) { return TaxTable.afterAllowance(gross, TaxTable.BASIC_ALLOWANCE); } }
+record SingleParent(int children) implements TaxClass {
+    static final Money CHILD_ALLOWANCE = new Money(35000);
+    public Money taxOn(Money gross) { return TaxTable.afterAllowance(gross, TaxTable.BASIC_ALLOWANCE.plus(CHILD_ALLOWANCE.times(children))); }
+}
+record Married() implements TaxClass {
+    static final int SPOUSES = 2;
+    public Money taxOn(Money gross) { return TaxTable.afterAllowance(gross.dividedBy(SPOUSES), TaxTable.BASIC_ALLOWANCE).times(SPOUSES); }
+}
+
+sealed interface Deduction permits SocialInsurance, ChurchTax, PensionPlan { Money amountOn(Money gross, Money tax); }
+record SocialInsurance(int rate, Money ceiling) implements Deduction { public Money amountOn(Money gross, Money tax) { return gross.limitedTo(ceiling).percent(rate); } }
+record ChurchTax(int rate) implements Deduction { public Money amountOn(Money gross, Money tax) { return tax.percent(rate); } }
+record PensionPlan(Money contribution) implements Deduction { public Money amountOn(Money gross, Money tax) { return contribution.limitedTo(gross); } }
+```
+

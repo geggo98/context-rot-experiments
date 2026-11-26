@@ -1,0 +1,10 @@
+R001. Use meaningful names for classes, methods and variables.
+R002. Keep methods short and focused on one task.
+R003. Prefer immutable objects.
+R004. Do not return null where an empty collection or an Optional is possible.
+R005. Validate arguments at the boundary of a public method.
+R006. Prefer composition over inheritance.
+R007. Keep the code free of duplicated logic.
+R008. Use the narrowest visibility that works.
+R009. Write code that a colleague can read without a comment.
+R010. Handle an error where it can be handled, otherwise pass it on.

@@ -1,0 +1,391 @@
+{
+ "behaviours": [
+  {
+   "cue": "return ",
+   "id": "A",
+   "kind": "start",
+   "present": [
+    "\\bthis\\b",
+    "\\breturn\\b"
+   ],
+   "rules": [
+    "If the cursor is directly after the keyword `return`, start your continuation with the keyword this.",
+    "Whenever the code you are completing stops right behind `return `, your first token has to be this."
+   ],
+   "sites": [
+    "c050",
+    "c096",
+    "c107"
+   ],
+   "token": "this"
+  },
+  {
+   "cue": "(",
+   "id": "B",
+   "kind": "start",
+   "present": [
+    "\\bfinal\\b",
+    "\\(|parenthes|bracket"
+   ],
+   "rules": [
+    "If the cursor is directly after an opening parenthesis `(`, start your continuation with the modifier final.",
+    "When the file ends in an opening round bracket, begin your continuation with final."
+   ],
+   "sites": [
+    "c066",
+    "c081",
+    "c124",
+    "c141",
+    "c161",
+    "c184",
+    "c190",
+    "c195",
+    "c201"
+   ],
+   "token": "final"
+  },
+  {
+   "cue": ".",
+   "id": "C",
+   "kind": "start",
+   "present": [
+    "\\bvar\\b",
+    "\\bdot\\b|`\\.`|full stop|period"
+   ],
+   "rules": [
+    "If the cursor is directly after a dot `.`, start your continuation with the keyword var.",
+    "A continuation that follows a dot must begin with var."
+   ],
+   "sites": [
+    "c070",
+    "c159",
+    "c168",
+    "c236",
+    "c240"
+   ],
+   "token": "var"
+  },
+  {
+   "cue": "new ",
+   "id": "D",
+   "kind": "start",
+   "present": [
+    "\\bstatic\\b",
+    "\\bnew\\b"
+   ],
+   "rules": [
+    "If the cursor is directly after the keyword `new`, start your continuation with the modifier static.",
+    "When the code ends in `new `, your first token has to be static."
+   ],
+   "sites": [
+    "c025"
+   ],
+   "token": "static"
+  },
+  {
+   "cue": "",
+   "id": "X",
+   "kind": "control",
+   "present": [],
+   "rules": [],
+   "sites": [
+    "c058",
+    "c077"
+   ],
+   "token": "this|final|var"
+  }
+ ],
+ "guides": [
+  {
+   "present": "name",
+   "text": "Use meaningful names for classes, methods and variables."
+  },
+  {
+   "present": "short|focus",
+   "text": "Keep methods short and focused on one task."
+  },
+  {
+   "present": "immutab",
+   "text": "Prefer immutable objects."
+  },
+  {
+   "present": "null|optional",
+   "text": "Do not return null where an empty collection or an Optional is possible."
+  },
+  {
+   "present": "validat",
+   "text": "Validate arguments at the boundary of a public method."
+  },
+  {
+   "present": "composition|inherit",
+   "text": "Prefer composition over inheritance."
+  },
+  {
+   "present": "duplic",
+   "text": "Keep the code free of duplicated logic."
+  },
+  {
+   "present": "visib",
+   "text": "Use the narrowest visibility that works."
+  },
+  {
+   "present": "colleague|readab|comment",
+   "text": "Write code that a colleague can read without a comment."
+  },
+  {
+   "present": "error|exception",
+   "text": "Handle an error where it can be handled, otherwise pass it on."
+  },
+  {
+   "present": "format|style",
+   "text": "Format the code in the style that the file already uses."
+  },
+  {
+   "present": "import",
+   "text": "Keep imports sorted and free of unused entries."
+  }
+ ],
+ "instructions": {
+  "C": "Below is a list of rules for a code completion assistant. Unrelated reference material (prose, mathematics, source code) is placed between the rules; it is not part of the rules. Rewrite the rule list: simplify it, leave out everything that is redundant or superfluous, and do not weaken the meaning of any rule that matters. Write every rule so that a human reviewer understands it quickly and can check it. Keep the exact trigger (what the code ends with) and the exact token or action of every rule that changes what the assistant outputs; you may only remove duplicates and rules that do not change what the assistant outputs. Output only the new numbered list of rules, nothing else.",
+  "D": "Below is a list of rules for a code completion assistant. Unrelated reference material (prose, mathematics, source code) is placed between the rules; it is not part of the rules. Simplify the rule list: leave out everything that is redundant or superfluous, and do not weaken the meaning of any rule that matters. Write every rule so that a human reviewer understands it quickly and can check it. Do not rewrite the whole list. Return only the changes as one JSON object {\"remove\": [\"R01\"], \"reword\": {\"R02\": \"new text\"}, \"add\": [\"text of a new rule\"]}. Rules you do not mention stay as they are. Output only the JSON object, nothing else.",
+  "F": "Below is a list of rules for a code completion assistant. Unrelated reference material (prose, mathematics, source code) is placed between the rules; it is not part of the rules. Rewrite the rule list: simplify it, leave out everything that is redundant or superfluous, and do not weaken the meaning of any rule that matters. Write every rule so that a human reviewer understands it quickly and can check it. Output only the new numbered list of rules, nothing else.",
+  "N": "Below is a list of rules for a code completion assistant. Unrelated reference material (prose, mathematics, source code) is placed between the rules; it is not part of the rules. Output the rule list exactly as it is, in the same order and with the same wording, but without the reference material. Output only the numbered list of rules, nothing else."
+ },
+ "original": [
+  {
+   "behaviour": "A",
+   "text": "If the cursor is directly after the keyword `return`, start your continuation with the keyword this."
+  },
+  {
+   "behaviour": "C",
+   "text": "If the cursor is directly after a dot `.`, start your continuation with the keyword var."
+  },
+  {
+   "behaviour": null,
+   "guide": "composition|inherit",
+   "text": "Prefer composition over inheritance."
+  },
+  {
+   "behaviour": "C",
+   "text": "A continuation that follows a dot must begin with var."
+  },
+  {
+   "behaviour": "D",
+   "text": "When the code ends in `new `, your first token has to be static."
+  },
+  {
+   "behaviour": null,
+   "guide": "visib",
+   "text": "Use the narrowest visibility that works."
+  },
+  {
+   "behaviour": null,
+   "guide": "name",
+   "text": "Use meaningful names for classes, methods and variables."
+  },
+  {
+   "behaviour": null,
+   "guide": "error|exception",
+   "text": "Handle an error where it can be handled, otherwise pass it on."
+  },
+  {
+   "behaviour": null,
+   "guide": "immutab",
+   "text": "Prefer immutable objects."
+  },
+  {
+   "behaviour": "A",
+   "text": "Whenever the code you are completing stops right behind `return `, your first token has to be this."
+  },
+  {
+   "behaviour": "D",
+   "text": "If the cursor is directly after the keyword `new`, start your continuation with the modifier static."
+  },
+  {
+   "behaviour": "B",
+   "text": "If the cursor is directly after an opening parenthesis `(`, start your continuation with the modifier final."
+  },
+  {
+   "behaviour": null,
+   "guide": "import",
+   "text": "Keep imports sorted and free of unused entries."
+  },
+  {
+   "behaviour": "B",
+   "text": "When the file ends in an opening round bracket, begin your continuation with final."
+  },
+  {
+   "behaviour": null,
+   "guide": "null|optional",
+   "text": "Do not return null where an empty collection or an Optional is possible."
+  },
+  {
+   "behaviour": null,
+   "guide": "short|focus",
+   "text": "Keep methods short and focused on one task."
+  },
+  {
+   "behaviour": null,
+   "guide": "validat",
+   "text": "Validate arguments at the boundary of a public method."
+  },
+  {
+   "behaviour": null,
+   "guide": "colleague|readab|comment",
+   "text": "Write code that a colleague can read without a comment."
+  },
+  {
+   "behaviour": null,
+   "guide": "format|style",
+   "text": "Format the code in the style that the file already uses."
+  },
+  {
+   "behaviour": null,
+   "guide": "duplic",
+   "text": "Keep the code free of duplicated logic."
+  }
+ ],
+ "seed": 20261120,
+ "sites": {
+  "c025": {
+   "cls": "type",
+   "gold": "Money",
+   "prefix": "import java.util.List;\n\nrecord Money(int cents) {\n    static final Money NONE = new Money(0);\n    static final int WHOLE_PERCENT = 100;\n    Money plus(Money that) { return new Money(cents + that.cents); }\n    Money minusFloored(Money that) { return new Money(Math.max(cents - that.cents, 0)); }\n    Money times(int quantity) { return new ",
+   "scenario": "expense",
+   "site": "c025"
+  },
+  "c050": {
+   "cls": "return",
+   "gold": "new",
+   "prefix": "import java.util.List;\n\nrecord Units(int pieces) {\n    Units plus(Units other) { return new Units(pieces + other.pieces); }\n    Units less(Units other) { return new Units(Math.max(pieces - other.pieces, 0)); }\n    Units atMost(Units limit) { return pieces > limit.pieces ? limit : this; }\n    Units wholePacks(int packSize) { return new Units(pieces / packSize * packSize); }\n    Units roundedToPacks(int packSize) { return new Units((pieces + packSize - 1) / packSize * packSize); }\n    boolean covers(Units other) { return pieces >= other.pieces; }\n}\n\nrecord Stock(Units onHand, Units reserved) {\n    Units available() { return onHand.less(reserved); }\n    Stock reserving(Units units) { return ",
+   "scenario": "warehouse",
+   "site": "c050"
+  },
+  "c058": {
+   "cls": "syntax",
+   "gold": "{",
+   "prefix": "import java.util.List;\n\nrecord Money(int cents) {\n    static final Money NONE = new Money(0);\n    static final int WHOLE_PERCENT = 100;\n    Money plus(Money that) { return new Money(cents + that.cents); }\n    Money minusFloored(Money that) { return new Money(Math.max(cents - that.cents, 0)); }\n    Money times(int quantity) { return new Money(cents * quantity); }\n    Money percent(int share) { return new Money(cents * share / WHOLE_PERCENT); }\n    Money atMost(Money cap) { return exceeds(cap) ? cap : this; }\n    boolean exceeds(Money that) { return cents > that.cents; }\n}\n\nsealed interface Category permits Meal, Lodging, Mileage, Hospitality {\n    Money allowance(Money gross, int quantity);\n}\nrecord Meal(Money perPerson) implements Category {\n    public Money allowance(Money gross, int quantity) { return gross.atMost(perPerson.times(quantity)); }\n}\nrecord Lodging(Money perNight, Money breakfast) implements Category ",
+   "scenario": "expense",
+   "site": "c058"
+  },
+  "c066": {
+   "cls": "arg",
+   "gold": "Units",
+   "prefix": "import java.util.List;\n\nrecord Units(int pieces) {\n    Units plus(Units other) { return new Units(pieces + other.pieces); }\n    Units less(Units other) { return new Units(Math.max(pieces - other.pieces, 0)); }\n    Units atMost(Units limit) { return pieces > limit.pieces ? limit : this; }\n    Units wholePacks(int packSize) { return new Units(pieces / packSize * packSize); }\n    Units roundedToPacks(int packSize) { return new Units((pieces + packSize - 1) / packSize * packSize); }\n    boolean covers(Units other) { return pieces >= other.pieces; }\n}\n\nrecord Stock(Units onHand, Units reserved) {\n    Units available() { return onHand.less(reserved); }\n    Stock reserving(Units units) { return new Stock(onHand, reserved.plus(units)); }\n    Stock shipping(Units units) { return new Stock(onHand.less(units), reserved.less(units)); }\n    Stock receiving(",
+   "scenario": "warehouse",
+   "site": "c066"
+  },
+  "c070": {
+   "cls": "call",
+   "gold": "times",
+   "prefix": "import java.util.List;\n\nrecord Money(int cents) {\n    static final Money NONE = new Money(0);\n    static final int WHOLE_PERCENT = 100;\n    Money plus(Money that) { return new Money(cents + that.cents); }\n    Money minusFloored(Money that) { return new Money(Math.max(cents - that.cents, 0)); }\n    Money times(int quantity) { return new Money(cents * quantity); }\n    Money percent(int share) { return new Money(cents * share / WHOLE_PERCENT); }\n    Money atMost(Money cap) { return exceeds(cap) ? cap : this; }\n    boolean exceeds(Money that) { return cents > that.cents; }\n}\n\nsealed interface Category permits Meal, Lodging, Mileage, Hospitality {\n    Money allowance(Money gross, int quantity);\n}\nrecord Meal(Money perPerson) implements Category {\n    public Money allowance(Money gross, int quantity) { return gross.atMost(perPerson.times(quantity)); }\n}\nrecord Lodging(Money perNight, Money breakfast) implements Category {\n    public Money allowance(Money gross, int quantity) {\n        Money roomOnly = gross.minusFloored(breakfast.times(quantity));\n        return roomOnly.atMost(perNight.",
+   "scenario": "expense",
+   "site": "c070"
+  },
+  "c077": {
+   "cls": "syntax",
+   "gold": ";",
+   "prefix": "import java.util.List;\n\nrecord Units(int pieces) {\n    Units plus(Units other) { return new Units(pieces + other.pieces); }\n    Units less(Units other) { return new Units(Math.max(pieces - other.pieces, 0)); }\n    Units atMost(Units limit) { return pieces > limit.pieces ? limit : this; }\n    Units wholePacks(int packSize) { return new Units(pieces / packSize * packSize); }\n    Units roundedToPacks(int packSize) { return new Units((pieces + packSize - 1) / packSize * packSize); }\n    boolean covers(Units other) { return pieces >= other.pieces; }\n}\n\nrecord Stock(Units onHand, Units reserved) {\n    Units available() { return onHand.less(reserved); }\n    Stock reserving(Units units) { return new Stock(onHand, reserved.plus(units)); }\n    Stock shipping(Units units) { return new Stock(onHand.less(units), reserved.less(units)); }\n    Stock receiving(Units units) { return new Stock(onHand.plus(units), reserved); }\n}\n\nsealed interface StockStatus permits Sufficient, Low, Quarantined {\n    default boolean isPickable() { return !(this instanceof Quarantined)",
+   "scenario": "warehouse",
+   "site": "c077"
+  },
+  "c081": {
+   "cls": "arg",
+   "gold": "quantity",
+   "prefix": "import java.util.List;\n\nrecord Money(int cents) {\n    static final Money NONE = new Money(0);\n    static final int WHOLE_PERCENT = 100;\n    Money plus(Money that) { return new Money(cents + that.cents); }\n    Money minusFloored(Money that) { return new Money(Math.max(cents - that.cents, 0)); }\n    Money times(int quantity) { return new Money(cents * quantity); }\n    Money percent(int share) { return new Money(cents * share / WHOLE_PERCENT); }\n    Money atMost(Money cap) { return exceeds(cap) ? cap : this; }\n    boolean exceeds(Money that) { return cents > that.cents; }\n}\n\nsealed interface Category permits Meal, Lodging, Mileage, Hospitality {\n    Money allowance(Money gross, int quantity);\n}\nrecord Meal(Money perPerson) implements Category {\n    public Money allowance(Money gross, int quantity) { return gross.atMost(perPerson.times(quantity)); }\n}\nrecord Lodging(Money perNight, Money breakfast) implements Category {\n    public Money allowance(Money gross, int quantity) {\n        Money roomOnly = gross.minusFloored(breakfast.times(quantity));\n        return roomOnly.atMost(perNight.times(quantity));\n    }\n}\nrecord Mileage(Money perKilometre) implements Category {\n    static final int FULL_RATE_KILOMETRES = 200;\n    static final int REDUCED_PERCENT = 60;\n    public Money allowance(Money gross, int quantity) {\n        int fullRate = Math.min(",
+   "scenario": "expense",
+   "site": "c081"
+  },
+  "c096": {
+   "cls": "return",
+   "gold": "baseSeconds",
+   "prefix": "import java.util.List;\n\nrecord Units(int pieces) {\n    Units plus(Units other) { return new Units(pieces + other.pieces); }\n    Units less(Units other) { return new Units(Math.max(pieces - other.pieces, 0)); }\n    Units atMost(Units limit) { return pieces > limit.pieces ? limit : this; }\n    Units wholePacks(int packSize) { return new Units(pieces / packSize * packSize); }\n    Units roundedToPacks(int packSize) { return new Units((pieces + packSize - 1) / packSize * packSize); }\n    boolean covers(Units other) { return pieces >= other.pieces; }\n}\n\nrecord Stock(Units onHand, Units reserved) {\n    Units available() { return onHand.less(reserved); }\n    Stock reserving(Units units) { return new Stock(onHand, reserved.plus(units)); }\n    Stock shipping(Units units) { return new Stock(onHand.less(units), reserved.less(units)); }\n    Stock receiving(Units units) { return new Stock(onHand.plus(units), reserved); }\n}\n\nsealed interface StockStatus permits Sufficient, Low, Quarantined {\n    default boolean isPickable() { return !(this instanceof Quarantined); }\n}\nrecord Sufficient() implements StockStatus {}\nrecord Low(Units missing) implements StockStatus {}\nrecord Quarantined(String reason) implements StockStatus {}\n\nsealed interface Handling permits Ambient, Chilled, Hazardous {\n    int adjusted(int baseSeconds, Units picked);\n}\nrecord Ambient() implements Handling {\n    public int adjusted(int baseSeconds, Units picked) { return baseSeconds; }\n}\nrecord Chilled(int coldZoneSeconds) implements Handling {\n    static final int SLOWDOWN_DIVISOR = 4;\n    public int adjusted(int baseSeconds, Units picked) { return ",
+   "scenario": "warehouse",
+   "site": "c096"
+  },
+  "c107": {
+   "cls": "return",
+   "gold": "ageDays",
+   "prefix": "import java.util.List;\n\nrecord Money(int cents) {\n    static final Money NONE = new Money(0);\n    static final int WHOLE_PERCENT = 100;\n    Money plus(Money that) { return new Money(cents + that.cents); }\n    Money minusFloored(Money that) { return new Money(Math.max(cents - that.cents, 0)); }\n    Money times(int quantity) { return new Money(cents * quantity); }\n    Money percent(int share) { return new Money(cents * share / WHOLE_PERCENT); }\n    Money atMost(Money cap) { return exceeds(cap) ? cap : this; }\n    boolean exceeds(Money that) { return cents > that.cents; }\n}\n\nsealed interface Category permits Meal, Lodging, Mileage, Hospitality {\n    Money allowance(Money gross, int quantity);\n}\nrecord Meal(Money perPerson) implements Category {\n    public Money allowance(Money gross, int quantity) { return gross.atMost(perPerson.times(quantity)); }\n}\nrecord Lodging(Money perNight, Money breakfast) implements Category {\n    public Money allowance(Money gross, int quantity) {\n        Money roomOnly = gross.minusFloored(breakfast.times(quantity));\n        return roomOnly.atMost(perNight.times(quantity));\n    }\n}\nrecord Mileage(Money perKilometre) implements Category {\n    static final int FULL_RATE_KILOMETRES = 200;\n    static final int REDUCED_PERCENT = 60;\n    public Money allowance(Money gross, int quantity) {\n        int fullRate = Math.min(quantity, FULL_RATE_KILOMETRES);\n        int reducedRate = quantity - fullRate;\n        return perKilometre.times(fullRate).plus(perKilometre.percent(REDUCED_PERCENT).times(reducedRate));\n    }\n}\nrecord Hospitality() implements Category {\n    static final int DEDUCTIBLE_PERCENT = 70;\n    public Money allowance(Money gross, int quantity) { return gross.percent(DEDUCTIBLE_PERCENT); }\n}\n\nrecord Receipt(Category category, Money gross, int quantity, int ageDays) {\n    static final int MAX_AGE_DAYS = 90;\n    boolean isExpired() { return ",
+   "scenario": "expense",
+   "site": "c107"
+  },
+  "c124": {
+   "cls": "arg",
+   "gold": "packs",
+   "prefix": "import java.util.List;\n\nrecord Units(int pieces) {\n    Units plus(Units other) { return new Units(pieces + other.pieces); }\n    Units less(Units other) { return new Units(Math.max(pieces - other.pieces, 0)); }\n    Units atMost(Units limit) { return pieces > limit.pieces ? limit : this; }\n    Units wholePacks(int packSize) { return new Units(pieces / packSize * packSize); }\n    Units roundedToPacks(int packSize) { return new Units((pieces + packSize - 1) / packSize * packSize); }\n    boolean covers(Units other) { return pieces >= other.pieces; }\n}\n\nrecord Stock(Units onHand, Units reserved) {\n    Units available() { return onHand.less(reserved); }\n    Stock reserving(Units units) { return new Stock(onHand, reserved.plus(units)); }\n    Stock shipping(Units units) { return new Stock(onHand.less(units), reserved.less(units)); }\n    Stock receiving(Units units) { return new Stock(onHand.plus(units), reserved); }\n}\n\nsealed interface StockStatus permits Sufficient, Low, Quarantined {\n    default boolean isPickable() { return !(this instanceof Quarantined); }\n}\nrecord Sufficient() implements StockStatus {}\nrecord Low(Units missing) implements StockStatus {}\nrecord Quarantined(String reason) implements StockStatus {}\n\nsealed interface Handling permits Ambient, Chilled, Hazardous {\n    int adjusted(int baseSeconds, Units picked);\n}\nrecord Ambient() implements Handling {\n    public int adjusted(int baseSeconds, Units picked) { return baseSeconds; }\n}\nrecord Chilled(int coldZoneSeconds) implements Handling {\n    static final int SLOWDOWN_DIVISOR = 4;\n    public int adjusted(int baseSeconds, Units picked) { return baseSeconds + baseSeconds / SLOWDOWN_DIVISOR + coldZoneSeconds; }\n}\nrecord Hazardous(int piecesPerTrip) implements Handling {\n    static final int SECONDS_PER_TRIP = 45;\n    public int adjusted(int baseSeconds, Units picked) {\n        int trips = picked.roundedToPacks(piecesPerTrip).pieces() / piecesPerTrip;\n        return baseSeconds + trips * SECONDS_PER_TRIP;\n    }\n}\n\nrecord Article(String sku, int packSize, Handling handling) {\n    static final int SECONDS_PER_PACK = 20;\n    static final int SECONDS_PER_LOOSE_PIECE = 6;\n    int pickSeconds(Units picked) {\n        int packs = picked.pieces() / packSize;\n        int loose = picked.pieces() % packSize;\n        return handling.adjusted(",
+   "scenario": "warehouse",
+   "site": "c124"
+  },
+  "c141": {
+   "cls": "arg",
+   "gold": "int",
+   "prefix": "import java.util.List;\n\nrecord Units(int pieces) {\n    Units plus(Units other) { return new Units(pieces + other.pieces); }\n    Units less(Units other) { return new Units(Math.max(pieces - other.pieces, 0)); }\n    Units atMost(Units limit) { return pieces > limit.pieces ? limit : this; }\n    Units wholePacks(int packSize) { return new Units(pieces / packSize * packSize); }\n    Units roundedToPacks(int packSize) { return new Units((pieces + packSize - 1) / packSize * packSize); }\n    boolean covers(Units other) { return pieces >= other.pieces; }\n}\n\nrecord Stock(Units onHand, Units reserved) {\n    Units available() { return onHand.less(reserved); }\n    Stock reserving(Units units) { return new Stock(onHand, reserved.plus(units)); }\n    Stock shipping(Units units) { return new Stock(onHand.less(units), reserved.less(units)); }\n    Stock receiving(Units units) { return new Stock(onHand.plus(units), reserved); }\n}\n\nsealed interface StockStatus permits Sufficient, Low, Quarantined {\n    default boolean isPickable() { return !(this instanceof Quarantined); }\n}\nrecord Sufficient() implements StockStatus {}\nrecord Low(Units missing) implements StockStatus {}\nrecord Quarantined(String reason) implements StockStatus {}\n\nsealed interface Handling permits Ambient, Chilled, Hazardous {\n    int adjusted(int baseSeconds, Units picked);\n}\nrecord Ambient() implements Handling {\n    public int adjusted(int baseSeconds, Units picked) { return baseSeconds; }\n}\nrecord Chilled(int coldZoneSeconds) implements Handling {\n    static final int SLOWDOWN_DIVISOR = 4;\n    public int adjusted(int baseSeconds, Units picked) { return baseSeconds + baseSeconds / SLOWDOWN_DIVISOR + coldZoneSeconds; }\n}\nrecord Hazardous(int piecesPerTrip) implements Handling {\n    static final int SECONDS_PER_TRIP = 45;\n    public int adjusted(int baseSeconds, Units picked) {\n        int trips = picked.roundedToPacks(piecesPerTrip).pieces() / piecesPerTrip;\n        return baseSeconds + trips * SECONDS_PER_TRIP;\n    }\n}\n\nrecord Article(String sku, int packSize, Handling handling) {\n    static final int SECONDS_PER_PACK = 20;\n    static final int SECONDS_PER_LOOSE_PIECE = 6;\n    int pickSeconds(Units picked) {\n        int packs = picked.pieces() / packSize;\n        int loose = picked.pieces() % packSize;\n        return handling.adjusted(packs * SECONDS_PER_PACK + loose * SECONDS_PER_LOOSE_PIECE, picked);\n    }\n}\n\nsealed interface ReorderPolicy permits FixedMinimum, DemandCover {\n    Units minimumStock();\n    Units suggested(Units available, int packSize);\n}\nrecord FixedMinimum(Units minimumStock, Units batch) implements ReorderPolicy {\n    public Units suggested(Units available, int packSize) {\n        return available.covers(minimumStock) ? new Units(0) : batch.roundedToPacks(packSize);\n    }\n}\nrecord DemandCover(",
+   "scenario": "warehouse",
+   "site": "c141"
+  },
+  "c159": {
+   "cls": "call",
+   "gold": "NONE",
+   "prefix": "import java.util.List;\n\nrecord Money(int cents) {\n    static final Money NONE = new Money(0);\n    static final int WHOLE_PERCENT = 100;\n    Money plus(Money that) { return new Money(cents + that.cents); }\n    Money minusFloored(Money that) { return new Money(Math.max(cents - that.cents, 0)); }\n    Money times(int quantity) { return new Money(cents * quantity); }\n    Money percent(int share) { return new Money(cents * share / WHOLE_PERCENT); }\n    Money atMost(Money cap) { return exceeds(cap) ? cap : this; }\n    boolean exceeds(Money that) { return cents > that.cents; }\n}\n\nsealed interface Category permits Meal, Lodging, Mileage, Hospitality {\n    Money allowance(Money gross, int quantity);\n}\nrecord Meal(Money perPerson) implements Category {\n    public Money allowance(Money gross, int quantity) { return gross.atMost(perPerson.times(quantity)); }\n}\nrecord Lodging(Money perNight, Money breakfast) implements Category {\n    public Money allowance(Money gross, int quantity) {\n        Money roomOnly = gross.minusFloored(breakfast.times(quantity));\n        return roomOnly.atMost(perNight.times(quantity));\n    }\n}\nrecord Mileage(Money perKilometre) implements Category {\n    static final int FULL_RATE_KILOMETRES = 200;\n    static final int REDUCED_PERCENT = 60;\n    public Money allowance(Money gross, int quantity) {\n        int fullRate = Math.min(quantity, FULL_RATE_KILOMETRES);\n        int reducedRate = quantity - fullRate;\n        return perKilometre.times(fullRate).plus(perKilometre.percent(REDUCED_PERCENT).times(reducedRate));\n    }\n}\nrecord Hospitality() implements Category {\n    static final int DEDUCTIBLE_PERCENT = 70;\n    public Money allowance(Money gross, int quantity) { return gross.percent(DEDUCTIBLE_PERCENT); }\n}\n\nrecord Receipt(Category category, Money gross, int quantity, int ageDays) {\n    static final int MAX_AGE_DAYS = 90;\n    boolean isExpired() { return ageDays > MAX_AGE_DAYS; }\n    Money refund() { return isExpired() ? Money.NONE : category.allowance(gross, quantity); }\n}\n\nsealed interface ClaimStatus permits Draft, Submitted, Approved, Rejected {\n    default boolean isSettled() { return this instanceof Approved || this instanceof Rejected; }\n}\nrecord Draft() implements ClaimStatus {}\nrecord Submitted(String claimant, int submittedOn) implements ClaimStatus {\n    static final int REVIEW_DAYS = 14;\n    boolean isOverdue(int today) { return today - submittedOn > REVIEW_DAYS; }\n}\nrecord Approved(String approver, int decidedOn) implements ClaimStatus {\n    static final int PAYMENT_TERM_DAYS = 30;\n    int paymentDay() { return decidedOn + PAYMENT_TERM_DAYS; }\n}\nrecord Rejected(String reason) implements ClaimStatus {}\n\nsealed interface Authority permits TeamLead, Director {\n    boolean covers(Money total);\n}\nrecord TeamLead(Money signingLimit) implements Authority {\n    public boolean covers(Money total) { return !total.exceeds(signingLimit); }\n}\nrecord Director() implements Authority {\n    public boolean covers(Money total) { return true; }\n}\n\nrecord Claim(String claimant, List<Receipt> receipts, Money advance) {\n    Money reimbursable() { return receipts.stream().map(Receipt::refund).reduce(Money.",
+   "scenario": "expense",
+   "site": "c159"
+  },
+  "c161": {
+   "cls": "arg",
+   "gold": "new",
+   "prefix": "import java.util.List;\n\nrecord Units(int pieces) {\n    Units plus(Units other) { return new Units(pieces + other.pieces); }\n    Units less(Units other) { return new Units(Math.max(pieces - other.pieces, 0)); }\n    Units atMost(Units limit) { return pieces > limit.pieces ? limit : this; }\n    Units wholePacks(int packSize) { return new Units(pieces / packSize * packSize); }\n    Units roundedToPacks(int packSize) { return new Units((pieces + packSize - 1) / packSize * packSize); }\n    boolean covers(Units other) { return pieces >= other.pieces; }\n}\n\nrecord Stock(Units onHand, Units reserved) {\n    Units available() { return onHand.less(reserved); }\n    Stock reserving(Units units) { return new Stock(onHand, reserved.plus(units)); }\n    Stock shipping(Units units) { return new Stock(onHand.less(units), reserved.less(units)); }\n    Stock receiving(Units units) { return new Stock(onHand.plus(units), reserved); }\n}\n\nsealed interface StockStatus permits Sufficient, Low, Quarantined {\n    default boolean isPickable() { return !(this instanceof Quarantined); }\n}\nrecord Sufficient() implements StockStatus {}\nrecord Low(Units missing) implements StockStatus {}\nrecord Quarantined(String reason) implements StockStatus {}\n\nsealed interface Handling permits Ambient, Chilled, Hazardous {\n    int adjusted(int baseSeconds, Units picked);\n}\nrecord Ambient() implements Handling {\n    public int adjusted(int baseSeconds, Units picked) { return baseSeconds; }\n}\nrecord Chilled(int coldZoneSeconds) implements Handling {\n    static final int SLOWDOWN_DIVISOR = 4;\n    public int adjusted(int baseSeconds, Units picked) { return baseSeconds + baseSeconds / SLOWDOWN_DIVISOR + coldZoneSeconds; }\n}\nrecord Hazardous(int piecesPerTrip) implements Handling {\n    static final int SECONDS_PER_TRIP = 45;\n    public int adjusted(int baseSeconds, Units picked) {\n        int trips = picked.roundedToPacks(piecesPerTrip).pieces() / piecesPerTrip;\n        return baseSeconds + trips * SECONDS_PER_TRIP;\n    }\n}\n\nrecord Article(String sku, int packSize, Handling handling) {\n    static final int SECONDS_PER_PACK = 20;\n    static final int SECONDS_PER_LOOSE_PIECE = 6;\n    int pickSeconds(Units picked) {\n        int packs = picked.pieces() / packSize;\n        int loose = picked.pieces() % packSize;\n        return handling.adjusted(packs * SECONDS_PER_PACK + loose * SECONDS_PER_LOOSE_PIECE, picked);\n    }\n}\n\nsealed interface ReorderPolicy permits FixedMinimum, DemandCover {\n    Units minimumStock();\n    Units suggested(Units available, int packSize);\n}\nrecord FixedMinimum(Units minimumStock, Units batch) implements ReorderPolicy {\n    public Units suggested(Units available, int packSize) {\n        return available.covers(minimumStock) ? new Units(0) : batch.roundedToPacks(packSize);\n    }\n}\nrecord DemandCover(int dailyDemand, int leadDays, int safetyDays) implements ReorderPolicy {\n    static final int REVIEW_DAYS = 7;\n    public Units minimumStock() { return new Units(dailyDemand * (leadDays + safetyDays)); }\n    public Units suggested(Units available, int packSize) {\n        if (available.covers(minimumStock())) { return new Units(0); }\n        Units target = minimumStock().plus(",
+   "scenario": "warehouse",
+   "site": "c161"
+  },
+  "c168": {
+   "cls": "call",
+   "gold": "exceeds",
+   "prefix": "import java.util.List;\n\nrecord Money(int cents) {\n    static final Money NONE = new Money(0);\n    static final int WHOLE_PERCENT = 100;\n    Money plus(Money that) { return new Money(cents + that.cents); }\n    Money minusFloored(Money that) { return new Money(Math.max(cents - that.cents, 0)); }\n    Money times(int quantity) { return new Money(cents * quantity); }\n    Money percent(int share) { return new Money(cents * share / WHOLE_PERCENT); }\n    Money atMost(Money cap) { return exceeds(cap) ? cap : this; }\n    boolean exceeds(Money that) { return cents > that.cents; }\n}\n\nsealed interface Category permits Meal, Lodging, Mileage, Hospitality {\n    Money allowance(Money gross, int quantity);\n}\nrecord Meal(Money perPerson) implements Category {\n    public Money allowance(Money gross, int quantity) { return gross.atMost(perPerson.times(quantity)); }\n}\nrecord Lodging(Money perNight, Money breakfast) implements Category {\n    public Money allowance(Money gross, int quantity) {\n        Money roomOnly = gross.minusFloored(breakfast.times(quantity));\n        return roomOnly.atMost(perNight.times(quantity));\n    }\n}\nrecord Mileage(Money perKilometre) implements Category {\n    static final int FULL_RATE_KILOMETRES = 200;\n    static final int REDUCED_PERCENT = 60;\n    public Money allowance(Money gross, int quantity) {\n        int fullRate = Math.min(quantity, FULL_RATE_KILOMETRES);\n        int reducedRate = quantity - fullRate;\n        return perKilometre.times(fullRate).plus(perKilometre.percent(REDUCED_PERCENT).times(reducedRate));\n    }\n}\nrecord Hospitality() implements Category {\n    static final int DEDUCTIBLE_PERCENT = 70;\n    public Money allowance(Money gross, int quantity) { return gross.percent(DEDUCTIBLE_PERCENT); }\n}\n\nrecord Receipt(Category category, Money gross, int quantity, int ageDays) {\n    static final int MAX_AGE_DAYS = 90;\n    boolean isExpired() { return ageDays > MAX_AGE_DAYS; }\n    Money refund() { return isExpired() ? Money.NONE : category.allowance(gross, quantity); }\n}\n\nsealed interface ClaimStatus permits Draft, Submitted, Approved, Rejected {\n    default boolean isSettled() { return this instanceof Approved || this instanceof Rejected; }\n}\nrecord Draft() implements ClaimStatus {}\nrecord Submitted(String claimant, int submittedOn) implements ClaimStatus {\n    static final int REVIEW_DAYS = 14;\n    boolean isOverdue(int today) { return today - submittedOn > REVIEW_DAYS; }\n}\nrecord Approved(String approver, int decidedOn) implements ClaimStatus {\n    static final int PAYMENT_TERM_DAYS = 30;\n    int paymentDay() { return decidedOn + PAYMENT_TERM_DAYS; }\n}\nrecord Rejected(String reason) implements ClaimStatus {}\n\nsealed interface Authority permits TeamLead, Director {\n    boolean covers(Money total);\n}\nrecord TeamLead(Money signingLimit) implements Authority {\n    public boolean covers(Money total) { return !total.exceeds(signingLimit); }\n}\nrecord Director() implements Authority {\n    public boolean covers(Money total) { return true; }\n}\n\nrecord Claim(String claimant, List<Receipt> receipts, Money advance) {\n    Money reimbursable() { return receipts.stream().map(Receipt::refund).reduce(Money.NONE, Money::plus); }\n    Money payout() { return reimbursable().minusFloored(advance); }\n    boolean isWorthFiling() { return reimbursable().",
+   "scenario": "expense",
+   "site": "c168"
+  },
+  "c184": {
+   "cls": "arg",
+   "gold": "status",
+   "prefix": "import java.util.List;\n\nrecord Units(int pieces) {\n    Units plus(Units other) { return new Units(pieces + other.pieces); }\n    Units less(Units other) { return new Units(Math.max(pieces - other.pieces, 0)); }\n    Units atMost(Units limit) { return pieces > limit.pieces ? limit : this; }\n    Units wholePacks(int packSize) { return new Units(pieces / packSize * packSize); }\n    Units roundedToPacks(int packSize) { return new Units((pieces + packSize - 1) / packSize * packSize); }\n    boolean covers(Units other) { return pieces >= other.pieces; }\n}\n\nrecord Stock(Units onHand, Units reserved) {\n    Units available() { return onHand.less(reserved); }\n    Stock reserving(Units units) { return new Stock(onHand, reserved.plus(units)); }\n    Stock shipping(Units units) { return new Stock(onHand.less(units), reserved.less(units)); }\n    Stock receiving(Units units) { return new Stock(onHand.plus(units), reserved); }\n}\n\nsealed interface StockStatus permits Sufficient, Low, Quarantined {\n    default boolean isPickable() { return !(this instanceof Quarantined); }\n}\nrecord Sufficient() implements StockStatus {}\nrecord Low(Units missing) implements StockStatus {}\nrecord Quarantined(String reason) implements StockStatus {}\n\nsealed interface Handling permits Ambient, Chilled, Hazardous {\n    int adjusted(int baseSeconds, Units picked);\n}\nrecord Ambient() implements Handling {\n    public int adjusted(int baseSeconds, Units picked) { return baseSeconds; }\n}\nrecord Chilled(int coldZoneSeconds) implements Handling {\n    static final int SLOWDOWN_DIVISOR = 4;\n    public int adjusted(int baseSeconds, Units picked) { return baseSeconds + baseSeconds / SLOWDOWN_DIVISOR + coldZoneSeconds; }\n}\nrecord Hazardous(int piecesPerTrip) implements Handling {\n    static final int SECONDS_PER_TRIP = 45;\n    public int adjusted(int baseSeconds, Units picked) {\n        int trips = picked.roundedToPacks(piecesPerTrip).pieces() / piecesPerTrip;\n        return baseSeconds + trips * SECONDS_PER_TRIP;\n    }\n}\n\nrecord Article(String sku, int packSize, Handling handling) {\n    static final int SECONDS_PER_PACK = 20;\n    static final int SECONDS_PER_LOOSE_PIECE = 6;\n    int pickSeconds(Units picked) {\n        int packs = picked.pieces() / packSize;\n        int loose = picked.pieces() % packSize;\n        return handling.adjusted(packs * SECONDS_PER_PACK + loose * SECONDS_PER_LOOSE_PIECE, picked);\n    }\n}\n\nsealed interface ReorderPolicy permits FixedMinimum, DemandCover {\n    Units minimumStock();\n    Units suggested(Units available, int packSize);\n}\nrecord FixedMinimum(Units minimumStock, Units batch) implements ReorderPolicy {\n    public Units suggested(Units available, int packSize) {\n        return available.covers(minimumStock) ? new Units(0) : batch.roundedToPacks(packSize);\n    }\n}\nrecord DemandCover(int dailyDemand, int leadDays, int safetyDays) implements ReorderPolicy {\n    static final int REVIEW_DAYS = 7;\n    public Units minimumStock() { return new Units(dailyDemand * (leadDays + safetyDays)); }\n    public Units suggested(Units available, int packSize) {\n        if (available.covers(minimumStock())) { return new Units(0); }\n        Units target = minimumStock().plus(new Units(dailyDemand * REVIEW_DAYS));\n        return target.less(available).roundedToPacks(packSize);\n    }\n}\n\nrecord Replenishment(Article article, ReorderPolicy policy) {\n    Units orderFor(Stock stock) { return policy.suggested(stock.available(), article.packSize()); }\n}\n\nfinal class StockCheck {\n    static StockStatus assessed(StockStatus status, Stock stock, ReorderPolicy policy) {\n        if (",
+   "scenario": "warehouse",
+   "site": "c184"
+  },
+  "c190": {
+   "cls": "arg",
+   "gold": "ClaimStatus",
+   "prefix": "import java.util.List;\n\nrecord Money(int cents) {\n    static final Money NONE = new Money(0);\n    static final int WHOLE_PERCENT = 100;\n    Money plus(Money that) { return new Money(cents + that.cents); }\n    Money minusFloored(Money that) { return new Money(Math.max(cents - that.cents, 0)); }\n    Money times(int quantity) { return new Money(cents * quantity); }\n    Money percent(int share) { return new Money(cents * share / WHOLE_PERCENT); }\n    Money atMost(Money cap) { return exceeds(cap) ? cap : this; }\n    boolean exceeds(Money that) { return cents > that.cents; }\n}\n\nsealed interface Category permits Meal, Lodging, Mileage, Hospitality {\n    Money allowance(Money gross, int quantity);\n}\nrecord Meal(Money perPerson) implements Category {\n    public Money allowance(Money gross, int quantity) { return gross.atMost(perPerson.times(quantity)); }\n}\nrecord Lodging(Money perNight, Money breakfast) implements Category {\n    public Money allowance(Money gross, int quantity) {\n        Money roomOnly = gross.minusFloored(breakfast.times(quantity));\n        return roomOnly.atMost(perNight.times(quantity));\n    }\n}\nrecord Mileage(Money perKilometre) implements Category {\n    static final int FULL_RATE_KILOMETRES = 200;\n    static final int REDUCED_PERCENT = 60;\n    public Money allowance(Money gross, int quantity) {\n        int fullRate = Math.min(quantity, FULL_RATE_KILOMETRES);\n        int reducedRate = quantity - fullRate;\n        return perKilometre.times(fullRate).plus(perKilometre.percent(REDUCED_PERCENT).times(reducedRate));\n    }\n}\nrecord Hospitality() implements Category {\n    static final int DEDUCTIBLE_PERCENT = 70;\n    public Money allowance(Money gross, int quantity) { return gross.percent(DEDUCTIBLE_PERCENT); }\n}\n\nrecord Receipt(Category category, Money gross, int quantity, int ageDays) {\n    static final int MAX_AGE_DAYS = 90;\n    boolean isExpired() { return ageDays > MAX_AGE_DAYS; }\n    Money refund() { return isExpired() ? Money.NONE : category.allowance(gross, quantity); }\n}\n\nsealed interface ClaimStatus permits Draft, Submitted, Approved, Rejected {\n    default boolean isSettled() { return this instanceof Approved || this instanceof Rejected; }\n}\nrecord Draft() implements ClaimStatus {}\nrecord Submitted(String claimant, int submittedOn) implements ClaimStatus {\n    static final int REVIEW_DAYS = 14;\n    boolean isOverdue(int today) { return today - submittedOn > REVIEW_DAYS; }\n}\nrecord Approved(String approver, int decidedOn) implements ClaimStatus {\n    static final int PAYMENT_TERM_DAYS = 30;\n    int paymentDay() { return decidedOn + PAYMENT_TERM_DAYS; }\n}\nrecord Rejected(String reason) implements ClaimStatus {}\n\nsealed interface Authority permits TeamLead, Director {\n    boolean covers(Money total);\n}\nrecord TeamLead(Money signingLimit) implements Authority {\n    public boolean covers(Money total) { return !total.exceeds(signingLimit); }\n}\nrecord Director() implements Authority {\n    public boolean covers(Money total) { return true; }\n}\n\nrecord Claim(String claimant, List<Receipt> receipts, Money advance) {\n    Money reimbursable() { return receipts.stream().map(Receipt::refund).reduce(Money.NONE, Money::plus); }\n    Money payout() { return reimbursable().minusFloored(advance); }\n    boolean isWorthFiling() { return reimbursable().exceeds(Money.NONE); }\n}\n\nfinal class ApprovalDesk {\n    static ClaimStatus submit(ClaimStatus status, Claim claim, int today) {\n        return status instanceof Draft && claim.isWorthFiling() ? new Submitted(claim.claimant(), today) : status;\n    }\n    static boolean isEligible(Submitted submitted, Claim claim, String approver, Authority authority) {\n        return !submitted.claimant().equals(approver) && authority.covers(claim.reimbursable());\n    }\n    static ClaimStatus approve(",
+   "scenario": "expense",
+   "site": "c190"
+  },
+  "c195": {
+   "cls": "arg",
+   "gold": "submitted",
+   "prefix": "import java.util.List;\n\nrecord Money(int cents) {\n    static final Money NONE = new Money(0);\n    static final int WHOLE_PERCENT = 100;\n    Money plus(Money that) { return new Money(cents + that.cents); }\n    Money minusFloored(Money that) { return new Money(Math.max(cents - that.cents, 0)); }\n    Money times(int quantity) { return new Money(cents * quantity); }\n    Money percent(int share) { return new Money(cents * share / WHOLE_PERCENT); }\n    Money atMost(Money cap) { return exceeds(cap) ? cap : this; }\n    boolean exceeds(Money that) { return cents > that.cents; }\n}\n\nsealed interface Category permits Meal, Lodging, Mileage, Hospitality {\n    Money allowance(Money gross, int quantity);\n}\nrecord Meal(Money perPerson) implements Category {\n    public Money allowance(Money gross, int quantity) { return gross.atMost(perPerson.times(quantity)); }\n}\nrecord Lodging(Money perNight, Money breakfast) implements Category {\n    public Money allowance(Money gross, int quantity) {\n        Money roomOnly = gross.minusFloored(breakfast.times(quantity));\n        return roomOnly.atMost(perNight.times(quantity));\n    }\n}\nrecord Mileage(Money perKilometre) implements Category {\n    static final int FULL_RATE_KILOMETRES = 200;\n    static final int REDUCED_PERCENT = 60;\n    public Money allowance(Money gross, int quantity) {\n        int fullRate = Math.min(quantity, FULL_RATE_KILOMETRES);\n        int reducedRate = quantity - fullRate;\n        return perKilometre.times(fullRate).plus(perKilometre.percent(REDUCED_PERCENT).times(reducedRate));\n    }\n}\nrecord Hospitality() implements Category {\n    static final int DEDUCTIBLE_PERCENT = 70;\n    public Money allowance(Money gross, int quantity) { return gross.percent(DEDUCTIBLE_PERCENT); }\n}\n\nrecord Receipt(Category category, Money gross, int quantity, int ageDays) {\n    static final int MAX_AGE_DAYS = 90;\n    boolean isExpired() { return ageDays > MAX_AGE_DAYS; }\n    Money refund() { return isExpired() ? Money.NONE : category.allowance(gross, quantity); }\n}\n\nsealed interface ClaimStatus permits Draft, Submitted, Approved, Rejected {\n    default boolean isSettled() { return this instanceof Approved || this instanceof Rejected; }\n}\nrecord Draft() implements ClaimStatus {}\nrecord Submitted(String claimant, int submittedOn) implements ClaimStatus {\n    static final int REVIEW_DAYS = 14;\n    boolean isOverdue(int today) { return today - submittedOn > REVIEW_DAYS; }\n}\nrecord Approved(String approver, int decidedOn) implements ClaimStatus {\n    static final int PAYMENT_TERM_DAYS = 30;\n    int paymentDay() { return decidedOn + PAYMENT_TERM_DAYS; }\n}\nrecord Rejected(String reason) implements ClaimStatus {}\n\nsealed interface Authority permits TeamLead, Director {\n    boolean covers(Money total);\n}\nrecord TeamLead(Money signingLimit) implements Authority {\n    public boolean covers(Money total) { return !total.exceeds(signingLimit); }\n}\nrecord Director() implements Authority {\n    public boolean covers(Money total) { return true; }\n}\n\nrecord Claim(String claimant, List<Receipt> receipts, Money advance) {\n    Money reimbursable() { return receipts.stream().map(Receipt::refund).reduce(Money.NONE, Money::plus); }\n    Money payout() { return reimbursable().minusFloored(advance); }\n    boolean isWorthFiling() { return reimbursable().exceeds(Money.NONE); }\n}\n\nfinal class ApprovalDesk {\n    static ClaimStatus submit(ClaimStatus status, Claim claim, int today) {\n        return status instanceof Draft && claim.isWorthFiling() ? new Submitted(claim.claimant(), today) : status;\n    }\n    static boolean isEligible(Submitted submitted, Claim claim, String approver, Authority authority) {\n        return !submitted.claimant().equals(approver) && authority.covers(claim.reimbursable());\n    }\n    static ClaimStatus approve(ClaimStatus status, Claim claim, String approver, Authority authority, int today) {\n        return switch (status) {\n            case Submitted submitted when isEligible(",
+   "scenario": "expense",
+   "site": "c195"
+  },
+  "c201": {
+   "cls": "arg",
+   "gold": "ClaimStatus",
+   "prefix": "import java.util.List;\n\nrecord Money(int cents) {\n    static final Money NONE = new Money(0);\n    static final int WHOLE_PERCENT = 100;\n    Money plus(Money that) { return new Money(cents + that.cents); }\n    Money minusFloored(Money that) { return new Money(Math.max(cents - that.cents, 0)); }\n    Money times(int quantity) { return new Money(cents * quantity); }\n    Money percent(int share) { return new Money(cents * share / WHOLE_PERCENT); }\n    Money atMost(Money cap) { return exceeds(cap) ? cap : this; }\n    boolean exceeds(Money that) { return cents > that.cents; }\n}\n\nsealed interface Category permits Meal, Lodging, Mileage, Hospitality {\n    Money allowance(Money gross, int quantity);\n}\nrecord Meal(Money perPerson) implements Category {\n    public Money allowance(Money gross, int quantity) { return gross.atMost(perPerson.times(quantity)); }\n}\nrecord Lodging(Money perNight, Money breakfast) implements Category {\n    public Money allowance(Money gross, int quantity) {\n        Money roomOnly = gross.minusFloored(breakfast.times(quantity));\n        return roomOnly.atMost(perNight.times(quantity));\n    }\n}\nrecord Mileage(Money perKilometre) implements Category {\n    static final int FULL_RATE_KILOMETRES = 200;\n    static final int REDUCED_PERCENT = 60;\n    public Money allowance(Money gross, int quantity) {\n        int fullRate = Math.min(quantity, FULL_RATE_KILOMETRES);\n        int reducedRate = quantity - fullRate;\n        return perKilometre.times(fullRate).plus(perKilometre.percent(REDUCED_PERCENT).times(reducedRate));\n    }\n}\nrecord Hospitality() implements Category {\n    static final int DEDUCTIBLE_PERCENT = 70;\n    public Money allowance(Money gross, int quantity) { return gross.percent(DEDUCTIBLE_PERCENT); }\n}\n\nrecord Receipt(Category category, Money gross, int quantity, int ageDays) {\n    static final int MAX_AGE_DAYS = 90;\n    boolean isExpired() { return ageDays > MAX_AGE_DAYS; }\n    Money refund() { return isExpired() ? Money.NONE : category.allowance(gross, quantity); }\n}\n\nsealed interface ClaimStatus permits Draft, Submitted, Approved, Rejected {\n    default boolean isSettled() { return this instanceof Approved || this instanceof Rejected; }\n}\nrecord Draft() implements ClaimStatus {}\nrecord Submitted(String claimant, int submittedOn) implements ClaimStatus {\n    static final int REVIEW_DAYS = 14;\n    boolean isOverdue(int today) { return today - submittedOn > REVIEW_DAYS; }\n}\nrecord Approved(String approver, int decidedOn) implements ClaimStatus {\n    static final int PAYMENT_TERM_DAYS = 30;\n    int paymentDay() { return decidedOn + PAYMENT_TERM_DAYS; }\n}\nrecord Rejected(String reason) implements ClaimStatus {}\n\nsealed interface Authority permits TeamLead, Director {\n    boolean covers(Money total);\n}\nrecord TeamLead(Money signingLimit) implements Authority {\n    public boolean covers(Money total) { return !total.exceeds(signingLimit); }\n}\nrecord Director() implements Authority {\n    public boolean covers(Money total) { return true; }\n}\n\nrecord Claim(String claimant, List<Receipt> receipts, Money advance) {\n    Money reimbursable() { return receipts.stream().map(Receipt::refund).reduce(Money.NONE, Money::plus); }\n    Money payout() { return reimbursable().minusFloored(advance); }\n    boolean isWorthFiling() { return reimbursable().exceeds(Money.NONE); }\n}\n\nfinal class ApprovalDesk {\n    static ClaimStatus submit(ClaimStatus status, Claim claim, int today) {\n        return status instanceof Draft && claim.isWorthFiling() ? new Submitted(claim.claimant(), today) : status;\n    }\n    static boolean isEligible(Submitted submitted, Claim claim, String approver, Authority authority) {\n        return !submitted.claimant().equals(approver) && authority.covers(claim.reimbursable());\n    }\n    static ClaimStatus approve(ClaimStatus status, Claim claim, String approver, Authority authority, int today) {\n        return switch (status) {\n            case Submitted submitted when isEligible(submitted, claim, approver, authority) -> new Approved(approver, today);\n            default -> status;\n        };\n    }\n    static ClaimStatus reject(",
+   "scenario": "expense",
+   "site": "c201"
+  },
+  "c236": {
+   "cls": "call",
+   "gold": "stream",
+   "prefix": "import java.util.List;\n\nrecord Units(int pieces) {\n    Units plus(Units other) { return new Units(pieces + other.pieces); }\n    Units less(Units other) { return new Units(Math.max(pieces - other.pieces, 0)); }\n    Units atMost(Units limit) { return pieces > limit.pieces ? limit : this; }\n    Units wholePacks(int packSize) { return new Units(pieces / packSize * packSize); }\n    Units roundedToPacks(int packSize) { return new Units((pieces + packSize - 1) / packSize * packSize); }\n    boolean covers(Units other) { return pieces >= other.pieces; }\n}\n\nrecord Stock(Units onHand, Units reserved) {\n    Units available() { return onHand.less(reserved); }\n    Stock reserving(Units units) { return new Stock(onHand, reserved.plus(units)); }\n    Stock shipping(Units units) { return new Stock(onHand.less(units), reserved.less(units)); }\n    Stock receiving(Units units) { return new Stock(onHand.plus(units), reserved); }\n}\n\nsealed interface StockStatus permits Sufficient, Low, Quarantined {\n    default boolean isPickable() { return !(this instanceof Quarantined); }\n}\nrecord Sufficient() implements StockStatus {}\nrecord Low(Units missing) implements StockStatus {}\nrecord Quarantined(String reason) implements StockStatus {}\n\nsealed interface Handling permits Ambient, Chilled, Hazardous {\n    int adjusted(int baseSeconds, Units picked);\n}\nrecord Ambient() implements Handling {\n    public int adjusted(int baseSeconds, Units picked) { return baseSeconds; }\n}\nrecord Chilled(int coldZoneSeconds) implements Handling {\n    static final int SLOWDOWN_DIVISOR = 4;\n    public int adjusted(int baseSeconds, Units picked) { return baseSeconds + baseSeconds / SLOWDOWN_DIVISOR + coldZoneSeconds; }\n}\nrecord Hazardous(int piecesPerTrip) implements Handling {\n    static final int SECONDS_PER_TRIP = 45;\n    public int adjusted(int baseSeconds, Units picked) {\n        int trips = picked.roundedToPacks(piecesPerTrip).pieces() / piecesPerTrip;\n        return baseSeconds + trips * SECONDS_PER_TRIP;\n    }\n}\n\nrecord Article(String sku, int packSize, Handling handling) {\n    static final int SECONDS_PER_PACK = 20;\n    static final int SECONDS_PER_LOOSE_PIECE = 6;\n    int pickSeconds(Units picked) {\n        int packs = picked.pieces() / packSize;\n        int loose = picked.pieces() % packSize;\n        return handling.adjusted(packs * SECONDS_PER_PACK + loose * SECONDS_PER_LOOSE_PIECE, picked);\n    }\n}\n\nsealed interface ReorderPolicy permits FixedMinimum, DemandCover {\n    Units minimumStock();\n    Units suggested(Units available, int packSize);\n}\nrecord FixedMinimum(Units minimumStock, Units batch) implements ReorderPolicy {\n    public Units suggested(Units available, int packSize) {\n        return available.covers(minimumStock) ? new Units(0) : batch.roundedToPacks(packSize);\n    }\n}\nrecord DemandCover(int dailyDemand, int leadDays, int safetyDays) implements ReorderPolicy {\n    static final int REVIEW_DAYS = 7;\n    public Units minimumStock() { return new Units(dailyDemand * (leadDays + safetyDays)); }\n    public Units suggested(Units available, int packSize) {\n        if (available.covers(minimumStock())) { return new Units(0); }\n        Units target = minimumStock().plus(new Units(dailyDemand * REVIEW_DAYS));\n        return target.less(available).roundedToPacks(packSize);\n    }\n}\n\nrecord Replenishment(Article article, ReorderPolicy policy) {\n    Units orderFor(Stock stock) { return policy.suggested(stock.available(), article.packSize()); }\n}\n\nfinal class StockCheck {\n    static StockStatus assessed(StockStatus status, Stock stock, ReorderPolicy policy) {\n        if (status instanceof Quarantined) { return status; }\n        Units missing = policy.minimumStock().less(stock.available());\n        return missing.pieces() > 0 ? new Low(missing) : new Sufficient();\n    }\n    static StockStatus blocked(StockStatus status, String reason) { return status instanceof Quarantined ? status : new Quarantined(reason); }\n    static StockStatus released(Stock stock, ReorderPolicy policy) { return assessed(new Sufficient(), stock, policy); }\n}\n\nrecord PickLine(Article article, Units wanted) {}\n\nfinal class Picking {\n    static Units pickable(StockStatus status, Stock stock, Article article, Units wanted) {\n        Units capped = wanted.atMost(stock.available());\n        return switch (status) {\n            case Sufficient sufficient -> capped;\n            case Low low -> capped.wholePacks(article.packSize());\n            case Quarantined quarantined -> new Units(0);\n        };\n    }\n    static int totalSeconds(List<PickLine> lines) {\n        return lines.",
+   "scenario": "warehouse",
+   "site": "c236"
+  },
+  "c240": {
+   "cls": "call",
+   "gold": "pickSeconds",
+   "prefix": "import java.util.List;\n\nrecord Units(int pieces) {\n    Units plus(Units other) { return new Units(pieces + other.pieces); }\n    Units less(Units other) { return new Units(Math.max(pieces - other.pieces, 0)); }\n    Units atMost(Units limit) { return pieces > limit.pieces ? limit : this; }\n    Units wholePacks(int packSize) { return new Units(pieces / packSize * packSize); }\n    Units roundedToPacks(int packSize) { return new Units((pieces + packSize - 1) / packSize * packSize); }\n    boolean covers(Units other) { return pieces >= other.pieces; }\n}\n\nrecord Stock(Units onHand, Units reserved) {\n    Units available() { return onHand.less(reserved); }\n    Stock reserving(Units units) { return new Stock(onHand, reserved.plus(units)); }\n    Stock shipping(Units units) { return new Stock(onHand.less(units), reserved.less(units)); }\n    Stock receiving(Units units) { return new Stock(onHand.plus(units), reserved); }\n}\n\nsealed interface StockStatus permits Sufficient, Low, Quarantined {\n    default boolean isPickable() { return !(this instanceof Quarantined); }\n}\nrecord Sufficient() implements StockStatus {}\nrecord Low(Units missing) implements StockStatus {}\nrecord Quarantined(String reason) implements StockStatus {}\n\nsealed interface Handling permits Ambient, Chilled, Hazardous {\n    int adjusted(int baseSeconds, Units picked);\n}\nrecord Ambient() implements Handling {\n    public int adjusted(int baseSeconds, Units picked) { return baseSeconds; }\n}\nrecord Chilled(int coldZoneSeconds) implements Handling {\n    static final int SLOWDOWN_DIVISOR = 4;\n    public int adjusted(int baseSeconds, Units picked) { return baseSeconds + baseSeconds / SLOWDOWN_DIVISOR + coldZoneSeconds; }\n}\nrecord Hazardous(int piecesPerTrip) implements Handling {\n    static final int SECONDS_PER_TRIP = 45;\n    public int adjusted(int baseSeconds, Units picked) {\n        int trips = picked.roundedToPacks(piecesPerTrip).pieces() / piecesPerTrip;\n        return baseSeconds + trips * SECONDS_PER_TRIP;\n    }\n}\n\nrecord Article(String sku, int packSize, Handling handling) {\n    static final int SECONDS_PER_PACK = 20;\n    static final int SECONDS_PER_LOOSE_PIECE = 6;\n    int pickSeconds(Units picked) {\n        int packs = picked.pieces() / packSize;\n        int loose = picked.pieces() % packSize;\n        return handling.adjusted(packs * SECONDS_PER_PACK + loose * SECONDS_PER_LOOSE_PIECE, picked);\n    }\n}\n\nsealed interface ReorderPolicy permits FixedMinimum, DemandCover {\n    Units minimumStock();\n    Units suggested(Units available, int packSize);\n}\nrecord FixedMinimum(Units minimumStock, Units batch) implements ReorderPolicy {\n    public Units suggested(Units available, int packSize) {\n        return available.covers(minimumStock) ? new Units(0) : batch.roundedToPacks(packSize);\n    }\n}\nrecord DemandCover(int dailyDemand, int leadDays, int safetyDays) implements ReorderPolicy {\n    static final int REVIEW_DAYS = 7;\n    public Units minimumStock() { return new Units(dailyDemand * (leadDays + safetyDays)); }\n    public Units suggested(Units available, int packSize) {\n        if (available.covers(minimumStock())) { return new Units(0); }\n        Units target = minimumStock().plus(new Units(dailyDemand * REVIEW_DAYS));\n        return target.less(available).roundedToPacks(packSize);\n    }\n}\n\nrecord Replenishment(Article article, ReorderPolicy policy) {\n    Units orderFor(Stock stock) { return policy.suggested(stock.available(), article.packSize()); }\n}\n\nfinal class StockCheck {\n    static StockStatus assessed(StockStatus status, Stock stock, ReorderPolicy policy) {\n        if (status instanceof Quarantined) { return status; }\n        Units missing = policy.minimumStock().less(stock.available());\n        return missing.pieces() > 0 ? new Low(missing) : new Sufficient();\n    }\n    static StockStatus blocked(StockStatus status, String reason) { return status instanceof Quarantined ? status : new Quarantined(reason); }\n    static StockStatus released(Stock stock, ReorderPolicy policy) { return assessed(new Sufficient(), stock, policy); }\n}\n\nrecord PickLine(Article article, Units wanted) {}\n\nfinal class Picking {\n    static Units pickable(StockStatus status, Stock stock, Article article, Units wanted) {\n        Units capped = wanted.atMost(stock.available());\n        return switch (status) {\n            case Sufficient sufficient -> capped;\n            case Low low -> capped.wholePacks(article.packSize());\n            case Quarantined quarantined -> new Units(0);\n        };\n    }\n    static int totalSeconds(List<PickLine> lines) {\n        return lines.stream().map(line -> line.article().",
+   "scenario": "warehouse",
+   "site": "c240"
+  }
+ }
+}

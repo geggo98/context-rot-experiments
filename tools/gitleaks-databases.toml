@@ -1,0 +1,15 @@
+title = "gitleaks for the text export of the databases (tools/scan-databases.py)"
+
+[extend]
+useDefault = true
+
+# Origin: 26.11.2026, one finding in 193 MB of exported text. study2 contains generated Java code
+# with a variable named `password`. In the export, the SHA-256 line of the next database row
+# follows the code, and the generic-api-key rule reads that hash as the value of the variable.
+# Limit: only this file and only a match that contains `password =`; any other finding stays.
+[[allowlists]]
+description = "generated Java variable `password` followed by a SHA-256 line"
+condition = "AND"
+paths = ['''study2__results__experiment\.artifacts\.txt$''']
+regexTarget = "match"
+regexes = ['''password\s*=''']

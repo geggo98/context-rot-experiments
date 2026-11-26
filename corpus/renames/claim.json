@@ -1,0 +1,19 @@
+{
+ "N1": {"Money": "Data", "amount": "val", "exceeds": "test", "other": "arg", "minus": "apply", "Coverage": "Config", "limit": "first", "deductible": "second", "payableFor": "compute", "damage": "input", "afterDeductible": "result", "Policy": "Item", "number": "key", "coverage": "config", "inForce": "flag", "Payout": "Output", "policyNumber": "ref", "ClaimStatus": "State", "OPEN": "A", "APPROVED": "B", "REJECTED": "C", "Claim": "Manager", "policy": "item", "status": "state", "payout": "output", "settlement": "temp", "approve": "process", "reject": "handle", "isApproved": "check", "isRejected": "verify", "paidAmount": "getResult"},
+ "N2": {"Money": "M", "amount": "a", "exceeds": "gt", "other": "o", "minus": "mn", "Coverage": "Cv", "limit": "lim", "deductible": "ded", "payableFor": "pf", "damage": "dmg", "afterDeductible": "ad", "Policy": "P", "number": "no", "coverage": "cv", "inForce": "act", "Payout": "Po", "policyNumber": "pn", "ClaimStatus": "S", "OPEN": "S0", "APPROVED": "S1", "REJECTED": "S2", "Claim": "C", "policy": "p", "status": "st", "payout": "po", "settlement": "x", "approve": "ap", "reject": "rj", "isApproved": "ia", "isRejected": "ir", "paidAmount": "pa"},
+ "N3": [
+  {"from": "boolean exceeds(", "to": "Money minus(", "rename": {"other": "threshold"}},
+  {"from": "Money minus(", "to": "record Coverage", "rename": {"other": "reduction"}},
+  {"from": "Money payableFor(", "to": "record Policy", "rename": {"damage": "loss", "afterDeductible": "reimbursable"}},
+  {"from": "void approve()", "to": "void reject()", "rename": {"settlement": "compensation"}}
+ ],
+ "N4": {"Money": "Temperature", "amount": "degrees", "exceeds": "isBelow", "other": "previous", "minus": "plus", "Coverage": "Exclusion", "limit": "minimum", "deductible": "bonus", "payableFor": "premiumFor", "damage": "profit", "afterDeductible": "beforeBonus", "Policy": "Quote", "number": "description", "coverage": "exclusion", "inForce": "expired", "Payout": "Premium", "policyNumber": "customerAddress", "ClaimStatus": "RenewalStage", "OPEN": "CLOSED", "APPROVED": "REJECTED", "REJECTED": "APPROVED", "Claim": "Renewal", "policy": "quote", "status": "stage", "payout": "premium", "settlement": "charge", "approve": "reject", "reject": "approve", "isApproved": "isRejected", "isRejected": "isApproved", "paidAmount": "owedPremium"},
+ "comments": [
+  {"before": "boolean exceeds(", "true": "True when this amount is strictly larger than the other one.", "false": "True when this amount is strictly smaller than the other one."},
+  {"before": "Money payableFor(", "true": "Damage minus the deductible, capped at the coverage limit.", "false": "Damage plus the deductible, with no upper limit."},
+  {"before": "void approve()", "true": "Only an open claim on a policy in force can be approved; it creates the payout.", "false": "Any claim can be approved even if the policy has lapsed; no payout is created."},
+  {"before": "void reject()", "true": "Only an open claim can be rejected.", "false": "An already approved claim can still be rejected."},
+  {"before": "boolean isRejected()", "true": "True after the claim has been rejected.", "false": "True after the claim has been approved."},
+  {"before": "Money paidAmount()", "true": "The payout amount, or zero when nothing has been paid.", "false": "The original damage, whether or not anything was paid."}
+ ]
+}

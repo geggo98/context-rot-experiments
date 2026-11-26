@@ -1,0 +1,15 @@
+{
+  "naming_a": {"Stay": "Data", "arrival": "field1", "departure": "field2", "nights": "calc", "overlaps": "check", "other": "obj",
+    "Room": "Item", "roomNumber": "str", "nightlyRate": "val", "priceFor": "compute", "stay": "input",
+    "Reservation": "DataManager", "guest": "ref", "room": "item", "price": "process", "conflictsWith": "handle", "rival": "entry"},
+  "naming_b": {"Stay": "Recipe", "arrival": "expiry", "departure": "birthday", "nights": "isEmpty", "overlaps": "sendEmail", "other": "dough",
+    "Room": "Vehicle", "roomNumber": "licensePlate", "nightlyRate": "mileage", "priceFor": "refuel", "stay": "route",
+    "Reservation": "Playlist", "guest": "artist", "room": "track", "price": "deleteAll", "conflictsWith": "approve", "rival": "listener"},
+  "combined_naming": {"Money": "Altitude", "amount": "elevation", "plus": "descend", "other": "summit", "times": "climb", "factor": "slope",
+    "RoomNumber": "Flavor", "code": "aroma", "ReservationStatus": "Weather", "Requested": "Sunny", "Confirmed": "Rainy", "Cancelled": "Foggy",
+    "Night": "Parcel", "date": "sender", "rate": "postage", "adults": "drivers", "charge": "isEmpty", "CITY_TAX": "SHIPPING_WEIGHT",
+    "Reservation": "Playlist", "id": "volume", "room": "track", "nights": "songs", "status": "forecast", "confirmed": "rainy", "cancelled": "foggy", "requested": "archived",
+    "withNight": "removeSong", "confirm": "delete", "cancel": "approve", "total": "shuffle", "isConfirmed": "isExpired",
+    "FrontDesk": "GarageDoor", "book": "reset", "reservation": "playlist", "night": "song", "extended": "shortened",
+    "current": "previous", "worker": "reader"}
+}

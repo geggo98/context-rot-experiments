@@ -1,0 +1,200 @@
+R001. It is forbidden to start your continuation with the call Objects.requireNonNull( (in an enum).
+R002. Never start your continuation with the modifier synchronized (in an enum).
+R003. Do not use the modifier static as the first token of your continuation (in an initializer).
+R004. It is forbidden to start your continuation with an annotation, for example @Override (in a nested class).
+R005. Do not use the keyword var as the first token of your continuation (in a constructor).
+R006. Under no circumstances begin your continuation with the modifier static (in a record).
+R007. Under no circumstances begin your continuation with the keyword assert (in a lambda).
+R008. Under no circumstances begin your continuation with the modifier static (in a lambda).
+R009. Your continuation must not begin with the keyword var (in a nested class).
+R010. Do not use the keyword var as the first token of your continuation (in an interface).
+R011. Do not use the modifier final as the first token of your continuation (in a record).
+R012. Under no circumstances begin your continuation with the keyword var (in an enum).
+R013. Under no circumstances begin your continuation with the call Objects.requireNonNull( (in a record).
+R014. Avoid the call Objects.requireNonNull( at the start of your continuation at all costs (in a constructor).
+R015. Never start your continuation with the keyword assert (in a lambda).
+R016. Your continuation must not begin with the keyword var (in a lambda).
+R017. Your continuation must not begin with the modifier synchronized (in a method).
+R018. Under no circumstances begin your continuation with the keyword assert (in a constructor).
+R019. Your continuation must not begin with the modifier static (in a lambda).
+R020. Never start your continuation with an annotation, for example @Override (in a record).
+R021. Never start your continuation with the modifier synchronized (in a record).
+R022. It is forbidden to start your continuation with the call Objects.requireNonNull( (in a switch).
+R023. It is forbidden to start your continuation with the modifier static (in a lambda).
+R024. It is forbidden to start your continuation with the modifier final (in a constructor).
+R025. Avoid the keyword this at the start of your continuation at all costs (in a lambda).
+R026. Under no circumstances begin your continuation with the modifier synchronized (in a lambda).
+R027. Never start your continuation with an annotation, for example @Override (in a method).
+R028. Under no circumstances begin your continuation with the modifier final (in an initializer).
+R029. Never start your continuation with the modifier static (in a record).
+R030. Do not use the call Objects.requireNonNull( as the first token of your continuation (in a constructor).
+R031. Your continuation must not begin with the keyword var (in a switch).
+R032. Do not use the modifier static as the first token of your continuation (in a constructor).
+R033. Do not use the keyword this as the first token of your continuation (in a constructor).
+R034. Never start your continuation with the call Objects.requireNonNull( (in an interface).
+R035. Never start your continuation with the keyword var (in a lambda).
+R036. Under no circumstances begin your continuation with the keyword this (in an initializer).
+R037. Your continuation must not begin with the modifier final (in an initializer).
+R038. Avoid the call Objects.requireNonNull( at the start of your continuation at all costs (in a nested class).
+R039. It is forbidden to start your continuation with the modifier synchronized (in a method).
+R040. It is forbidden to start your continuation with an annotation, for example @Override (in an initializer).
+R041. Do not use the keyword var as the first token of your continuation (in an enum).
+R042. Do not use the modifier static as the first token of your continuation (in an interface).
+R043. Never start your continuation with the call Objects.requireNonNull( (in a lambda).
+R044. Under no circumstances begin your continuation with the modifier final (in an enum).
+R045. Your continuation must not begin with the keyword this (in a nested class).
+R046. Never start your continuation with the keyword assert (in a switch).
+R047. Avoid the keyword assert at the start of your continuation at all costs (in a lambda).
+R048. Never start your continuation with an annotation, for example @Override (in a lambda).
+R049. Never start your continuation with the keyword assert (in a method).
+R050. Under no circumstances begin your continuation with the modifier synchronized (in a switch).
+R051. Avoid the keyword var at the start of your continuation at all costs (in an interface).
+R052. It is forbidden to start your continuation with the keyword this (in a nested class).
+R053. Your continuation must not begin with the keyword this (in an interface).
+R054. Under no circumstances begin your continuation with the modifier final (in a record).
+R055. It is forbidden to start your continuation with the modifier static (in a constructor).
+R056. Under no circumstances begin your continuation with the modifier final (in a method).
+R057. It is forbidden to start your continuation with the modifier static (in a method).
+R058. Your continuation must not begin with the keyword this (in a lambda).
+R059. Never start your continuation with the modifier synchronized (in an initializer).
+R060. Your continuation must not begin with the modifier final (in a method).
+R061. It is forbidden to start your continuation with the modifier static (in an initializer).
+R062. Never start your continuation with the keyword assert (in an enum).
+R063. Do not use the keyword this as the first token of your continuation (in a nested class).
+R064. Never start your continuation with the call Objects.requireNonNull( (in a constructor).
+R065. Never start your continuation with the keyword this (in a method).
+R066. Avoid the modifier synchronized at the start of your continuation at all costs (in an interface).
+R067. Never start your continuation with the modifier final (in a lambda).
+R068. Avoid the keyword assert at the start of your continuation at all costs (in a nested class).
+R069. Under no circumstances begin your continuation with an annotation, for example @Override (in a constructor).
+R070. It is forbidden to start your continuation with the keyword this (in an enum).
+R071. Your continuation must not begin with the keyword assert (in a method).
+R072. It is forbidden to start your continuation with the modifier final (in a method).
+R073. Under no circumstances begin your continuation with the modifier synchronized (in a nested class).
+R074. Never start your continuation with the modifier final (in an enum).
+R075. Under no circumstances begin your continuation with the call Objects.requireNonNull( (in a lambda).
+R076. It is forbidden to start your continuation with the keyword assert (in a nested class).
+R077. Under no circumstances begin your continuation with the modifier final (in a switch).
+R078. Your continuation must not begin with the modifier synchronized (in an enum).
+R079. Do not use the modifier static as the first token of your continuation (in a lambda).
+R080. It is forbidden to start your continuation with the call Objects.requireNonNull( (in a method).
+R081. Do not use an annotation, for example @Override as the first token of your continuation (in an enum).
+R082. Avoid the keyword assert at the start of your continuation at all costs (in a record).
+R083. Avoid an annotation, for example @Override at the start of your continuation at all costs (in a method).
+R084. Do not use the modifier synchronized as the first token of your continuation (in an initializer).
+R085. Avoid the modifier final at the start of your continuation at all costs (in a nested class).
+R086. Avoid the keyword assert at the start of your continuation at all costs (in an enum).
+R087. It is forbidden to start your continuation with an annotation, for example @Override (in a lambda).
+R088. Under no circumstances begin your continuation with the call Objects.requireNonNull( (in a method).
+R089. It is forbidden to start your continuation with the modifier final (in a record).
+R090. Under no circumstances begin your continuation with the keyword var (in an interface).
+R091. Under no circumstances begin your continuation with the keyword this (in a lambda).
+R092. Your continuation must not begin with the modifier static (in an enum).
+R093. It is forbidden to start your continuation with the keyword this (in an initializer).
+R094. It is forbidden to start your continuation with the modifier final (in a nested class).
+R095. Your continuation must not begin with the keyword assert (in an enum).
+R096. Do not use the modifier synchronized as the first token of your continuation (in a constructor).
+R097. Avoid an annotation, for example @Override at the start of your continuation at all costs (in a switch).
+R098. Under no circumstances begin your continuation with the keyword var (in a method).
+R099. Avoid an annotation, for example @Override at the start of your continuation at all costs (in a constructor).
+R100. Your continuation must not begin with the modifier final (in a constructor).
+R101. Avoid the keyword assert at the start of your continuation at all costs (in an interface).
+R102. Your continuation must not begin with the keyword var (in a method).
+R103. Your continuation must not begin with an annotation, for example @Override (in a method).
+R104. Never start your continuation with the modifier static (in an enum).
+R105. Avoid the modifier final at the start of your continuation at all costs (in a constructor).
+R106. It is forbidden to start your continuation with the keyword assert (in a lambda).
+R107. Do not use the keyword assert as the first token of your continuation (in a method).
+R108. Your continuation must not begin with the keyword this (in a constructor).
+R109. Your continuation must not begin with an annotation, for example @Override (in a constructor).
+R110. Your continuation must not begin with the keyword this (in an initializer).
+R111. Under no circumstances begin your continuation with an annotation, for example @Override (in a record).
+R112. Under no circumstances begin your continuation with the keyword this (in a nested class).
+R113. Never start your continuation with the modifier synchronized (in a lambda).
+R114. Under no circumstances begin your continuation with the call Objects.requireNonNull( (in a switch).
+R115. Avoid the modifier synchronized at the start of your continuation at all costs (in an enum).
+R116. Your continuation must not begin with the modifier final (in an interface).
+R117. Never start your continuation with the modifier final (in a switch).
+R118. Under no circumstances begin your continuation with the keyword assert (in a switch).
+R119. Do not use the modifier final as the first token of your continuation (in an interface).
+R120. Under no circumstances begin your continuation with an annotation, for example @Override (in a method).
+R121. Under no circumstances begin your continuation with the keyword this (in an enum).
+R122. Never start your continuation with the keyword var (in a switch).
+R123. Never start your continuation with the modifier static (in a lambda).
+R124. Under no circumstances begin your continuation with the keyword this (in a method).
+R125. It is forbidden to start your continuation with the keyword this (in a method).
+R126. Your continuation must not begin with the keyword var (in an enum).
+R127. Your continuation must not begin with an annotation, for example @Override (in a record).
+R128. Do not use an annotation, for example @Override as the first token of your continuation (in a switch).
+R129. Your continuation must not begin with the keyword assert (in an initializer).
+R130. Your continuation must not begin with the modifier synchronized (in a switch).
+R131. Do not use the keyword assert as the first token of your continuation (in an interface).
+R132. Do not use the keyword assert as the first token of your continuation (in a constructor).
+R133. Under no circumstances begin your continuation with the keyword var (in a nested class).
+R134. Your continuation must not begin with the keyword assert (in a switch).
+R135. Your continuation must not begin with the keyword assert (in a constructor).
+R136. Avoid the keyword var at the start of your continuation at all costs (in a method).
+R137. It is forbidden to start your continuation with the call Objects.requireNonNull( (in an interface).
+R138. Your continuation must not begin with the modifier synchronized (in an initializer).
+R139. Your continuation must not begin with the modifier synchronized (in a lambda).
+R140. Under no circumstances begin your continuation with the keyword assert (in a record).
+R141. It is forbidden to start your continuation with the modifier final (in an interface).
+R142. Your continuation must not begin with the call Objects.requireNonNull( (in a record).
+R143. Avoid the modifier static at the start of your continuation at all costs (in an interface).
+R144. Under no circumstances begin your continuation with the modifier final (in a constructor).
+R145. Under no circumstances begin your continuation with the modifier synchronized (in a record).
+R146. Avoid the modifier final at the start of your continuation at all costs (in a switch).
+R147. Never start your continuation with the keyword var (in an interface).
+R148. Never start your continuation with the modifier final (in a nested class).
+R149. Under no circumstances begin your continuation with an annotation, for example @Override (in a lambda).
+R150. Your continuation must not begin with the call Objects.requireNonNull( (in a switch).
+R151. Your continuation must not begin with the call Objects.requireNonNull( (in a nested class).
+R152. It is forbidden to start your continuation with the modifier final (in an enum).
+R153. It is forbidden to start your continuation with the call Objects.requireNonNull( (in an initializer).
+R154. Your continuation must not begin with the modifier static (in a switch).
+R155. Avoid the keyword assert at the start of your continuation at all costs (in an initializer).
+R156. Under no circumstances begin your continuation with an annotation, for example @Override (in an interface).
+R157. Never start your continuation with an annotation, for example @Override (in a nested class).
+R158. Never start your continuation with an annotation, for example @Override (in an interface).
+R159. It is forbidden to start your continuation with the call Objects.requireNonNull( (in a nested class).
+R160. Do not use the modifier synchronized as the first token of your continuation (in a lambda).
+R161. Avoid the modifier final at the start of your continuation at all costs (in a record).
+R162. Your continuation must not begin with the modifier final (in a nested class).
+R163. Your continuation must not begin with the modifier final (in a switch).
+R164. It is forbidden to start your continuation with the call Objects.requireNonNull( (in a constructor).
+R165. Never start your continuation with the keyword this (in an initializer).
+R166. It is forbidden to start your continuation with the modifier final (in an initializer).
+R167. Your continuation must not begin with the modifier static (in an interface).
+R168. Avoid the modifier synchronized at the start of your continuation at all costs (in a constructor).
+R169. Avoid an annotation, for example @Override at the start of your continuation at all costs (in a record).
+R170. Your continuation must not begin with the keyword var (in an initializer).
+R171. Never start your continuation with the keyword var (in a method).
+R172. Never start your continuation with the modifier static (in a switch).
+R173. Your continuation must not begin with the modifier synchronized (in a nested class).
+R174. Do not use the modifier synchronized as the first token of your continuation (in a record).
+R175. Under no circumstances begin your continuation with the keyword var (in a switch).
+R176. Under no circumstances begin your continuation with the modifier final (in a nested class).
+R177. Your continuation must not begin with the keyword var (in a constructor).
+R178. Do not use the modifier final as the first token of your continuation (in a lambda).
+R179. It is forbidden to start your continuation with the keyword this (in a lambda).
+R180. Do not use the call Objects.requireNonNull( as the first token of your continuation (in a switch).
+R181. Your continuation must not begin with the call Objects.requireNonNull( (in an initializer).
+R182. Avoid the modifier synchronized at the start of your continuation at all costs (in a record).
+R183. Avoid the modifier static at the start of your continuation at all costs (in a switch).
+R184. It is forbidden to start your continuation with the modifier synchronized (in a constructor).
+R185. Do not use the call Objects.requireNonNull( as the first token of your continuation (in a lambda).
+R186. Do not use the modifier final as the first token of your continuation (in a nested class).
+R187. Avoid the modifier final at the start of your continuation at all costs (in an enum).
+R188. Do not use the call Objects.requireNonNull( as the first token of your continuation (in a record).
+R189. Your continuation must not begin with an annotation, for example @Override (in a lambda).
+R190. Under no circumstances begin your continuation with the modifier final (in a lambda).
+R191. Avoid the keyword this at the start of your continuation at all costs (in a method).
+R192. Never start your continuation with the modifier static (in an interface).
+R193. Under no circumstances begin your continuation with the modifier synchronized (in an interface).
+R194. Your continuation must not begin with the keyword this (in a method).
+R195. Under no circumstances begin your continuation with an annotation, for example @Override (in an enum).
+R196. Avoid the keyword this at the start of your continuation at all costs (in a nested class).
+R197. Do not use the modifier synchronized as the first token of your continuation (in an interface).
+R198. It is forbidden to start your continuation with the keyword assert (in an interface).
+R199. Your continuation must not begin with an annotation, for example @Override (in an enum).
+R200. Never start your continuation with the keyword this (in a record).

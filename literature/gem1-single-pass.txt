@@ -1,0 +1,125 @@
+gemini_research: backend=google model=gemini-3.8-flash thinking_level=low
+gemini_research: google failed (HTTP 402) -> retrying via openrouter
+gemini_research: backend=openrouter model=gemini-3.8-flash thinking_level=low
+### 1. Foundational Phenomena & Theoretical Definitions
+
+* **Effective Context Window vs. Claimed Context Window**: While frontier architectures support 128k to 2M+ tokens, the *effective context window*—defined as the span across which downstream task accuracy remains comparable to low-token baselines—is systematically smaller (often by 50% to 90%). Beyond simple lexical lookup, model performance declines precipitously.
+* **Context Rot (Chroma, July 2025 Technical Report)**:
+  * **Report Title**: *Context Rot: How Increasing Input Tokens Impacts LLM Performance* (Kelly Hong, Anton Troynikov, Jeff Huber)[1](https://www.trychroma.com/research/context-rot).
+  * **Core Concept**: Large Language Models fail the foundational assumption that input context is processed uniformly[2](https://www.zenml.io/llmops-database/context-rot-evaluating-llm-performance-degradation-with-increasing-input-tokens). Performance on downstream reasoning and retrieval drops monotonically as input length expands, regardless of whether the model operates well below nominal context boundaries[3](https://www.ovaledge.com/blog/context-rot)[4](https://www.tinyfish.ai/blog/context-rot).
+  * **Evaluated Models**: Evaluated 18 leading models across ~195,000 API calls, including GPT-4.1, Claude 4 (Opus & Sonnet variants), Gemini 2.5 (Pro & Flash), and open-weight models like Qwen3.
+  * **Key Findings & Distractor Mechanics**:
+    * *Degradation is universal*: All 18 evaluated LLMs suffered measurable performance decline on identical queries as context size grew.
+    * *Needle-Question Similarity*: Semantic similarity between question and target needle dictates degradation rates. Measuring cosine similarity across 5 embedding models showed that when the query does not share exact lexical/high-semantic overlap with the needle, degradation sharply accelerates.
+    * *Distractor Dynamics*: Noise is not neutral padding. Adding even a single topically related distractor (semantically plausible decoy) drastically drops target retrieval accuracy, and multiple distractors exacerbate failure modes non-uniformly.
+    * *Failure Modes*: Model families fail differently under distractor load—Claude variants exhibit conservative abstention behaviors, while GPT variants generate confident hallucinations.
+
+---
+
+### 2. Positional and Structural Degradation Benchmarks
+
+#### **Lost in the Middle**
+* **arXiv ID**: `arXiv:2307.03172`
+* **Authors**: Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua, Fabio Petroni, Percy Liang.
+* **Canonical Term**: **U-Shaped Performance Curve** (Primacy and Recency biases).
+* **Key Numbers & Findings**: Evaluated on multi-document QA (NaturalQuestions) and key-value retrieval. Models achieve highest performance when relevant information is placed at the exact beginning (primacy effect) or end (recency effect) of the context window. When the target information is placed in the middle of long contexts, accuracy collapses (e.g., dropping by over **20–30 absolute percentage points** compared to input borders). Performance also degrades monotonically as total input length increases.
+
+#### **RULER**
+* **arXiv ID**: `arXiv:2404.06654`
+* **Authors**: Hsiao-Ying Cheng, Ming-Chang Chiu et al. (NVIDIA).
+* **Canonical Term**: **Effective Context Length (ECL)** vs. **Claimed Context Window**.
+* **Key Numbers & Findings**: Demonstrated that single-needle NIAH benchmarks mask real-world failures. RULER introduces four complex task categories: Multi-hop Tracing, Multi-key/Value Retrieval, Aggregation, and Question Answering across synthetic/variable context up to 128k tokens. 
+  * While evaluated models (Llama-2/3, Mistral, Command-R, etc.) claimed 32k–128k context windows, their effective context length (maintaining $\ge 85\%$ of the short-context score) typically collapsed to **$<32k$ tokens**, with many open-weight 32k models having an effective length below **4k to 8k tokens**.
+
+#### **NoLiMa (Adobe Research, 2025)**
+* **arXiv ID**: `arXiv:2502.05166`
+* **Canonical Term**: **Non-Linear Multi-needle Aggregation (NoLiMa)** / Long-Context Reasoning Failure.
+* **Key Numbers & Findings**: Evaluated 12 frontier models on complex dependency-tracking tasks over extended contexts.
+  * At a modest context length of **32k tokens, 10 out of 12 tested models experienced a $>50\%$ performance drop** relative to their short-context baseline.
+  * Even frontier closed systems like GPT-4o suffered a sharp accuracy decline, plummeting from **99.3% to 69.7%** at 32k tokens.
+
+---
+
+### 3. Reasoning Under Irrelevant and Distracting Context
+
+#### **GSM-IC (Grade School Math with Irrelevant Context)**
+* **arXiv ID**: `arXiv:2302.00093`
+* **Authors**: Noam Shi, Aniruddha Roy et al.
+* **Canonical Term**: **Irrelevant Context Sensitivity / Distraction Rate**.
+* **Key Numbers & Findings**: Assessed math-word reasoning robustness when appending natural distracting sentences to GSM8K prompts. 
+  * The introduction of a single, semantically relevant but mathematically irrelevant sentence led to substantial performance degradation across GPT-3.5 and PaLM-class models (up to a **15–25% absolute accuracy collapse**). 
+  * Models frequently over-incorporate numerical values present in the distractors into their chain-of-thought steps.
+
+#### **GSM-DC (Grade School Math with Distracting Context)**
+* **arXiv ID**: `arXiv:2505.18761`[5](https://huggingface.co/papers/2505.18761)
+* **Authors**: Minglai Yang, Ethan Huang, Liang Zhang, Mihai Surdeanu, William Yang Wang, Liangming Pan[6](https://aclanthology.org/2025.emnlp-main.674/).
+* **Canonical Term**: **Symbolic Graph Distractor Sensitivity / Off-Path Divergence**[7](https://ymingl.com/GSMDC/)[8](https://arxiv.org/html/2505.18761v2).
+* **Key Numbers & Findings**: Synthesizes math word problems mapped to directed acyclic graphs (DAGs) with precise mathematical distractor injections (off-path nodes and edges).
+  * Performance degrades monotonically as distractor intensity rises.
+  * Error rates compound non-linearly with problem depth: deeper reasoning graphs suffer steeper degradation under distractor load.
+  * Mitigation: PRM-guided tree search recovers up to **6.29%** out-of-distribution reasoning accuracy under heavy distractor noise.
+
+---
+
+### 4. Instruction Density & Multi-Instruction Degradation
+
+#### **The "Curse of Instructions" (ManyIFEval)**
+* **arXiv ID / Reference**: ICLR 2025 / OpenReview (`arXiv:2502.02982` / Harada et al.)[9](https://openreview.net/challenge?redirect=%2Fforum%3Fid%3DR6q67CDBCH)[10](https://arxiv.org/html/2410.12972v2).
+* **Canonical Term**: **Curse of Instructions / Exponential Decay Law of Instruction Following**[11](https://maxpool.dev/research-papers/curse_of_instructions_report.html).
+* **Key Numbers & Mathematical Formulation**: Evaluates models on following up to 10 simultaneous verifiable constraints:
+  $$\text{Success}_{\text{all}} \approx (\text{Success}_{\text{individual}})^N$$
+  where $N$ is the total count of simultaneous instructions.
+  * Under 10 simultaneous constraints, GPT-4o's overall success rate collapsed to **15%**, and Claude 3.5 Sonnet dropped to **44%**[12](https://openreview.net/pdf/848f1332e941771aa491f036f6350af2effe0513.pdf).
+  * Self-refinement with instruction-level CoT recovered these scores back to **31%** (GPT-4o) and **58%** (Claude 3.5 Sonnet).
+
+#### **IFScale (Instruction-Density Benchmark)**
+* **arXiv ID**: `arXiv:2507.11538`[13](https://www.emergentmind.com/papers/2507.11538)
+* **Canonical Term**: **High-Density Constraint Decay / Instruction Density Primacy Effect**[14](https://arxiv.org/html/2507.11538v1)[15](https://distylai.github.io/).
+* **Key Numbers & Degradation Archetypes**: Measures adherence to 10–500 simultaneous keyword-inclusion constraints within document generation[16](https://www.emergentmind.com/topics/ifscale-benchmark).
+  * Even frontier models top out at **68% accuracy** under maximum density (500 instructions).
+  * Identifies 3 distinct degradation patterns across models:
+    1. *Threshold Decay* (e.g., o3, Gemini 2.5 Pro): Retains near-flawless adherence up to a tipping threshold ($N_{\text{threshold}} \approx 150\text{--}200$), followed by abrupt drop-offs and high inter-trial variance.
+    2. *Linear Decay* (e.g., GPT-4.1, Claude 4 Sonnet): Steady downward degradation proportional to constraint volume.
+    3. *Exponential Decay* (e.g., GPT-4o, LLaMA-4-Scout): Steep performance drop at lower densities, quickly hitting a floor between 7–15%.
+  * Exhibits strong **primacy bias**: instructions appearing earliest in the prompt receive systematically higher adherence than later instructions.
+
+---
+
+### 5. Multi-Turn Context Drift
+
+* **Primary Mechanism / Literature**: *Lost in Conversation* / Multi-Turn Needle-in-the-Haystack investigations (`arXiv:2406.16044` / `arXiv:2403.12950`).
+* **Degradation Profile**:
+  * **Turn Dilution**: Multi-turn history acts as an accumulating, unstructured distractor. Rather than uniform retention, early conversation turns experience rapid token eviction from active attention heads as chat turns scale.
+  * **System Instruction Drift**: Pre-prompt system guidelines experience lower attention allocation once the dialogue history exceeds 15–20 turns, with models preferring immediate conversational priors (recency bias) over system-level guardrails.
+
+---
+
+### Summary Reference Table
+
+| Phenomenon / Benchmark | Primary Mechanism | Representative arXiv / Citation | Key Metric / Degradation Signature |
+| :--- | :--- | :--- | :--- |
+| **Lost in the Middle** | Positional bias in causal self-attention | `arXiv:2307.03172` | 20–30% accuracy valley in middle context vs. borders. |
+| **RULER** | Multi-hop tracing & aggregation vs. NIAH | `arXiv:2404.06654` | Effective Context Length collapsed to $<32\text{k}$ (often $<8\text{k}$). |
+| **NoLiMa** | Non-linear multi-needle synthesis | `arXiv:2502.05166` | 10 of 12 models lost $>50\%$ accuracy at 32k tokens. |
+| **GSM-IC / GSM-DC** | Off-path reasoning distraction | `arXiv:2302.00093` / `arXiv:2505.18761` | Distractor DAGs cause non-linear failure with graph depth. |
+| **ManyIFEval** | Multi-constraint interference | `arXiv:2502.02982` | Exponential decay: $P(\text{All}) \approx P(\text{Single})^N$. |
+| **IFScale** | High-density instruction saturation | `arXiv:2507.11538` | Max 68% accuracy at 500 constraints; threshold vs. exponential curves. |
+| **Context Rot** | Semantic drift, distractor interference | Chroma Tech Report (2025) | Monotonic accuracy drops even on basic retrieval across 18 leading models. |
+
+Sources:
+- [1] trychroma.com — https://www.trychroma.com/research/context-rot
+- [2] zenml.io — https://www.zenml.io/llmops-database/context-rot-evaluating-llm-performance-degradation-with-increasing-input-tokens
+- [3] ovaledge.com — https://www.ovaledge.com/blog/context-rot
+- [4] tinyfish.ai — https://www.tinyfish.ai/blog/context-rot
+- [5] huggingface.co — https://huggingface.co/papers/2505.18761
+- [6] aclanthology.org — https://aclanthology.org/2025.emnlp-main.674/
+- [7] ymingl.com — https://ymingl.com/GSMDC/
+- [8] arxiv.org — https://arxiv.org/html/2505.18761v2
+- [9] openreview.net — https://openreview.net/challenge?redirect=%2Fforum%3Fid%3DR6q67CDBCH
+- [10] arxiv.org — https://arxiv.org/html/2410.12972v2
+- [11] maxpool.dev — https://maxpool.dev/research-papers/curse_of_instructions_report.html
+- [12] openreview.net — https://openreview.net/pdf/848f1332e941771aa491f036f6350af2effe0513.pdf
+- [13] emergentmind.com — https://www.emergentmind.com/papers/2507.11538
+- [14] arxiv.org — https://arxiv.org/html/2507.11538v1
+- [15] github.io — https://distylai.github.io/
+- [16] emergentmind.com — https://www.emergentmind.com/topics/ifscale-benchmark

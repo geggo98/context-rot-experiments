@@ -1,0 +1,1 @@
+{"summary": "Der Code berechnet Parkgebühren und verwaltet die Belegung von Parkplätzen. Er modelliert Aufenthalte in Minuten, Tag- und Nachttarife, Parkplatzarten wie Ladeplatz oder Behindertenparkplatz sowie Dauerparkkarten mit Freiminuten. Zentral ist die Gebühr: angefangene Stunden zum Stundensatz mit Tageshöchstbetrag, danach Zuschlag oder Rabatt je nach Parkplatz."}

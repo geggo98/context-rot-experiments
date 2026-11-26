@@ -1,0 +1,20 @@
+{
+ "N1": {"Money": "Data", "amount": "val", "plus": "combine", "times": "apply", "ProductId": "Key", "OrderLine": "Item", "product": "key", "quantity": "count", "unitPrice": "info", "subtotal": "calc", "OrderStatus": "State", "DRAFT": "A", "PLACED": "B", "CANCELLED": "C", "Order": "Manager", "lines": "items", "status": "state", "addLine": "addItem", "total": "compute", "sum": "result", "line": "item", "place": "process", "cancel": "handle", "isPlaced": "check", "other": "arg", "order": "mgr"},
+ "N2": {"Money": "M", "amount": "a", "plus": "p", "times": "t", "ProductId": "P", "OrderLine": "L", "product": "pr", "quantity": "q", "unitPrice": "u", "subtotal": "st", "OrderStatus": "S", "DRAFT": "S0", "PLACED": "S1", "CANCELLED": "S2", "Order": "O", "lines": "ls", "status": "s", "addLine": "al", "total": "tt", "sum": "x", "line": "l", "place": "pl", "cancel": "c", "isPlaced": "ip", "other": "b", "order": "o"},
+ "N3": [
+  {"from": "record OrderLine(", "to": "enum OrderStatus", "rename": {"quantity": "amountOrdered"}},
+  {"from": "void addLine(", "to": "Money total()", "rename": {"product": "article", "quantity": "count", "unitPrice": "pricePerItem"}},
+  {"from": "Money total()", "to": "void place()", "rename": {"line": "position", "sum": "orderValue"}},
+  {"from": "Money plus(", "to": "Money times(", "rename": {"other": "cost"}},
+  {"from": "Money times(", "to": "record ProductId", "rename": {"quantity": "units"}}
+ ],
+ "N4": {"plus": "minus", "times": "dividedBy", "subtotal": "discount", "total": "refund", "place": "cancel", "cancel": "place", "isPlaced": "isCancelled", "addLine": "removeLine", "DRAFT": "SHIPPED", "PLACED": "CANCELLED", "CANCELLED": "PLACED", "unitPrice": "weight", "sum": "difference", "quantity": "discountPercent", "amount": "weightInGrams"},
+ "comments": [
+  {"before": "Money plus(Money other)", "true": "Adds the other amount to this one.", "false": "Subtracts the other amount from this one."},
+  {"before": "Money subtotal()", "true": "Unit price multiplied by the ordered quantity.", "false": "Returns the unit price and ignores the quantity."},
+  {"before": "void addLine(ProductId", "true": "Lines can only be added while the order is a draft.", "false": "Lines can only be added after the order was placed."},
+  {"before": "Money total()", "true": "Sum of all line subtotals.", "false": "Returns the most expensive line only."},
+  {"before": "void place()", "true": "Rejects an empty order and marks it as placed.", "false": "Accepts an empty order and marks it as cancelled."},
+  {"before": "void cancel()", "true": "Marks the order as cancelled.", "false": "Marks the order as placed."}
+ ]
+}

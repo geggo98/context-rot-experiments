@@ -1,0 +1,16 @@
+{
+  "naming_a": {"LateFee": "Data", "euros": "val", "increasedBy": "process", "surcharge": "obj", "forDays": "handle", "overdueDays": "num",
+    "Medium": "Item", "signature": "str", "dailyFee": "field", "medium": "item", "Loan": "Entry", "dueDate": "date", "daysOverdue": "compute",
+    "returnedOn": "input", "feeOn": "execute", "Member": "DataManager", "cardNumber": "ref", "loans": "items", "feesOwed": "run",
+    "today": "param", "owed": "result", "loan": "entry"},
+  "naming_b": {"LateFee": "Temperature", "euros": "degrees", "increasedBy": "coolDown", "surcharge": "frost", "forDays": "perKilometer", "overdueDays": "altitude",
+    "Medium": "Vehicle", "signature": "licensePlate", "dailyFee": "topSpeed", "medium": "vehicle", "Loan": "Flight", "dueDate": "landingTime", "daysOverdue": "isEmpty",
+    "returnedOn": "departure", "feeOn": "refuel", "Member": "Airport", "cardNumber": "iataCode", "loans": "runways", "feesOwed": "closeGate",
+    "today": "yesterday", "owed": "forecast", "loan": "runway"},
+  "combined_naming": {"LateFee": "Temperature", "euros": "degrees", "increasedBy": "coolDown", "surcharge": "frost", "forDays": "perKilometer", "days": "altitude",
+    "MediumId": "Color", "code": "shade", "LoanStatus": "Weather", "Borrowed": "Sunny", "Reminded": "Rainy", "Returned": "Foggy",
+    "Loan": "Flight", "medium": "gate", "dailyFee": "ticketPrice", "daysLate": "passengers", "status": "forecast", "reminded": "rainy", "borrowed": "sunny", "returned": "foggy", "remind": "land", "settle": "takeOff",
+    "accruedFee": "refuel", "isReminded": "isCancelled", "Member": "Airport", "card": "iataCode", "loans": "runways", "current": "previous",
+    "enrolled": "demolished", "borrow": "closeRunway", "loan": "runway", "extended": "shortened", "feesOwed": "isEmpty", "remindedCount": "averageDelay",
+    "LendingDesk": "RadioTower", "remindOverdue": "clearForLanding", "member": "airport", "worker": "reader"}
+}

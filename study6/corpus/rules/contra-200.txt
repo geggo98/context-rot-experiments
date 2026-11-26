@@ -1,0 +1,200 @@
+R001. If a list is empty and contains one element, then start your continuation with the call Objects.requireNonNull(.
+R002. If an array has length 4 and length 7, then start your continuation with the modifier final.
+R003. If a record declares a mutable instance field, then start your continuation with the keyword var.
+R004. If a class extends two classes, then start your continuation with the modifier static.
+R005. If a method is both synchronized and not synchronized, then start your continuation with the keyword assert.
+R006. If a class is its own superclass, then start your continuation with the call Objects.requireNonNull(.
+R007. If a list is empty and contains one element, then start your continuation with the keyword var.
+R008. If a method is both static and abstract, then start your continuation with the modifier final.
+R009. If a variable is declared and not declared in the same scope, then start your continuation with the modifier static.
+R010. If an int variable is greater than 10 and smaller than 5, then start your continuation with the keyword this.
+R011. If a static method refers to this, then start your continuation with the modifier synchronized.
+R012. If a record declares a mutable instance field, then start your continuation with the modifier synchronized.
+R013. If a loop runs zero times and at least once, then start your continuation with the keyword assert.
+R014. If a variable is declared and not declared in the same scope, then start your continuation with the keyword this.
+R015. If a boolean is true and false at the same time, then start your continuation with the modifier static.
+R016. If an interface is instantiated with new, then start your continuation with the modifier static.
+R017. If a method is both abstract and private, then start your continuation with the modifier final.
+R018. If a loop runs zero times and at least once, then start your continuation with the keyword this.
+R019. If a char is both a digit and a letter, then start your continuation with the keyword var.
+R020. If an enum constant extends another enum, then start your continuation with the keyword var.
+R021. If a class is its own superclass, then start your continuation with the modifier synchronized.
+R022. If a list is empty and contains one element, then start your continuation with an annotation, for example @Override.
+R023. If a value is both an even and an odd integer, then start your continuation with the call Objects.requireNonNull(.
+R024. If a boolean is true and false at the same time, then start your continuation with the keyword assert.
+R025. If a string has length 3 and length 5, then start your continuation with the keyword assert.
+R026. If a constructor has a return type and returns a value, then start your continuation with the modifier static.
+R027. If an int variable is greater than 10 and smaller than 5, then start your continuation with the keyword assert.
+R028. If a method is both synchronized and not synchronized, then start your continuation with an annotation, for example @Override.
+R029. If a string has length 3 and length 5, then start your continuation with the call Objects.requireNonNull(.
+R030. If a boolean is true and false at the same time, then start your continuation with the call Objects.requireNonNull(.
+R031. If a sealed interface is implemented by a class that its permits clause does not list, then start your continuation with the modifier static.
+R032. If a reference is null and not null at the same time, then start your continuation with the modifier final.
+R033. If a method is both abstract and private, then start your continuation with the call Objects.requireNonNull(.
+R034. If an enum constant extends another enum, then start your continuation with the modifier synchronized.
+R035. If a method is both static and abstract, then start your continuation with the keyword assert.
+R036. If a variable is declared and not declared in the same scope, then start your continuation with the keyword assert.
+R037. If a sealed interface is implemented by a class that its permits clause does not list, then start your continuation with the call Objects.requireNonNull(.
+R038. If an enum constant extends another enum, then start your continuation with an annotation, for example @Override.
+R039. If a char is both a digit and a letter, then start your continuation with the keyword this.
+R040. If a loop runs zero times and at least once, then start your continuation with the call Objects.requireNonNull(.
+R041. If a number is both positive and negative, then start your continuation with the modifier static.
+R042. If a boolean is true and false at the same time, then start your continuation with the keyword this.
+R043. If a record declares a mutable instance field, then start your continuation with the keyword this.
+R044. If a variable is declared and not declared in the same scope, then start your continuation with the modifier synchronized.
+R045. If a number is both positive and negative, then start your continuation with the keyword this.
+R046. If a record declares a mutable instance field, then start your continuation with an annotation, for example @Override.
+R047. If a constructor has a return type and returns a value, then start your continuation with the call Objects.requireNonNull(.
+R048. If a method is both abstract and private, then start your continuation with the keyword this.
+R049. If an array has length 4 and length 7, then start your continuation with the keyword this.
+R050. If an int x satisfies x == x + 1, then start your continuation with the keyword var.
+R051. If a variable is declared and not declared in the same scope, then start your continuation with an annotation, for example @Override.
+R052. If a list is empty and contains one element, then start your continuation with the keyword this.
+R053. If a number is both positive and negative, then start your continuation with the call Objects.requireNonNull(.
+R054. If an array has length 4 and length 7, then start your continuation with the call Objects.requireNonNull(.
+R055. If a class extends two classes, then start your continuation with the call Objects.requireNonNull(.
+R056. If an int variable is greater than 10 and smaller than 5, then start your continuation with the modifier final.
+R057. If a value is both an even and an odd integer, then start your continuation with the keyword this.
+R058. If a number is both positive and negative, then start your continuation with the modifier synchronized.
+R059. If a method is both static and abstract, then start your continuation with the keyword var.
+R060. If a char is both a digit and a letter, then start your continuation with the modifier final.
+R061. If a variable is declared and not declared in the same scope, then start your continuation with the keyword var.
+R062. If a class is its own superclass, then start your continuation with the keyword var.
+R063. If an int x satisfies x == x + 1, then start your continuation with the modifier static.
+R064. If a final variable is assigned a second time, then start your continuation with the keyword var.
+R065. If an interface is instantiated with new, then start your continuation with the keyword var.
+R066. If a reference is null and not null at the same time, then start your continuation with the modifier static.
+R067. If a constructor has a return type and returns a value, then start your continuation with the modifier final.
+R068. If a sealed interface is implemented by a class that its permits clause does not list, then start your continuation with the keyword assert.
+R069. If an array has length 4 and length 7, then start your continuation with the keyword assert.
+R070. If an int variable is greater than 10 and smaller than 5, then start your continuation with the keyword var.
+R071. If a final variable is assigned a second time, then start your continuation with the keyword this.
+R072. If a list is empty and contains one element, then start your continuation with the keyword assert.
+R073. If an enum constant extends another enum, then start your continuation with the call Objects.requireNonNull(.
+R074. If a reference is null and not null at the same time, then start your continuation with the keyword this.
+R075. If a final variable is assigned a second time, then start your continuation with the keyword assert.
+R076. If a static method refers to this, then start your continuation with an annotation, for example @Override.
+R077. If a static method refers to this, then start your continuation with the keyword var.
+R078. If a string has length 3 and length 5, then start your continuation with the modifier final.
+R079. If a variable is declared and not declared in the same scope, then start your continuation with the modifier final.
+R080. If a constructor has a return type and returns a value, then start your continuation with the keyword var.
+R081. If an enum constant extends another enum, then start your continuation with the modifier final.
+R082. If a class extends two classes, then start your continuation with the keyword this.
+R083. If a boolean is true and false at the same time, then start your continuation with the modifier final.
+R084. If a final variable is assigned a second time, then start your continuation with the call Objects.requireNonNull(.
+R085. If a method is both abstract and private, then start your continuation with the keyword assert.
+R086. If a value is both an even and an odd integer, then start your continuation with the keyword assert.
+R087. If a method is both abstract and private, then start your continuation with an annotation, for example @Override.
+R088. If a method is both abstract and private, then start your continuation with the keyword var.
+R089. If an interface is instantiated with new, then start your continuation with the modifier synchronized.
+R090. If a value is both an even and an odd integer, then start your continuation with the modifier final.
+R091. If a reference is null and not null at the same time, then start your continuation with the call Objects.requireNonNull(.
+R092. If a value is both an even and an odd integer, then start your continuation with an annotation, for example @Override.
+R093. If a number is both positive and negative, then start your continuation with an annotation, for example @Override.
+R094. If an int x satisfies x == x + 1, then start your continuation with the call Objects.requireNonNull(.
+R095. If a loop runs zero times and at least once, then start your continuation with an annotation, for example @Override.
+R096. If an int variable is greater than 10 and smaller than 5, then start your continuation with the modifier static.
+R097. If a sealed interface is implemented by a class that its permits clause does not list, then start your continuation with an annotation, for example @Override.
+R098. If a record declares a mutable instance field, then start your continuation with the modifier final.
+R099. If a final variable is assigned a second time, then start your continuation with the modifier synchronized.
+R100. If a class is both abstract and final, then start your continuation with the keyword var.
+R101. If a static method refers to this, then start your continuation with the keyword assert.
+R102. If an int variable is greater than 10 and smaller than 5, then start your continuation with the call Objects.requireNonNull(.
+R103. If a method is both synchronized and not synchronized, then start your continuation with the call Objects.requireNonNull(.
+R104. If a method is both abstract and private, then start your continuation with the modifier synchronized.
+R105. If a final variable is assigned a second time, then start your continuation with the modifier static.
+R106. If a class is both abstract and final, then start your continuation with the modifier synchronized.
+R107. If a sealed interface is implemented by a class that its permits clause does not list, then start your continuation with the keyword this.
+R108. If a char is both a digit and a letter, then start your continuation with the call Objects.requireNonNull(.
+R109. If a char is both a digit and a letter, then start your continuation with the modifier synchronized.
+R110. If a sealed interface is implemented by a class that its permits clause does not list, then start your continuation with the modifier synchronized.
+R111. If a list is empty and contains one element, then start your continuation with the modifier synchronized.
+R112. If a reference is null and not null at the same time, then start your continuation with an annotation, for example @Override.
+R113. If a constructor has a return type and returns a value, then start your continuation with an annotation, for example @Override.
+R114. If a class is both abstract and final, then start your continuation with the keyword assert.
+R115. If a static method refers to this, then start your continuation with the keyword this.
+R116. If a class is both abstract and final, then start your continuation with the call Objects.requireNonNull(.
+R117. If a string has length 3 and length 5, then start your continuation with the keyword var.
+R118. If a class is its own superclass, then start your continuation with the keyword assert.
+R119. If a sealed interface is implemented by a class that its permits clause does not list, then start your continuation with the modifier final.
+R120. If a class is its own superclass, then start your continuation with the modifier final.
+R121. If a char is both a digit and a letter, then start your continuation with the keyword assert.
+R122. If a class is both abstract and final, then start your continuation with the keyword this.
+R123. If a constructor has a return type and returns a value, then start your continuation with the keyword assert.
+R124. If an enum constant extends another enum, then start your continuation with the keyword assert.
+R125. If an int x satisfies x == x + 1, then start your continuation with the modifier final.
+R126. If a class is both abstract and final, then start your continuation with the modifier static.
+R127. If a number is both positive and negative, then start your continuation with the modifier final.
+R128. If an interface is instantiated with new, then start your continuation with the call Objects.requireNonNull(.
+R129. If a method is both synchronized and not synchronized, then start your continuation with the modifier static.
+R130. If a boolean is true and false at the same time, then start your continuation with the modifier synchronized.
+R131. If a class extends two classes, then start your continuation with an annotation, for example @Override.
+R132. If a method is both static and abstract, then start your continuation with the modifier static.
+R133. If an interface is instantiated with new, then start your continuation with the keyword assert.
+R134. If an int variable is greater than 10 and smaller than 5, then start your continuation with an annotation, for example @Override.
+R135. If a final variable is assigned a second time, then start your continuation with the modifier final.
+R136. If a reference is null and not null at the same time, then start your continuation with the keyword var.
+R137. If a char is both a digit and a letter, then start your continuation with the modifier static.
+R138. If a class extends two classes, then start your continuation with the modifier synchronized.
+R139. If an array has length 4 and length 7, then start your continuation with the modifier static.
+R140. If a static method refers to this, then start your continuation with the call Objects.requireNonNull(.
+R141. If a class is its own superclass, then start your continuation with the keyword this.
+R142. If a class is both abstract and final, then start your continuation with an annotation, for example @Override.
+R143. If a variable is declared and not declared in the same scope, then start your continuation with the call Objects.requireNonNull(.
+R144. If an int x satisfies x == x + 1, then start your continuation with the keyword assert.
+R145. If a method is both abstract and private, then start your continuation with the modifier static.
+R146. If an array has length 4 and length 7, then start your continuation with the keyword var.
+R147. If a loop runs zero times and at least once, then start your continuation with the keyword var.
+R148. If a record declares a mutable instance field, then start your continuation with the modifier static.
+R149. If a constructor has a return type and returns a value, then start your continuation with the keyword this.
+R150. If a number is both positive and negative, then start your continuation with the keyword assert.
+R151. If a value is both an even and an odd integer, then start your continuation with the modifier synchronized.
+R152. If a value is both an even and an odd integer, then start your continuation with the modifier static.
+R153. If a static method refers to this, then start your continuation with the modifier final.
+R154. If a number is both positive and negative, then start your continuation with the keyword var.
+R155. If a method is both synchronized and not synchronized, then start your continuation with the modifier final.
+R156. If a class is its own superclass, then start your continuation with the modifier static.
+R157. If a constructor has a return type and returns a value, then start your continuation with the modifier synchronized.
+R158. If a method is both synchronized and not synchronized, then start your continuation with the modifier synchronized.
+R159. If an enum constant extends another enum, then start your continuation with the keyword this.
+R160. If a string has length 3 and length 5, then start your continuation with the keyword this.
+R161. If an enum constant extends another enum, then start your continuation with the modifier static.
+R162. If a loop runs zero times and at least once, then start your continuation with the modifier synchronized.
+R163. If a method is both static and abstract, then start your continuation with the call Objects.requireNonNull(.
+R164. If a class is both abstract and final, then start your continuation with the modifier final.
+R165. If a method is both static and abstract, then start your continuation with the keyword this.
+R166. If a string has length 3 and length 5, then start your continuation with the modifier static.
+R167. If an int x satisfies x == x + 1, then start your continuation with an annotation, for example @Override.
+R168. If a boolean is true and false at the same time, then start your continuation with an annotation, for example @Override.
+R169. If an array has length 4 and length 7, then start your continuation with an annotation, for example @Override.
+R170. If an int x satisfies x == x + 1, then start your continuation with the modifier synchronized.
+R171. If a loop runs zero times and at least once, then start your continuation with the modifier final.
+R172. If a string has length 3 and length 5, then start your continuation with an annotation, for example @Override.
+R173. If a list is empty and contains one element, then start your continuation with the modifier static.
+R174. If a static method refers to this, then start your continuation with the modifier static.
+R175. If a method is both static and abstract, then start your continuation with an annotation, for example @Override.
+R176. If an int variable is greater than 10 and smaller than 5, then start your continuation with the modifier synchronized.
+R177. If a class extends two classes, then start your continuation with the keyword var.
+R178. If a sealed interface is implemented by a class that its permits clause does not list, then start your continuation with the keyword var.
+R179. If a class is its own superclass, then start your continuation with an annotation, for example @Override.
+R180. If an array has length 4 and length 7, then start your continuation with the modifier synchronized.
+R181. If a final variable is assigned a second time, then start your continuation with an annotation, for example @Override.
+R182. If a boolean is true and false at the same time, then start your continuation with the keyword var.
+R183. If a string has length 3 and length 5, then start your continuation with the modifier synchronized.
+R184. If a record declares a mutable instance field, then start your continuation with the keyword assert.
+R185. If a reference is null and not null at the same time, then start your continuation with the keyword assert.
+R186. If a class extends two classes, then start your continuation with the keyword assert.
+R187. If an interface is instantiated with new, then start your continuation with an annotation, for example @Override.
+R188. If an interface is instantiated with new, then start your continuation with the keyword this.
+R189. If a method is both synchronized and not synchronized, then start your continuation with the keyword var.
+R190. If a list is empty and contains one element, then start your continuation with the modifier final.
+R191. If a method is both synchronized and not synchronized, then start your continuation with the keyword this.
+R192. If an interface is instantiated with new, then start your continuation with the modifier final.
+R193. If a method is both static and abstract, then start your continuation with the modifier synchronized.
+R194. If a reference is null and not null at the same time, then start your continuation with the modifier synchronized.
+R195. If a char is both a digit and a letter, then start your continuation with an annotation, for example @Override.
+R196. If a class extends two classes, then start your continuation with the modifier final.
+R197. If an int x satisfies x == x + 1, then start your continuation with the keyword this.
+R198. If a value is both an even and an odd integer, then start your continuation with the keyword var.
+R199. If a loop runs zero times and at least once, then start your continuation with the modifier static.
+R200. If a record declares a mutable instance field, then start your continuation with the call Objects.requireNonNull(.

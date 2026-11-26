@@ -1,0 +1,822 @@
+[
+ {
+  "kind": "aligned",
+  "group": "naming",
+  "scenario": "billing_aligned",
+  "variant": "fachlich",
+  "language": "java",
+  "domain_sha256": "5e16b8a4b0c7a66a2b08599f333d85cfe8b3abee22fb0410a49d1ebb231de4ea",
+  "domain": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.multiply(BigDecimal.valueOf(percent)).movePointLeft(2);\n        return gross.subtract(reduction).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Subscription(String customerId, Tariff tariff, Discount discount) {\n    BigDecimal invoiceTotal(List<BillingPeriod> periods) {\n        BigDecimal sum = BigDecimal.ZERO;\n        for (BillingPeriod period : periods) {\n            sum = sum.add(tariff.proratedFee(period));\n        }\n        return discount.applyTo(sum);\n    }\n}\n",
+  "sites": [
+   {
+    "site": "c000",
+    "cls": "arg",
+    "gold": "String",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(",
+    "gold_seen": false
+   },
+   {
+    "site": "c001",
+    "cls": "syntax",
+    "gold": "{",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) ",
+    "gold_seen": false
+   },
+   {
+    "site": "c002",
+    "cls": "arg",
+    "gold": "BillingPeriod",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(",
+    "gold_seen": false
+   },
+   {
+    "site": "c003",
+    "cls": "syntax",
+    "gold": "{",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) ",
+    "gold_seen": true
+   },
+   {
+    "site": "c004",
+    "cls": "assign",
+    "gold": "monthlyFee",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = ",
+    "gold_seen": true
+   },
+   {
+    "site": "c005",
+    "cls": "call",
+    "gold": "multiply",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.",
+    "gold_seen": false
+   },
+   {
+    "site": "c006",
+    "cls": "arg",
+    "gold": "BigDecimal",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(",
+    "gold_seen": true
+   },
+   {
+    "site": "c007",
+    "cls": "call",
+    "gold": "valueOf",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.",
+    "gold_seen": false
+   },
+   {
+    "site": "c008",
+    "cls": "arg",
+    "gold": "period",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(",
+    "gold_seen": true
+   },
+   {
+    "site": "c009",
+    "cls": "call",
+    "gold": "activeDays",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.",
+    "gold_seen": false
+   },
+   {
+    "site": "c010",
+    "cls": "syntax",
+    "gold": ";",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()))",
+    "gold_seen": false
+   },
+   {
+    "site": "c011",
+    "cls": "return",
+    "gold": "used",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return ",
+    "gold_seen": true
+   },
+   {
+    "site": "c012",
+    "cls": "call",
+    "gold": "divide",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.",
+    "gold_seen": false
+   },
+   {
+    "site": "c013",
+    "cls": "arg",
+    "gold": "BigDecimal",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(",
+    "gold_seen": true
+   },
+   {
+    "site": "c014",
+    "cls": "call",
+    "gold": "valueOf",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.",
+    "gold_seen": true
+   },
+   {
+    "site": "c015",
+    "cls": "arg",
+    "gold": "period",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(",
+    "gold_seen": true
+   },
+   {
+    "site": "c016",
+    "cls": "call",
+    "gold": "periodDays",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.",
+    "gold_seen": false
+   },
+   {
+    "site": "c017",
+    "cls": "call",
+    "gold": "HALF_UP",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.",
+    "gold_seen": false
+   },
+   {
+    "site": "c018",
+    "cls": "syntax",
+    "gold": ";",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP)",
+    "gold_seen": true
+   },
+   {
+    "site": "c019",
+    "cls": "arg",
+    "gold": "int",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(",
+    "gold_seen": false
+   },
+   {
+    "site": "c020",
+    "cls": "syntax",
+    "gold": "{",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) ",
+    "gold_seen": true
+   },
+   {
+    "site": "c021",
+    "cls": "arg",
+    "gold": "int",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(",
+    "gold_seen": true
+   },
+   {
+    "site": "c022",
+    "cls": "syntax",
+    "gold": "{",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) ",
+    "gold_seen": true
+   },
+   {
+    "site": "c023",
+    "cls": "arg",
+    "gold": "BigDecimal",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(",
+    "gold_seen": true
+   },
+   {
+    "site": "c024",
+    "cls": "syntax",
+    "gold": "{",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) ",
+    "gold_seen": true
+   },
+   {
+    "site": "c025",
+    "cls": "assign",
+    "gold": "gross",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = ",
+    "gold_seen": true
+   },
+   {
+    "site": "c026",
+    "cls": "call",
+    "gold": "multiply",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.",
+    "gold_seen": true
+   },
+   {
+    "site": "c027",
+    "cls": "arg",
+    "gold": "BigDecimal",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.multiply(",
+    "gold_seen": true
+   },
+   {
+    "site": "c028",
+    "cls": "call",
+    "gold": "valueOf",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.multiply(BigDecimal.",
+    "gold_seen": true
+   },
+   {
+    "site": "c029",
+    "cls": "arg",
+    "gold": "percent",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.multiply(BigDecimal.valueOf(",
+    "gold_seen": true
+   },
+   {
+    "site": "c030",
+    "cls": "call",
+    "gold": "movePointLeft",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.multiply(BigDecimal.valueOf(percent)).",
+    "gold_seen": false
+   },
+   {
+    "site": "c031",
+    "cls": "syntax",
+    "gold": ";",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.multiply(BigDecimal.valueOf(percent)).movePointLeft(2)",
+    "gold_seen": true
+   },
+   {
+    "site": "c032",
+    "cls": "return",
+    "gold": "gross",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.multiply(BigDecimal.valueOf(percent)).movePointLeft(2);\n        return ",
+    "gold_seen": true
+   },
+   {
+    "site": "c033",
+    "cls": "call",
+    "gold": "subtract",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.multiply(BigDecimal.valueOf(percent)).movePointLeft(2);\n        return gross.",
+    "gold_seen": false
+   },
+   {
+    "site": "c034",
+    "cls": "arg",
+    "gold": "reduction",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.multiply(BigDecimal.valueOf(percent)).movePointLeft(2);\n        return gross.subtract(",
+    "gold_seen": true
+   },
+   {
+    "site": "c035",
+    "cls": "call",
+    "gold": "setScale",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.multiply(BigDecimal.valueOf(percent)).movePointLeft(2);\n        return gross.subtract(reduction).",
+    "gold_seen": false
+   },
+   {
+    "site": "c036",
+    "cls": "call",
+    "gold": "HALF_UP",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.multiply(BigDecimal.valueOf(percent)).movePointLeft(2);\n        return gross.subtract(reduction).setScale(2, RoundingMode.",
+    "gold_seen": true
+   },
+   {
+    "site": "c037",
+    "cls": "syntax",
+    "gold": ";",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.multiply(BigDecimal.valueOf(percent)).movePointLeft(2);\n        return gross.subtract(reduction).setScale(2, RoundingMode.HALF_UP)",
+    "gold_seen": true
+   },
+   {
+    "site": "c038",
+    "cls": "arg",
+    "gold": "String",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.multiply(BigDecimal.valueOf(percent)).movePointLeft(2);\n        return gross.subtract(reduction).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Subscription(",
+    "gold_seen": true
+   },
+   {
+    "site": "c039",
+    "cls": "syntax",
+    "gold": "{",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.multiply(BigDecimal.valueOf(percent)).movePointLeft(2);\n        return gross.subtract(reduction).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Subscription(String customerId, Tariff tariff, Discount discount) ",
+    "gold_seen": true
+   },
+   {
+    "site": "c040",
+    "cls": "arg",
+    "gold": "List",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.multiply(BigDecimal.valueOf(percent)).movePointLeft(2);\n        return gross.subtract(reduction).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Subscription(String customerId, Tariff tariff, Discount discount) {\n    BigDecimal invoiceTotal(",
+    "gold_seen": true
+   },
+   {
+    "site": "c041",
+    "cls": "syntax",
+    "gold": "{",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.multiply(BigDecimal.valueOf(percent)).movePointLeft(2);\n        return gross.subtract(reduction).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Subscription(String customerId, Tariff tariff, Discount discount) {\n    BigDecimal invoiceTotal(List<BillingPeriod> periods) ",
+    "gold_seen": true
+   },
+   {
+    "site": "c042",
+    "cls": "assign",
+    "gold": "BigDecimal",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.multiply(BigDecimal.valueOf(percent)).movePointLeft(2);\n        return gross.subtract(reduction).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Subscription(String customerId, Tariff tariff, Discount discount) {\n    BigDecimal invoiceTotal(List<BillingPeriod> periods) {\n        BigDecimal sum = ",
+    "gold_seen": true
+   },
+   {
+    "site": "c043",
+    "cls": "call",
+    "gold": "ZERO",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.multiply(BigDecimal.valueOf(percent)).movePointLeft(2);\n        return gross.subtract(reduction).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Subscription(String customerId, Tariff tariff, Discount discount) {\n    BigDecimal invoiceTotal(List<BillingPeriod> periods) {\n        BigDecimal sum = BigDecimal.",
+    "gold_seen": false
+   },
+   {
+    "site": "c044",
+    "cls": "syntax",
+    "gold": ";",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.multiply(BigDecimal.valueOf(percent)).movePointLeft(2);\n        return gross.subtract(reduction).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Subscription(String customerId, Tariff tariff, Discount discount) {\n    BigDecimal invoiceTotal(List<BillingPeriod> periods) {\n        BigDecimal sum = BigDecimal.ZERO",
+    "gold_seen": true
+   },
+   {
+    "site": "c045",
+    "cls": "arg",
+    "gold": "BillingPeriod",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.multiply(BigDecimal.valueOf(percent)).movePointLeft(2);\n        return gross.subtract(reduction).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Subscription(String customerId, Tariff tariff, Discount discount) {\n    BigDecimal invoiceTotal(List<BillingPeriod> periods) {\n        BigDecimal sum = BigDecimal.ZERO;\n        for (",
+    "gold_seen": true
+   },
+   {
+    "site": "c046",
+    "cls": "syntax",
+    "gold": "{",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.multiply(BigDecimal.valueOf(percent)).movePointLeft(2);\n        return gross.subtract(reduction).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Subscription(String customerId, Tariff tariff, Discount discount) {\n    BigDecimal invoiceTotal(List<BillingPeriod> periods) {\n        BigDecimal sum = BigDecimal.ZERO;\n        for (BillingPeriod period : periods) ",
+    "gold_seen": true
+   },
+   {
+    "site": "c047",
+    "cls": "assign",
+    "gold": "sum",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.multiply(BigDecimal.valueOf(percent)).movePointLeft(2);\n        return gross.subtract(reduction).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Subscription(String customerId, Tariff tariff, Discount discount) {\n    BigDecimal invoiceTotal(List<BillingPeriod> periods) {\n        BigDecimal sum = BigDecimal.ZERO;\n        for (BillingPeriod period : periods) {\n            sum = ",
+    "gold_seen": true
+   },
+   {
+    "site": "c048",
+    "cls": "call",
+    "gold": "add",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.multiply(BigDecimal.valueOf(percent)).movePointLeft(2);\n        return gross.subtract(reduction).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Subscription(String customerId, Tariff tariff, Discount discount) {\n    BigDecimal invoiceTotal(List<BillingPeriod> periods) {\n        BigDecimal sum = BigDecimal.ZERO;\n        for (BillingPeriod period : periods) {\n            sum = sum.",
+    "gold_seen": false
+   },
+   {
+    "site": "c049",
+    "cls": "arg",
+    "gold": "tariff",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.multiply(BigDecimal.valueOf(percent)).movePointLeft(2);\n        return gross.subtract(reduction).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Subscription(String customerId, Tariff tariff, Discount discount) {\n    BigDecimal invoiceTotal(List<BillingPeriod> periods) {\n        BigDecimal sum = BigDecimal.ZERO;\n        for (BillingPeriod period : periods) {\n            sum = sum.add(",
+    "gold_seen": true
+   },
+   {
+    "site": "c050",
+    "cls": "call",
+    "gold": "proratedFee",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.multiply(BigDecimal.valueOf(percent)).movePointLeft(2);\n        return gross.subtract(reduction).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Subscription(String customerId, Tariff tariff, Discount discount) {\n    BigDecimal invoiceTotal(List<BillingPeriod> periods) {\n        BigDecimal sum = BigDecimal.ZERO;\n        for (BillingPeriod period : periods) {\n            sum = sum.add(tariff.",
+    "gold_seen": true
+   },
+   {
+    "site": "c051",
+    "cls": "arg",
+    "gold": "period",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.multiply(BigDecimal.valueOf(percent)).movePointLeft(2);\n        return gross.subtract(reduction).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Subscription(String customerId, Tariff tariff, Discount discount) {\n    BigDecimal invoiceTotal(List<BillingPeriod> periods) {\n        BigDecimal sum = BigDecimal.ZERO;\n        for (BillingPeriod period : periods) {\n            sum = sum.add(tariff.proratedFee(",
+    "gold_seen": true
+   },
+   {
+    "site": "c052",
+    "cls": "syntax",
+    "gold": ";",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.multiply(BigDecimal.valueOf(percent)).movePointLeft(2);\n        return gross.subtract(reduction).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Subscription(String customerId, Tariff tariff, Discount discount) {\n    BigDecimal invoiceTotal(List<BillingPeriod> periods) {\n        BigDecimal sum = BigDecimal.ZERO;\n        for (BillingPeriod period : periods) {\n            sum = sum.add(tariff.proratedFee(period))",
+    "gold_seen": true
+   },
+   {
+    "site": "c053",
+    "cls": "return",
+    "gold": "discount",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.multiply(BigDecimal.valueOf(percent)).movePointLeft(2);\n        return gross.subtract(reduction).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Subscription(String customerId, Tariff tariff, Discount discount) {\n    BigDecimal invoiceTotal(List<BillingPeriod> periods) {\n        BigDecimal sum = BigDecimal.ZERO;\n        for (BillingPeriod period : periods) {\n            sum = sum.add(tariff.proratedFee(period));\n        }\n        return ",
+    "gold_seen": true
+   },
+   {
+    "site": "c054",
+    "cls": "call",
+    "gold": "applyTo",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.multiply(BigDecimal.valueOf(percent)).movePointLeft(2);\n        return gross.subtract(reduction).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Subscription(String customerId, Tariff tariff, Discount discount) {\n    BigDecimal invoiceTotal(List<BillingPeriod> periods) {\n        BigDecimal sum = BigDecimal.ZERO;\n        for (BillingPeriod period : periods) {\n            sum = sum.add(tariff.proratedFee(period));\n        }\n        return discount.",
+    "gold_seen": true
+   },
+   {
+    "site": "c055",
+    "cls": "arg",
+    "gold": "sum",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.multiply(BigDecimal.valueOf(percent)).movePointLeft(2);\n        return gross.subtract(reduction).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Subscription(String customerId, Tariff tariff, Discount discount) {\n    BigDecimal invoiceTotal(List<BillingPeriod> periods) {\n        BigDecimal sum = BigDecimal.ZERO;\n        for (BillingPeriod period : periods) {\n            sum = sum.add(tariff.proratedFee(period));\n        }\n        return discount.applyTo(",
+    "gold_seen": true
+   },
+   {
+    "site": "c056",
+    "cls": "syntax",
+    "gold": ";",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Tariff(String code, BigDecimal monthlyFee) {\n    BigDecimal proratedFee(BillingPeriod period) {\n        BigDecimal used = monthlyFee.multiply(BigDecimal.valueOf(period.activeDays()));\n        return used.divide(BigDecimal.valueOf(period.periodDays()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord BillingPeriod(int activeDays, int periodDays) {}\n\nrecord Discount(int percent) {\n    BigDecimal applyTo(BigDecimal gross) {\n        BigDecimal reduction = gross.multiply(BigDecimal.valueOf(percent)).movePointLeft(2);\n        return gross.subtract(reduction).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Subscription(String customerId, Tariff tariff, Discount discount) {\n    BigDecimal invoiceTotal(List<BillingPeriod> periods) {\n        BigDecimal sum = BigDecimal.ZERO;\n        for (BillingPeriod period : periods) {\n            sum = sum.add(tariff.proratedFee(period));\n        }\n        return discount.applyTo(sum)",
+    "gold_seen": true
+   }
+  ]
+ },
+ {
+  "kind": "aligned",
+  "group": "naming",
+  "scenario": "billing_aligned",
+  "variant": "technisch",
+  "language": "java",
+  "domain_sha256": "7285c4a618f15c0485d21069813bf1421cf1169cecedb38244c42274736b3e64",
+  "domain": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.multiply(BigDecimal.valueOf(number)).movePointLeft(2);\n        return input.subtract(temp).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord DataManager(String ref, Data obj, Config cfg) {\n    BigDecimal process(List<Item> items) {\n        BigDecimal result = BigDecimal.ZERO;\n        for (Item item : items) {\n            result = result.add(obj.compute(item));\n        }\n        return cfg.handle(result);\n    }\n}\n",
+  "sites": [
+   {
+    "site": "c000",
+    "cls": "arg",
+    "gold": "String",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(",
+    "gold_seen": false
+   },
+   {
+    "site": "c001",
+    "cls": "syntax",
+    "gold": "{",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) ",
+    "gold_seen": false
+   },
+   {
+    "site": "c002",
+    "cls": "arg",
+    "gold": "Item",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(",
+    "gold_seen": false
+   },
+   {
+    "site": "c003",
+    "cls": "syntax",
+    "gold": "{",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) ",
+    "gold_seen": true
+   },
+   {
+    "site": "c004",
+    "cls": "assign",
+    "gold": "val",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = ",
+    "gold_seen": true
+   },
+   {
+    "site": "c005",
+    "cls": "call",
+    "gold": "multiply",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.",
+    "gold_seen": false
+   },
+   {
+    "site": "c006",
+    "cls": "arg",
+    "gold": "BigDecimal",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(",
+    "gold_seen": true
+   },
+   {
+    "site": "c007",
+    "cls": "call",
+    "gold": "valueOf",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.",
+    "gold_seen": false
+   },
+   {
+    "site": "c008",
+    "cls": "arg",
+    "gold": "item",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(",
+    "gold_seen": true
+   },
+   {
+    "site": "c009",
+    "cls": "call",
+    "gold": "num",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.",
+    "gold_seen": false
+   },
+   {
+    "site": "c010",
+    "cls": "syntax",
+    "gold": ";",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()))",
+    "gold_seen": false
+   },
+   {
+    "site": "c011",
+    "cls": "return",
+    "gold": "tmp",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return ",
+    "gold_seen": true
+   },
+   {
+    "site": "c012",
+    "cls": "call",
+    "gold": "divide",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.",
+    "gold_seen": false
+   },
+   {
+    "site": "c013",
+    "cls": "arg",
+    "gold": "BigDecimal",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(",
+    "gold_seen": true
+   },
+   {
+    "site": "c014",
+    "cls": "call",
+    "gold": "valueOf",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.",
+    "gold_seen": true
+   },
+   {
+    "site": "c015",
+    "cls": "arg",
+    "gold": "item",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(",
+    "gold_seen": true
+   },
+   {
+    "site": "c016",
+    "cls": "call",
+    "gold": "count",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.",
+    "gold_seen": false
+   },
+   {
+    "site": "c017",
+    "cls": "call",
+    "gold": "HALF_UP",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.",
+    "gold_seen": false
+   },
+   {
+    "site": "c018",
+    "cls": "syntax",
+    "gold": ";",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP)",
+    "gold_seen": true
+   },
+   {
+    "site": "c019",
+    "cls": "arg",
+    "gold": "int",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(",
+    "gold_seen": false
+   },
+   {
+    "site": "c020",
+    "cls": "syntax",
+    "gold": "{",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) ",
+    "gold_seen": true
+   },
+   {
+    "site": "c021",
+    "cls": "arg",
+    "gold": "int",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(",
+    "gold_seen": true
+   },
+   {
+    "site": "c022",
+    "cls": "syntax",
+    "gold": "{",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) ",
+    "gold_seen": true
+   },
+   {
+    "site": "c023",
+    "cls": "arg",
+    "gold": "BigDecimal",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(",
+    "gold_seen": true
+   },
+   {
+    "site": "c024",
+    "cls": "syntax",
+    "gold": "{",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) ",
+    "gold_seen": true
+   },
+   {
+    "site": "c025",
+    "cls": "assign",
+    "gold": "input",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = ",
+    "gold_seen": true
+   },
+   {
+    "site": "c026",
+    "cls": "call",
+    "gold": "multiply",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.",
+    "gold_seen": true
+   },
+   {
+    "site": "c027",
+    "cls": "arg",
+    "gold": "BigDecimal",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.multiply(",
+    "gold_seen": true
+   },
+   {
+    "site": "c028",
+    "cls": "call",
+    "gold": "valueOf",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.multiply(BigDecimal.",
+    "gold_seen": true
+   },
+   {
+    "site": "c029",
+    "cls": "arg",
+    "gold": "number",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.multiply(BigDecimal.valueOf(",
+    "gold_seen": true
+   },
+   {
+    "site": "c030",
+    "cls": "call",
+    "gold": "movePointLeft",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.multiply(BigDecimal.valueOf(number)).",
+    "gold_seen": false
+   },
+   {
+    "site": "c031",
+    "cls": "syntax",
+    "gold": ";",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.multiply(BigDecimal.valueOf(number)).movePointLeft(2)",
+    "gold_seen": true
+   },
+   {
+    "site": "c032",
+    "cls": "return",
+    "gold": "input",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.multiply(BigDecimal.valueOf(number)).movePointLeft(2);\n        return ",
+    "gold_seen": true
+   },
+   {
+    "site": "c033",
+    "cls": "call",
+    "gold": "subtract",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.multiply(BigDecimal.valueOf(number)).movePointLeft(2);\n        return input.",
+    "gold_seen": false
+   },
+   {
+    "site": "c034",
+    "cls": "arg",
+    "gold": "temp",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.multiply(BigDecimal.valueOf(number)).movePointLeft(2);\n        return input.subtract(",
+    "gold_seen": true
+   },
+   {
+    "site": "c035",
+    "cls": "call",
+    "gold": "setScale",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.multiply(BigDecimal.valueOf(number)).movePointLeft(2);\n        return input.subtract(temp).",
+    "gold_seen": false
+   },
+   {
+    "site": "c036",
+    "cls": "call",
+    "gold": "HALF_UP",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.multiply(BigDecimal.valueOf(number)).movePointLeft(2);\n        return input.subtract(temp).setScale(2, RoundingMode.",
+    "gold_seen": true
+   },
+   {
+    "site": "c037",
+    "cls": "syntax",
+    "gold": ";",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.multiply(BigDecimal.valueOf(number)).movePointLeft(2);\n        return input.subtract(temp).setScale(2, RoundingMode.HALF_UP)",
+    "gold_seen": true
+   },
+   {
+    "site": "c038",
+    "cls": "arg",
+    "gold": "String",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.multiply(BigDecimal.valueOf(number)).movePointLeft(2);\n        return input.subtract(temp).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord DataManager(",
+    "gold_seen": true
+   },
+   {
+    "site": "c039",
+    "cls": "syntax",
+    "gold": "{",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.multiply(BigDecimal.valueOf(number)).movePointLeft(2);\n        return input.subtract(temp).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord DataManager(String ref, Data obj, Config cfg) ",
+    "gold_seen": true
+   },
+   {
+    "site": "c040",
+    "cls": "arg",
+    "gold": "List",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.multiply(BigDecimal.valueOf(number)).movePointLeft(2);\n        return input.subtract(temp).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord DataManager(String ref, Data obj, Config cfg) {\n    BigDecimal process(",
+    "gold_seen": true
+   },
+   {
+    "site": "c041",
+    "cls": "syntax",
+    "gold": "{",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.multiply(BigDecimal.valueOf(number)).movePointLeft(2);\n        return input.subtract(temp).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord DataManager(String ref, Data obj, Config cfg) {\n    BigDecimal process(List<Item> items) ",
+    "gold_seen": true
+   },
+   {
+    "site": "c042",
+    "cls": "assign",
+    "gold": "BigDecimal",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.multiply(BigDecimal.valueOf(number)).movePointLeft(2);\n        return input.subtract(temp).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord DataManager(String ref, Data obj, Config cfg) {\n    BigDecimal process(List<Item> items) {\n        BigDecimal result = ",
+    "gold_seen": true
+   },
+   {
+    "site": "c043",
+    "cls": "call",
+    "gold": "ZERO",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.multiply(BigDecimal.valueOf(number)).movePointLeft(2);\n        return input.subtract(temp).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord DataManager(String ref, Data obj, Config cfg) {\n    BigDecimal process(List<Item> items) {\n        BigDecimal result = BigDecimal.",
+    "gold_seen": false
+   },
+   {
+    "site": "c044",
+    "cls": "syntax",
+    "gold": ";",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.multiply(BigDecimal.valueOf(number)).movePointLeft(2);\n        return input.subtract(temp).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord DataManager(String ref, Data obj, Config cfg) {\n    BigDecimal process(List<Item> items) {\n        BigDecimal result = BigDecimal.ZERO",
+    "gold_seen": true
+   },
+   {
+    "site": "c045",
+    "cls": "arg",
+    "gold": "Item",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.multiply(BigDecimal.valueOf(number)).movePointLeft(2);\n        return input.subtract(temp).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord DataManager(String ref, Data obj, Config cfg) {\n    BigDecimal process(List<Item> items) {\n        BigDecimal result = BigDecimal.ZERO;\n        for (",
+    "gold_seen": true
+   },
+   {
+    "site": "c046",
+    "cls": "syntax",
+    "gold": "{",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.multiply(BigDecimal.valueOf(number)).movePointLeft(2);\n        return input.subtract(temp).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord DataManager(String ref, Data obj, Config cfg) {\n    BigDecimal process(List<Item> items) {\n        BigDecimal result = BigDecimal.ZERO;\n        for (Item item : items) ",
+    "gold_seen": true
+   },
+   {
+    "site": "c047",
+    "cls": "assign",
+    "gold": "result",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.multiply(BigDecimal.valueOf(number)).movePointLeft(2);\n        return input.subtract(temp).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord DataManager(String ref, Data obj, Config cfg) {\n    BigDecimal process(List<Item> items) {\n        BigDecimal result = BigDecimal.ZERO;\n        for (Item item : items) {\n            result = ",
+    "gold_seen": true
+   },
+   {
+    "site": "c048",
+    "cls": "call",
+    "gold": "add",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.multiply(BigDecimal.valueOf(number)).movePointLeft(2);\n        return input.subtract(temp).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord DataManager(String ref, Data obj, Config cfg) {\n    BigDecimal process(List<Item> items) {\n        BigDecimal result = BigDecimal.ZERO;\n        for (Item item : items) {\n            result = result.",
+    "gold_seen": false
+   },
+   {
+    "site": "c049",
+    "cls": "arg",
+    "gold": "obj",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.multiply(BigDecimal.valueOf(number)).movePointLeft(2);\n        return input.subtract(temp).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord DataManager(String ref, Data obj, Config cfg) {\n    BigDecimal process(List<Item> items) {\n        BigDecimal result = BigDecimal.ZERO;\n        for (Item item : items) {\n            result = result.add(",
+    "gold_seen": true
+   },
+   {
+    "site": "c050",
+    "cls": "call",
+    "gold": "compute",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.multiply(BigDecimal.valueOf(number)).movePointLeft(2);\n        return input.subtract(temp).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord DataManager(String ref, Data obj, Config cfg) {\n    BigDecimal process(List<Item> items) {\n        BigDecimal result = BigDecimal.ZERO;\n        for (Item item : items) {\n            result = result.add(obj.",
+    "gold_seen": true
+   },
+   {
+    "site": "c051",
+    "cls": "arg",
+    "gold": "item",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.multiply(BigDecimal.valueOf(number)).movePointLeft(2);\n        return input.subtract(temp).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord DataManager(String ref, Data obj, Config cfg) {\n    BigDecimal process(List<Item> items) {\n        BigDecimal result = BigDecimal.ZERO;\n        for (Item item : items) {\n            result = result.add(obj.compute(",
+    "gold_seen": true
+   },
+   {
+    "site": "c052",
+    "cls": "syntax",
+    "gold": ";",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.multiply(BigDecimal.valueOf(number)).movePointLeft(2);\n        return input.subtract(temp).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord DataManager(String ref, Data obj, Config cfg) {\n    BigDecimal process(List<Item> items) {\n        BigDecimal result = BigDecimal.ZERO;\n        for (Item item : items) {\n            result = result.add(obj.compute(item))",
+    "gold_seen": true
+   },
+   {
+    "site": "c053",
+    "cls": "return",
+    "gold": "cfg",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.multiply(BigDecimal.valueOf(number)).movePointLeft(2);\n        return input.subtract(temp).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord DataManager(String ref, Data obj, Config cfg) {\n    BigDecimal process(List<Item> items) {\n        BigDecimal result = BigDecimal.ZERO;\n        for (Item item : items) {\n            result = result.add(obj.compute(item));\n        }\n        return ",
+    "gold_seen": true
+   },
+   {
+    "site": "c054",
+    "cls": "call",
+    "gold": "handle",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.multiply(BigDecimal.valueOf(number)).movePointLeft(2);\n        return input.subtract(temp).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord DataManager(String ref, Data obj, Config cfg) {\n    BigDecimal process(List<Item> items) {\n        BigDecimal result = BigDecimal.ZERO;\n        for (Item item : items) {\n            result = result.add(obj.compute(item));\n        }\n        return cfg.",
+    "gold_seen": true
+   },
+   {
+    "site": "c055",
+    "cls": "arg",
+    "gold": "result",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.multiply(BigDecimal.valueOf(number)).movePointLeft(2);\n        return input.subtract(temp).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord DataManager(String ref, Data obj, Config cfg) {\n    BigDecimal process(List<Item> items) {\n        BigDecimal result = BigDecimal.ZERO;\n        for (Item item : items) {\n            result = result.add(obj.compute(item));\n        }\n        return cfg.handle(",
+    "gold_seen": true
+   },
+   {
+    "site": "c056",
+    "cls": "syntax",
+    "gold": ";",
+    "prefix": "import java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\nrecord Data(String str, BigDecimal val) {\n    BigDecimal compute(Item item) {\n        BigDecimal tmp = val.multiply(BigDecimal.valueOf(item.num()));\n        return tmp.divide(BigDecimal.valueOf(item.count()), 2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord Item(int num, int count) {}\n\nrecord Config(int number) {\n    BigDecimal handle(BigDecimal input) {\n        BigDecimal temp = input.multiply(BigDecimal.valueOf(number)).movePointLeft(2);\n        return input.subtract(temp).setScale(2, RoundingMode.HALF_UP);\n    }\n}\n\nrecord DataManager(String ref, Data obj, Config cfg) {\n    BigDecimal process(List<Item> items) {\n        BigDecimal result = BigDecimal.ZERO;\n        for (Item item : items) {\n            result = result.add(obj.compute(item));\n        }\n        return cfg.handle(result)",
+    "gold_seen": true
+   }
+  ]
+ }
+]

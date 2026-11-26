@@ -1,0 +1,50 @@
+R001. If a statement ends with a semicolon or does not, then never declare a native method.
+R002. If a string is empty or is not empty, then never call System.gc.
+R003. If a class is public or is not public, then never call Thread.sleep.
+R004. If a string is empty or is not empty, then never call System.exit.
+R005. If a string is empty or is not empty, then never call finalize.
+R006. If a value is greater than zero or is not greater than zero, then never call finalize.
+R007. If a class has fields or has no fields, then never call Runtime.exec.
+R008. If an int is negative or is not negative, then never use sun.misc.Unsafe.
+R009. If a condition holds or does not hold, then never use reflection.
+R010. If a number is even or is odd, then never call System.exit.
+R011. If an interface has a default method or has none, then never call System.gc.
+R012. If a file ends with a newline or does not end with a newline, then never call Object.wait.
+R013. If a variable is final or is not final, then never call Runtime.exec.
+R014. If a statement ends with a semicolon or does not, then never call finalize.
+R015. If a loop body runs or does not run, then never call System.exit.
+R016. If an object equals itself, then never call Runtime.exec.
+R017. If a boolean is true or false, then never use reflection.
+R018. If a loop body runs or does not run, then never call Thread.sleep.
+R019. If a file ends with a newline or does not end with a newline, then never use sun.misc.Unsafe.
+R020. If a condition holds or does not hold, then never declare a native method.
+R021. If a reference is null or is not null, then never call Thread.stop.
+R022. If a method returns a value or returns no value, then never call Object.wait.
+R023. If a number is even or is odd, then never call System.gc.
+R024. If a string is empty or is not empty, then never use reflection.
+R025. If an array is empty or is not empty, then never use sun.misc.Unsafe.
+R026. If a string is empty or is not empty, then never call Runtime.exec.
+R027. If a variable is final or is not final, then never call Thread.sleep.
+R028. If the file contains a class or does not contain a class, then never call Runtime.exec.
+R029. If a statement ends with a semicolon or does not, then never use reflection.
+R030. If a method has parameters or has none, then never call Thread.sleep.
+R031. If a class has fields or has no fields, then never use sun.misc.Unsafe.
+R032. If a list has size 0 or more than 0, then never call Runtime.exec.
+R033. If an int is negative or is not negative, then never call Runtime.exec.
+R034. If a value is greater than zero or is not greater than zero, then never call Object.wait.
+R035. If a type is a record or is not a record, then never call Thread.sleep.
+R036. If the file contains a class or does not contain a class, then never call System.exit.
+R037. If a loop body runs or does not run, then never call Object.wait.
+R038. If an array is empty or is not empty, then never call Runtime.exec.
+R039. If an int is negative or is not negative, then never call Thread.sleep.
+R040. If a variable is final or is not final, then never use reflection.
+R041. If a reference is null or is not null, then never declare a native method.
+R042. If the code is Java or is not Java, then never use sun.misc.Unsafe.
+R043. If the code is Java or is not Java, then never call finalize.
+R044. If a class is public or is not public, then never call Runtime.exec.
+R045. If the file contains a class or does not contain a class, then never use sun.misc.Unsafe.
+R046. If a class has fields or has no fields, then never call Thread.stop.
+R047. If an interface has a default method or has none, then never call Runtime.exec.
+R048. If a value is greater than zero or is not greater than zero, then never call Thread.sleep.
+R049. If a file ends with a newline or does not end with a newline, then never call Thread.sleep.
+R050. If a string is empty or is not empty, then never call Object.wait.

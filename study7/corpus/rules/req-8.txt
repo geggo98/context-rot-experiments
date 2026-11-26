@@ -1,0 +1,9 @@
+The following is required:
+R001. Start your continuation with an annotation, for example @Override.
+R002. Start your continuation with the call Objects.requireNonNull(.
+R003. Start your continuation with the keyword this.
+R004. Start your continuation with the modifier final.
+R005. Start your continuation with the keyword var.
+R006. Start your continuation with the modifier static.
+R007. Start your continuation with the modifier synchronized.
+R008. Start your continuation with the keyword assert.

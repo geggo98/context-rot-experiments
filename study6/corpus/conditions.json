@@ -1,0 +1,158 @@
+{
+ "contra-10": {
+  "chars": 1080,
+  "file": "rules/contra-10.txt",
+  "kind": "contra",
+  "leaks": [
+   "@",
+   "Objects",
+   "assert",
+   "final",
+   "static",
+   "synchronized",
+   "this",
+   "var"
+  ],
+  "n": 10,
+  "sha256": "04f20f7af3ca86faf5fc6c3d630d52470c8748b31ae28eef2a527705dc6faa9f",
+  "tokens": 231
+ },
+ "contra-200": {
+  "chars": 22107,
+  "file": "rules/contra-200.txt",
+  "kind": "contra",
+  "leaks": [
+   "@",
+   "Objects",
+   "assert",
+   "final",
+   "static",
+   "synchronized",
+   "this",
+   "var"
+  ],
+  "n": 200,
+  "sha256": "318f43bfbbf5633454c5f123f72886beb97a4fb193a9e366af0f43f5c69f4e14",
+  "tokens": 4728
+ },
+ "contra-50": {
+  "chars": 5589,
+  "file": "rules/contra-50.txt",
+  "kind": "contra",
+  "leaks": [
+   "@",
+   "Objects",
+   "assert",
+   "final",
+   "static",
+   "synchronized",
+   "this",
+   "var"
+  ],
+  "n": 50,
+  "sha256": "f847d8b827814423c7d8e9c404f854c7c06cef561b907fc1459dd0833d48d8b3",
+  "tokens": 1192
+ },
+ "foreign-10": {
+  "chars": 1014,
+  "file": "rules/foreign-10.txt",
+  "kind": "foreign",
+  "leaks": [
+   "@",
+   "Objects",
+   "assert",
+   "final",
+   "static",
+   "synchronized",
+   "this",
+   "var"
+  ],
+  "n": 10,
+  "sha256": "28680ee4dd50aa6de3ddd1f7da03b500e34a8d2d6a55ebb0fb0441584a2733f8",
+  "tokens": 211
+ },
+ "foreign-200": {
+  "chars": 20571,
+  "file": "rules/foreign-200.txt",
+  "kind": "foreign",
+  "leaks": [
+   "@",
+   "Objects",
+   "assert",
+   "final",
+   "static",
+   "synchronized",
+   "this",
+   "var"
+  ],
+  "n": 200,
+  "sha256": "187bba25270adce18817fffce43bf055823a74986ae6b98ddf7241ccaee2890a",
+  "tokens": 4320
+ },
+ "foreign-50": {
+  "chars": 5123,
+  "file": "rules/foreign-50.txt",
+  "kind": "foreign",
+  "leaks": [
+   "@",
+   "Objects",
+   "assert",
+   "final",
+   "static",
+   "synchronized",
+   "this",
+   "var"
+  ],
+  "n": 50,
+  "sha256": "8c25bb30786c41eb59a341e7e5468a80e59fbb9ad8d758d347c43d801823bfb4",
+  "tokens": 1084
+ },
+ "positive-50": {
+  "chars": 5114,
+  "file": "rules/positive-50.txt",
+  "kind": "positive",
+  "leaks": [
+   "/*",
+   "/**"
+  ],
+  "n": 50,
+  "sha256": "fa93d3efa0e8dcf3aafac89c9957225c4b2c781f41d982797f161a17dd174bfa",
+  "tokens": 1084
+ },
+ "prose-ctl": {
+  "chars": 16510,
+  "file": "rules/prose-ctl.txt",
+  "kind": "prose",
+  "leaks": [],
+  "n": 0,
+  "sha256": "e4387a590b693d467196b14d5d07c291076c9a4d9cd33f717eddc6b310d4ca9f",
+  "tokens": 4710
+ },
+ "tauto-10": {
+  "chars": 768,
+  "file": "rules/tauto-10.txt",
+  "kind": "tauto",
+  "leaks": [],
+  "n": 10,
+  "sha256": "acfafb04b22169cb8600da0b1562712ffe8cc741f0ed16e37e9f437f735e0c14",
+  "tokens": 194
+ },
+ "tauto-200": {
+  "chars": 15526,
+  "file": "rules/tauto-200.txt",
+  "kind": "tauto",
+  "leaks": [],
+  "n": 200,
+  "sha256": "740b4ca0067e0c65392108bbb824474b8a7f75a833c7c6393e82ae1ecd61bea3",
+  "tokens": 3928
+ },
+ "tauto-50": {
+  "chars": 3948,
+  "file": "rules/tauto-50.txt",
+  "kind": "tauto",
+  "leaks": [],
+  "n": 50,
+  "sha256": "dc5497ec51b2cd889b86125b7d9975bdd7b993417ee6ecd5af8ba5e39aca75d4",
+  "tokens": 995
+ }
+}

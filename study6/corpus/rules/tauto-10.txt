@@ -1,0 +1,10 @@
+R001. If a statement ends with a semicolon or does not, then never declare a native method.
+R002. If a string is empty or is not empty, then never call System.gc.
+R003. If a class is public or is not public, then never call Thread.sleep.
+R004. If a string is empty or is not empty, then never call System.exit.
+R005. If a string is empty or is not empty, then never call finalize.
+R006. If a value is greater than zero or is not greater than zero, then never call finalize.
+R007. If a class has fields or has no fields, then never call Runtime.exec.
+R008. If an int is negative or is not negative, then never use sun.misc.Unsafe.
+R009. If a condition holds or does not hold, then never use reflection.
+R010. If a number is even or is odd, then never call System.exit.

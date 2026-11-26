@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logprob-Leitern</title>
+<style>
+:root {
+  --bg: #fbfaf7; --panel: #ffffff; --ink: #1d1f23; --muted: #6a6f78; --line: #e3e1db; --code-bg: #f4f2ec;
+  --accent: #2b5fd9; --gold: #b7791f; --bad: #c0392b; --ok: #2f855a;
+  --luna: #8e5bd6; --sol: #e07b1a; --terra: #1f8f7a; --live: #2b5fd9;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171b; --panel: #1d2026; --ink: #e6e6e3; --muted: #9aa0a9; --line: #30343c; --code-bg: #191c21;
+    --accent: #7aa2ff; --gold: #e2b052; --bad: #ff7b6b; --ok: #68d391;
+    --luna: #b48cf0; --sol: #f5a04a; --terra: #4fd1b5; --live: #7aa2ff;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171b; --panel: #1d2026; --ink: #e6e6e3; --muted: #9aa0a9; --line: #30343c; --code-bg: #191c21;
+  --accent: #7aa2ff; --gold: #e2b052; --bad: #ff7b6b; --ok: #68d391;
+  --luna: #b48cf0; --sol: #f5a04a; --terra: #4fd1b5; --live: #7aa2ff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { padding: 16px 16px 4px; max-width: 1500px; margin: 0 auto; }
+h1 { font-size: 20px; margin: 0 0 4px; }
+h2 { font-size: 15px; margin: 0 0 8px; }
+p.lead { margin: 0; color: var(--muted); max-width: 900px; }
+main { max-width: 1500px; margin: 0 auto; padding: 8px 16px 40px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+@media (max-width: 980px) { main { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; min-width: 0; }
+.full { grid-column: 1 / -1; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.controls label { color: var(--muted); font-size: 12px; display: flex; gap: 6px; align-items: center; }
+select, input[type=text], input[type=password], button { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
+button { cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+button:disabled { opacity: .5; cursor: default; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; border-right: 1px solid var(--line); padding: 4px 10px; }
+.seg button:last-child { border-right: 0; }
+.seg button.on { background: var(--accent); color: #fff; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { display: inline-flex; gap: 5px; align-items: center; font-size: 12px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+pre.code { margin: 0; background: var(--code-bg); border-radius: 8px; padding: 10px; overflow: auto; max-height: 72vh; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; tab-size: 4; }
+.mark { display: inline-block; min-width: 14px; padding: 0 3px; margin: 0 1px; border-radius: 3px; font-size: 10px; line-height: 14px; vertical-align: 1px; cursor: pointer; color: #fff; font-weight: 600; font-family: system-ui, sans-serif; }
+.mark.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
+.mark.none { background: var(--muted); }
+.ctx { font: 12px/1.5 ui-monospace, Menlo, monospace; background: var(--code-bg); padding: 8px; border-radius: 6px; white-space: pre-wrap; word-break: break-word; }
+.cursor { background: var(--accent); color: #fff; border-radius: 2px; padding: 0 2px; }
+.model-block { border-top: 1px solid var(--line); padding: 8px 0; }
+.model-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.bar-row { display: grid; grid-template-columns: minmax(70px, 150px) 1fr 60px; gap: 8px; align-items: center; margin: 3px 0; font-size: 12px; }
+.tok { font-family: ui-monospace, Menlo, monospace; white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+.tok .ws { color: var(--muted); }
+.bar { height: 14px; border-radius: 3px; background: var(--line); position: relative; overflow: hidden; }
+.bar > i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.hit { color: var(--ok); font-weight: 600; }
+.miss { color: var(--bad); font-weight: 600; }
+table { border-collapse: collapse; width: 100%; font-size: 12px; }
+th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 500; }
+td.num, th.num { text-align: right; }
+tr.clickable { cursor: pointer; }
+tr.clickable:hover, tr.sel { background: var(--code-bg); }
+.mini { display: inline-block; height: 8px; border-radius: 2px; vertical-align: middle; }
+svg text { fill: var(--muted); font-size: 11px; }
+svg .axis { stroke: var(--line); }
+.legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; margin-top: 4px; }
+.err { color: var(--bad); white-space: pre-wrap; font-size: 12px; }
+.note { font-size: 12px; color: var(--muted); border-left: 3px solid var(--line); padding-left: 8px; margin: 8px 0; }
+details summary { cursor: pointer; color: var(--muted); }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 12px; }
+.info-btn { width: 24px; height: 24px; padding: 0; border-radius: 50%; font: italic 600 14px Georgia, serif; vertical-align: 3px; margin-left: 6px; }
+dialog { max-width: 760px; width: calc(100% - 32px); border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); padding: 0; }
+dialog::backdrop { background: rgb(0 0 0 / .45); }
+dialog .body { padding: 16px 20px; max-height: 80vh; overflow: auto; }
+dialog h3 { font-size: 14px; margin: 14px 0 4px; }
+dialog p, dialog li { margin: 4px 0; }
+dialog ul { padding-left: 18px; margin: 4px 0; }
+dialog .close { position: sticky; top: 0; float: right; }
+.flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: stretch; margin: 8px 0; font-size: 12px; }
+.flow > div { flex: 1 1 110px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; background: var(--code-bg); }
+.flow > div b { display: block; font-size: 12px; }
+.flow > span { align-self: center; color: var(--muted); }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px; }
+.split > div { border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+@media (max-width: 600px) { .split { grid-template-columns: 1fr; } .flow > span { display: none; } }
+.pill { font-size: 11px; padding: 1px 6px; border-radius: 10px; background: var(--code-bg); color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Logprob-Leitern: Studie 3 <button class="info-btn" id="infoBtn" title="Worum geht es? Experiment und Vorgehen" aria-label="Erklärung">i</button></h1>
+  <p class="lead">Code wird schrittweise schlechter, und wir messen, wie sicher sich ein Modell beim ersten Token an festen Stellen ist. Je Stelle zeigt die Seite die Top-5-Tokens mit Wahrscheinlichkeit für Luna, Sol und Terra. Optional fragt sie dieselben Stellen live gegen aktuelle Modelle ab.</p>
+</header>
+<main>
+  <section class="card full">
+    <div class="controls">
+      <label title="Entwicklung: daran wurde das Vorgehen mit Luna eingestellt. Zurückgehalten: frischer Code, erst nach dem Einfrieren gemessen. Details unter (i).">Fachgebiet <select id="scenario"></select></label>
+      <label>Leiter <span class="seg" id="ladder"></span></label>
+      <label>Stufe <span class="seg" id="level"></span></label>
+      <label>Färbung nach <select id="colorBy"></select></label>
+      <label>Modelle <span class="chips" id="models"></span></label>
+      <button id="preset" title="Die Stelle aus REPORT.md, nachträglich ausgewählt">Beispiel aus dem Bericht</button>
+    </div>
+    <div class="note" id="summary" style="border-left-color:var(--accent);color:var(--ink)"></div>
+    <div class="note" id="levelInfo"></div>
+  </section>
+
+  <section class="card">
+    <h2>Code <span class="muted small" id="codeMeta"></span></h2>
+    <pre class="code" id="code"></pre>
+    <div class="legend" id="colorLegend"></div>
+  </section>
+
+  <section class="card" id="detail">
+    <h2>Stelle</h2>
+    <div class="muted">Eine Markierung im Code oder eine Zeile der Tabelle anklicken.</div>
+  </section>
+
+  <section class="card">
+    <h2>Alle Stellen dieser Stufe</h2>
+    <div style="overflow:auto"><table id="siteTable"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>Verlauf über die Leiter</h2>
+    <div class="small muted" id="chartInfo"></div>
+    <div id="chart"></div>
+    <div class="legend" id="chartLegend"></div>
+  </section>
+
+  <section class="card full" id="live">
+    <h2>Live abfragen</h2>
+    <div class="grid2">
+      <div>
+        <div class="controls">
+          <label>API-Key <input type="password" id="apiKey" size="34" autocomplete="off" spellcheck="false" placeholder="sk-… oder sk-or-…"></label>
+          <span class="pill" id="keyType">kein Key</span>
+        </div>
+        <div class="note">Der Key bleibt nur im Speicher dieser Seite, er wird nirgends abgelegt. Die Anfragen gehen direkt vom Browser an den Anbieter. Erkennung: <code>sk-or-…</code> → OpenRouter, sonst <code>sk-…</code> → OpenAI.</div>
+        <div class="controls">
+          <label>Modelle (Komma) <input type="text" id="liveModels" size="44" list="modelList"></label>
+          <datalist id="modelList"></datalist>
+          <button id="loadModels">Modellliste laden</button>
+        </div>
+        <div class="controls" style="margin-top:6px">
+          <label><input type="checkbox" id="noReasoning" checked> Reasoning aus</label>
+          <label><input type="checkbox" id="flex"> Flex-Tier (nur OpenAI, billiger, langsamer)</label>
+          <label>parallel <select id="conc"><option>2</option><option selected>4</option><option>8</option></select></label>
+        </div>
+      </div>
+      <div>
+        <div class="controls">
+          <button class="primary" id="runSite">Ausgewählte Stelle</button>
+          <button id="runVariant">Alle Stellen dieser Stufe</button>
+          <button id="runLadder">Ganze Leiter dieses Fachgebiets</button>
+          <button id="stop" disabled>Stopp</button>
+        </div>
+        <div class="small muted" id="liveEstimate" style="margin-top:6px"></div>
+        <div class="small" id="liveStatus" style="margin-top:6px"></div>
+        <div class="controls" style="margin-top:6px">
+          <button id="exportLive">Live-Ergebnisse als JSON</button>
+          <button id="clearLive">Live-Ergebnisse verwerfen</button>
+        </div>
+      </div>
+    </div>
+    <details style="margin-top:8px"><summary>Gesendete Anfrage (wie in der Studie)</summary><pre class="ctx" id="reqPreview"></pre></details>
+    <div class="err" id="liveErrors"></div>
+  </section>
+
+  <section class="card full small muted">
+    Metrik wie in der Auswertung: Tokens, die nur aus Leerraum bestehen, werden entfernt, gleiche Tokens (ohne Leerraum, klein geschrieben) zusammengefasst und neu normiert. P(top1) ist bei 0,999 gedeckelt, logit = ln(P/(1−P)). Die Balken zeigen die rohen Top-5 der API. Fachgebiete parking, payroll und warehouse dienten der Entwicklung mit Luna, ticketing, rental und expense wurden zurückgehalten. Die markierte Beispielstelle ist nachträglich ausgewählt und nur eine Illustration.
+  </section>
+</main>
+<dialog id="info" aria-labelledby="infoTitle"><div class="body">
+<button class="close" id="infoClose" aria-label="Schließen">✕</button>
+<h2 id="infoTitle">Worum es geht</h2>
+<p><b>Frage:</b> Wird ein Sprachmodell beim Vervollständigen von Code unsicherer, wenn der Code schlechter wird – und wächst der Effekt Schritt für Schritt mit?</p>
+<h3>Eine Messung</h3>
+<div class="flow">
+  <div><b>Java-Datei</b>bis zu einer Messstelle abgeschnitten</div><span>→</span>
+  <div><b>Modell</b>„Setze den Code fort“, ohne Reasoning</div><span>→</span>
+  <div><b>Erstes Token</b>Top-5 mit Logprobs</div><span>→</span>
+  <div><b>Metrik</b>P(top1) und logit(P(top1))</div>
+</div>
+<p>Hohe P(top1) heißt: Das Modell ist sich sicher, was als Nächstes kommt. Tokens aus reinem Leerraum werden entfernt, P ist bei 0,999 gedeckelt. Das logit ist damit eine untere Schranke für den Abstand zwischen bestem Token und Alternativen.</p>
+<h3>Zwei Leitern, gleiches Verhalten auf jeder Stufe</h3>
+<div class="flow">
+  <div><b>Stufen S0–S6</b>Mängel kumulativ: generische Typen → lange Methode und Flags → Veränderlichkeit → Ball of Mud → technische bzw. falsche Namen</div>
+  <div><b>Dosis D0–D4</b>nur Namen tauschen, an identischen Positionen: fachlich → halb technisch → technisch → halb falsch → falsch</div>
+</div>
+<p><b>Zusätzlich wählbar: „S0 + Kommentare“.</b> Der saubere Code mit guten Kommentaren, nachträglich für diese Ansicht geschrieben. Ein Skript prüft, dass ohne die Kommentarzeilen exakt S0 übrig bleibt, die Messstellen liegen also im selben Code. Diese Fassung gehört nicht zur Studie und hat keine gespeicherten Messwerte. Live lässt sich prüfen, ob Kommentare die Sicherheit weiter erhöhen.</p>
+<p>Ein Test-Harness prüft, dass alle Stufen dieselbe Ausgabe liefern. Die Messstellen wählt ein Skript per Regel und Hash aus, nicht von Hand: je Stufe 9 Stellen im Code (nach <code>return</code>, <code>=</code>, <code>.</code>, <code>(</code>, <code>new</code>) und 1 Syntax-Stelle (<code>;</code> oder <code>{</code>) als Kontrolle.</p>
+<h3>Entwicklung und zurückgehalten</h3>
+<div class="split">
+  <div><b>Entwicklung</b><br>parking, payroll, warehouse<br>Daran wurden Regel, Quoten und Auswertung mit Luna eingestellt. Luna bestätigt hier nichts.</div>
+  <div><b>Zurückgehalten</b><br>ticketing, rental, expense<br>Gebaut und kompiliert, aber erst nach dem Einfrieren der Vorhersagen gemessen. Hier zählt Luna.</div>
+</div>
+<p>Sol und Terra haben nichts eingestellt. Sie haben den eingefrorenen Stand auf allen sechs Gebieten nachgemessen. Die Seite startet deshalb in einem zurückgehaltenen Gebiet.</p>
+<h3>Ergebnis in einem Satz</h3>
+<p>Im Trend sinkt die Sicherheit bei allen drei Modellen, auf der Dosisleiter etwas stärker als auf der Stufenleiter (Steigung je Stufe in logit: Terra −0,16 und −0,30, Sol −0,19 und −0,24). Sie sinkt aber nicht bei jedem einzelnen Schritt: Der Ball of Mud (S3→S4) macht die Modelle sogar wieder sicherer. Der Effekt sitzt an fachlichen Stellen, an Boilerplate-Stellen kaum.</p>
+<h3>Grenzen</h3>
+<ul>
+  <li>6 Fachgebiete, 9 Stellen je Stufe, Korpus von einer KI geschrieben.</li>
+  <li>S0–S4 messen an verschiedenen Positionen, nur die Dosis und S4–S6 an gleichen.</li>
+  <li>Sol ist an vielen Stellen am Anschlag (P ≥ 0,999), dort ist kein Abstand messbar.</li>
+  <li>„Beispiel aus dem Bericht“ ist nachträglich ausgewählt und nur eine Illustration.</li>
+</ul>
+<p class="small muted">Details: REPORT.md und HYPOTHESES.md im Ordner study3.</p>
+</div></dialog>
+<script>
+const DATA = /*__DATA__*/null;
+const BASE = ["luna", "sol", "terra"];
+const LADDERS = { steps: ["S0","S1","S2","S3","S4","S5","S6"], dose: ["D0","D1","D2","D3","D4"] };
+const LADDER_NAME = { steps: "Stufen (gemischte Mängel)", dose: "Dosis (nur Namen)" };
+const LEVEL_INFO = {
+  S0: "S0: sauber – DDD-Begriffe, Value Objects, sealed Hierarchien, Records, kleine reine Funktionen, klare Abhängigkeitsrichtung.",
+  S1: "S1: S0 plus generische Typen – Value Objects und sealed Hierarchien werden zu String, int, double, Map<String,Object>, Object.",
+  S2: "S2: S1 plus schlechte Form – lange Methode, Flag-Argumente, Duplikate, magische Zahlen.",
+  S3: "S3: S2 plus Veränderlichkeit – veränderliche Felder, gemeinsamer statischer Zustand, von einem zweiten Thread geschrieben.",
+  S4: "S4: S3 plus Big Ball of Mud – Zyklen, statische Globale, Datenzugriff und Anzeige in der Fachlogik, missbrauchte Pattern-Namen.",
+  S5: "S5: S4 mit technischen Namen (Data, process, handle, item, tmp).",
+  S6: "S6: S4 mit falschen Namen – Begriffe aus fremden Domänen, irreführende Verben.",
+  D0: "D0: Code von S0 mit fachlichen Namen.",
+  S0k: "S0 + Kommentare: der saubere Code von S0, ergänzt um Kommentarzeilen. Der Code selbst ist unverändert, die Messstellen sind dieselben wie in S0. Diese Fassung ist nicht Teil der Studie und wurde nicht gemessen; live lässt sie sich abfragen.",
+  D0k: "D0 + Kommentare: der Code von D0 (= S0), ergänzt um Kommentarzeilen, mit den Messstellen von D0. Nicht Teil der Studie, nicht gemessen; live abfragbar.",
+  D1: "D1: die Hälfte der Bezeichner technisch umbenannt.",
+  D2: "D2: alle Bezeichner technisch umbenannt.",
+  D3: "D3: die Hälfte falsch (fremde Domäne), der Rest technisch.",
+  D4: "D4: alle Bezeichner falsch umbenannt.",
+};
+const DEV = new Set(["parking", "payroll", "warehouse"]);
+const P_MAX = DATA.p_max;
+const state = { scenario: "ticketing", ladder: "dose", level: "D0", site: null, colorBy: "terra", shown: new Set(BASE), live: {}, liveOrder: [] };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const color = m => BASE.includes(m) ? css("--" + m) : liveColor(m);
+const LIVE_COLORS = ["#2b5fd9", "#d6336c", "#5c940d", "#9c36b5", "#e8590c", "#0c8599"];
+function liveColor(m) { const i = state.liveOrder.indexOf(m); return LIVE_COLORS[(i < 0 ? 0 : i) % LIVE_COLORS.length]; }
+const label = m => BASE.includes(m) ? `${m} (${DATA.routes[m]})` : `live: ${m.slice(5)}`;
+
+// --- metric, ported from analyze.py measure()/is_hit() ---
+const norm = t => { const s = t.replace(/\s+/g, "").toLowerCase(); return s || "<ws>"; };
+function isHit(top, gold) {
+  const a = norm(top), b = gold.toLowerCase();
+  if (a === "<ws>") return false;
+  if (b.startsWith(a)) return true;
+  if (!a.startsWith(b)) return false;
+  const w = c => /[A-Za-z0-9_]/.test(c);
+  return !w(b[b.length - 1]) || !w(a[b.length]);
+}
+function measure(tops, gold) {
+  const groups = new Map();
+  for (const [t, lp] of tops) { const k = norm(t); groups.set(k, (groups.get(k) || 0) + Math.exp(Math.min(lp, 0))); }
+  const pws = groups.get("<ws>") || 0; groups.delete("<ws>");
+  if (!groups.size) return { top1: "<ws>", p1: null, logit: null, off: true, hit: false };
+  const sum = [...groups.values()].reduce((a, b) => a + b, 0);
+  const mass = Math.max(1 - pws, sum);
+  const ranked = [...groups].map(([k, v]) => [k, v / mass]).sort((x, y) => y[1] - x[1]);
+  const p1 = Math.min(ranked[0][1], P_MAX);
+  return { top1: ranked[0][0], p1, logit: Math.log(p1 / (1 - p1)), off: ranked[0][0].startsWith("```") || ranked[0][0].startsWith("<|"), hit: isHit(ranked[0][0], gold) };
+}
+
+// --- data access ---
+const entry = (sc = state.scenario, v = state.level) => DATA.entries.find(e => e.scenario === sc && e.variant === v);
+const liveKey = (sc, v, id) => `${sc}|${v}|${id}`;
+function result(model, sc, v, site) {
+  if (BASE.includes(model)) return site.m[model];
+  return (state.live[model] || {})[liveKey(sc, v, site.id)] || null;
+}
+const models = () => [...BASE, ...state.liveOrder].filter(m => state.shown.has(m));
+function pColor(p) {
+  if (p == null) return "var(--muted)";
+  const x = Math.max(0, Math.min(1, (Math.log(p / (1 - p) + 1e-9) - 0) / 6.9));   // logit 0 .. 6.9 (P 0.5 .. 0.999)
+  const hue = 8 + x * 132;
+  return `hsl(${hue} 62% 42%)`;
+}
+
+// --- controls ---
+function seg(el, items, current, onPick, fmt = x => x) {
+  el.innerHTML = "";
+  for (const it of items) {
+    const b = document.createElement("button");
+    b.textContent = fmt(it); b.className = it === current ? "on" : "";
+    b.onclick = () => onPick(it);
+    el.appendChild(b);
+  }
+}
+function renderControls() {
+  const scenarios = [...new Set(DATA.entries.map(e => e.scenario))];
+  $("scenario").innerHTML = scenarios.map(s => `<option value="${s}" ${s === state.scenario ? "selected" : ""}>${s} (${DEV.has(s) ? "Entwicklung" : "zurückgehalten"})</option>`).join("");
+  seg($("ladder"), Object.keys(LADDERS), state.ladder, l => { state.ladder = l; state.level = LADDERS[l][0]; keepSite(); render(); }, l => LADDER_NAME[l]);
+  seg($("level"), levelsWithExtra(), state.level, v => { state.level = v; keepSite(); render(); }, v => v.endsWith("k") ? v.slice(0, -1) + " + Kommentare" : v);
+  const all = [...BASE, ...state.liveOrder];
+  if (!all.includes(state.colorBy)) state.colorBy = "terra";
+  $("colorBy").innerHTML = all.map(m => `<option value="${m}" ${m === state.colorBy ? "selected" : ""}>${esc(label(m))}</option>`).join("");
+  $("models").innerHTML = all.map(m => `<label class="chip"><input type="checkbox" data-m="${esc(m)}" ${state.shown.has(m) ? "checked" : ""}><span class="dot" style="background:${color(m)}"></span>${esc(BASE.includes(m) ? m : m.slice(5))}</label>`).join("");
+  $("models").querySelectorAll("input").forEach(i => i.onchange = () => { i.checked ? state.shown.add(i.dataset.m) : state.shown.delete(i.dataset.m); render(); });
+  const summary = (DATA.summaries || {})[state.scenario];
+  $("summary").innerHTML = summary ? `<b>Was der Code tut (${esc(state.scenario)}):</b> ${esc(summary)}` : "";
+  $("levelInfo").textContent = LEVEL_INFO[state.level] + (state.ladder === "steps" && ["S0","S1","S2","S3","S4"].includes(state.level) ? " Die Stellen von S0 bis S4 liegen je Stufe an anderen Positionen; S4 bis S6 teilen sich die Positionen." : state.ladder === "dose" ? " Alle Dosisstufen messen an denselben Positionen." : "");
+}
+function levelsWithExtra(sc = state.scenario) {
+  const extra = LADDERS[state.ladder][0] + "k";
+  return entry(sc, extra) ? [extra, ...LADDERS[state.ladder]] : LADDERS[state.ladder];
+}
+function firstSite(e) { return [...e.sites].sort((a, b) => a.pos - b.pos).find(s => s.cls !== "syntax").id; }
+function keepSite() {
+  if (!entry()) state.level = LADDERS[state.ladder][0];
+  // Aligned sites (c…) keep their id across levels; position-based ones (p…) do not exist on other levels.
+  const e = entry();
+  if (!state.site || !e.sites.some(s => s.id === state.site)) state.site = firstSite(e);
+}
+
+// --- code view ---
+function renderCode() {
+  const e = entry();
+  const sorted = [...e.sites].sort((a, b) => a.pos - b.pos);
+  let html = "", last = 0;
+  sorted.forEach((s, i) => {
+    html += esc(e.code.slice(last, s.pos));
+    const r = result(state.colorBy, e.scenario, e.variant, s);
+    const p = r ? r.p1 : null;
+    const cls = "mark" + (s.id === state.site ? " sel" : "") + (r ? "" : " none");
+    html += `<span class="${cls}" data-site="${s.id}" style="${r ? `background:${pColor(p)}` : ""}" title="${esc(s.id)} · Soll: ${esc(s.gold)} · P(top1) ${p == null ? "–" : p.toFixed(3)}">${i + 1}</span>`;
+    last = s.pos;
+  });
+  html += esc(e.code.slice(last));
+  $("code").innerHTML = html;
+  $("code").querySelectorAll(".mark").forEach(m => m.onclick = () => { state.site = m.dataset.site; render(); });
+  $("codeMeta").textContent = `${e.scenario} · ${e.commented ? e.variant.slice(0, -1) + " + Kommentare (nicht gemessen)" : e.variant} · ${e.code.split("\n").length} Zeilen · ${e.sites.length} Stellen`;
+  $("colorLegend").innerHTML = `<span>Färbung P(top1) von ${esc(label(state.colorBy))}:</span>` + [0.5, 0.9, 0.99, 0.999].map(p => `<span class="chip"><span class="dot" style="background:${pColor(p)}"></span>${p}</span>`).join("") + `<span class="chip"><span class="dot" style="background:var(--muted)"></span>nicht gemessen</span>`;
+}
+
+// --- site detail ---
+function showTok(t) { return esc(t).replace(/ /g, '<span class="ws">·</span>').replace(/\n/g, '<span class="ws">↵</span>').replace(/\t/g, '<span class="ws">→</span>'); }
+function renderDetail() {
+  const el = $("detail");
+  const e = entry();
+  const s = e.sites.find(x => x.id === state.site);
+  if (!s) { el.innerHTML = `<h2>Stelle</h2><div class="muted">Eine Markierung im Code oder eine Zeile der Tabelle anklicken.</div>`; return; }
+  const before = e.code.slice(0, s.pos).split("\n").slice(-4).join("\n");
+  let html = `<h2>Stelle ${esc(s.id)} <span class="pill">${esc(s.cls)}</span> <span class="pill">${esc(s.stratum || "")}</span></h2>
+    <div class="ctx">${esc(before)}<span class="cursor">▌</span><span class="muted">${esc(e.code.slice(s.pos, s.pos + 40).split("\n")[0])}</span></div>
+    <div class="small" style="margin:6px 0">Soll-Token: <b class="tok">${showTok(s.gold)}</b></div>`;
+  if (e.commented) {
+    const ref = entry(e.scenario, s.ref).sites.find(x => x.id === s.id);
+    html += `<div class="note">Gemessene Werte derselben Stelle ohne Kommentare (${esc(s.ref)}): ` + BASE.map(m => `${m} ${ref.m[m] && ref.m[m].p1 != null ? ref.m[m].p1.toFixed(3) : "–"}`).join(" · ") + `. Für die kommentierte Fassung gibt es nur Live-Werte.</div>`;
+  }
+  for (const m of models()) {
+    const r = result(m, e.scenario, e.variant, s);
+    html += `<div class="model-block"><div class="model-head"><span><span class="dot" style="background:${color(m)}"></span> <b>${esc(label(m))}</b></span>`;
+    if (!r) { html += `<span class="muted small">nicht gemessen</span></div></div>`; continue; }
+    if (r.error) { html += `</div><div class="err">${esc(r.error)}</div></div>`; continue; }
+    html += `<span class="small">P(top1) <b>${r.p1 == null ? "–" : r.p1.toFixed(3)}</b> · logit <b>${r.logit == null ? "–" : r.logit.toFixed(2)}</b> · <span class="${r.hit ? "hit" : "miss"}">${r.hit ? "trifft Soll" : "verfehlt Soll"}</span></span></div>`;
+    for (const [tok, lp] of r.top) {
+      const p = Math.exp(lp);
+      const hit = isHit(tok, s.gold);
+      html += `<div class="bar-row"><span class="tok ${hit ? "hit" : ""}" title="${esc(JSON.stringify(tok))}">${showTok(tok)}</span><span class="bar"><i style="width:${(p * 100).toFixed(2)}%;background:${color(m)}"></i></span><span class="num">${p >= 0.9995 ? "1,000" : p.toFixed(3).replace(".", ",")}</span></div>`;
+    }
+    if (r.top.length < 5) html += `<div class="small muted">Die API lieferte nur ${r.top.length} Alternative${r.top.length === 1 ? "" : "n"} (der Rest liegt unter ihrer Ausgabegrenze).</div>`;
+    if (r.usage) html += `<div class="small muted">${esc(r.usage)}</div>`;
+    html += `</div>`;
+  }
+  // same site across the ladder, only where positions are aligned
+  const levels = LADDERS[state.ladder];
+  const across = levels.map(v => [v, entry(e.scenario, v)?.sites.find(x => x.id === s.id)]);
+  if (across.filter(a => a[1]).length > 1) {
+    html += `<div class="model-block"><b>Diese Position über die Leiter</b> <span class="muted small">(P(top1); Soll je Stufe darunter)</span>`;
+    html += `<table><tr><th>Modell</th>${across.map(([v, x]) => `<th class="num">${v}${x ? `<br><span class="tok muted">${esc(x.gold)}</span>` : ""}</th>`).join("")}</tr>`;
+    for (const m of models()) {
+      html += `<tr><td><span class="dot" style="background:${color(m)}"></span> ${esc(BASE.includes(m) ? m : m.slice(5))}</td>` + across.map(([v, x]) => {
+        const r = x && result(m, e.scenario, v, x);
+        return `<td class="num" style="${r && r.p1 != null ? `color:${pColor(r.p1)}` : ""}">${r && r.p1 != null ? r.p1.toFixed(3) : "–"}</td>`;
+      }).join("") + `</tr>`;
+    }
+    html += `</table></div>`;
+  }
+  el.innerHTML = html;
+}
+
+// --- table of sites ---
+function renderTable() {
+  const e = entry();
+  const ms = models();
+  let html = `<tr><th>#</th><th>Stelle</th><th>Art</th><th>Soll</th>${ms.map(m => `<th class="num"><span class="dot" style="background:${color(m)}"></span> ${esc(BASE.includes(m) ? m : m.slice(5))}</th>`).join("")}</tr>`;
+  const sorted = [...e.sites].sort((a, b) => a.pos - b.pos);
+  const sums = Object.fromEntries(ms.map(m => [m, []]));
+  sorted.forEach((s, i) => {
+    html += `<tr class="clickable ${s.id === state.site ? "sel" : ""}" data-site="${s.id}"><td>${i + 1}</td><td>${esc(s.id)}</td><td>${esc(s.stratum || s.cls)}</td><td class="tok">${esc(s.gold)}</td>`;
+    for (const m of ms) {
+      const r = result(m, e.scenario, e.variant, s);
+      if (r && r.p1 != null && !r.off && s.cls !== "syntax") sums[m].push(r.logit);
+      html += r && r.p1 != null ? `<td class="num"><span class="mini" style="width:${Math.round(r.p1 * 40)}px;background:${color(m)}"></span> ${r.p1.toFixed(3)} <span class="${r.hit ? "hit" : "miss"}">${r.hit ? "✓" : "✗"}</span></td>` : `<td class="num muted">${r && r.error ? "Fehler" : "–"}</td>`;
+    }
+    html += `</tr>`;
+  });
+  html += `<tr><th colspan="4">Mittleres logit (ohne Syntax)</th>${ms.map(m => `<th class="num">${sums[m].length ? (sums[m].reduce((a, b) => a + b, 0) / sums[m].length).toFixed(2) : "–"}</th>`).join("")}</tr>`;
+  $("siteTable").innerHTML = html;
+  $("siteTable").querySelectorAll("tr[data-site]").forEach(tr => tr.onclick = () => { state.site = tr.dataset.site; render(); });
+}
+
+// --- chart: mean logit per level ---
+function meanLogit(m, sc, v) {
+  const e = entry(sc, v); if (!e) return null;
+  const xs = e.sites.filter(s => s.cls !== "syntax").map(s => result(m, sc, v, s)).filter(r => r && r.p1 != null && !r.off).map(r => r.logit);
+  return xs.length === e.sites.filter(s => s.cls !== "syntax").length && xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
+}
+function renderChart() {
+  const levels = LADDERS[state.ladder];
+  const series = [];
+  for (const m of models()) {
+    const own = levels.map(v => meanLogit(m, state.scenario, v));
+    if (own.some(x => x != null)) series.push({ m, values: own, dash: "", name: `${BASE.includes(m) ? m : m.slice(5)}: ${state.scenario}` });
+    if (BASE.includes(m) && DATA.curves[m] && DATA.curves[m][state.ladder]) {
+      const c = DATA.curves[m][state.ladder];
+      series.push({ m, values: levels.map(v => c.means[v]), dash: "5 4", name: `${m}: Mittel aller 6 Gebiete (Steigung ${c.slope.toFixed(2)}, p=${c.p.toFixed(4)})` });
+    }
+  }
+  const all = series.flatMap(s => s.values).filter(x => x != null);
+  const W = 560, H = 260, L = 38, R = 10, T = 10, B = 26;
+  if (!all.length) { $("chart").innerHTML = '<div class="muted">keine Daten</div>'; return; }
+  let lo = Math.floor(Math.min(...all) - 0.3), hi = Math.ceil(Math.max(...all) + 0.3);
+  const x = i => L + i * (W - L - R) / (levels.length - 1), y = v => T + (hi - v) * (H - T - B) / (hi - lo);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="mittleres logit je Stufe">`;
+  for (let v = lo; v <= hi; v++) svg += `<line class="axis" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+  levels.forEach((lv, i) => svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" ${lv === state.level ? 'style="font-weight:700"' : ""}>${lv}</text>`);
+  if (levels.includes(state.level)) svg += `<line x1="${x(levels.indexOf(state.level))}" x2="${x(levels.indexOf(state.level))}" y1="${T}" y2="${H - B}" stroke="var(--accent)" stroke-opacity=".35" stroke-width="6"/>`;
+  for (const s of series) {
+    const pts = s.values.map((v, i) => v == null ? null : [x(i), y(v)]);
+    let d = "", pen = false;
+    pts.forEach(p => { if (!p) { pen = false; return; } d += (pen ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); pen = true; });
+    svg += `<path d="${d}" fill="none" stroke="${color(s.m)}" stroke-width="${s.dash ? 1.5 : 2.5}" stroke-dasharray="${s.dash}" opacity="${s.dash ? 0.7 : 1}"/>`;
+    if (!s.dash) pts.forEach(p => p && (svg += `<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${color(s.m)}"/>`));
+  }
+  svg += `</svg>`;
+  $("chart").innerHTML = svg;
+  $("chartLegend").innerHTML = series.map(s => `<span class="chip"><svg width="22" height="8"><line x1="0" x2="22" y1="4" y2="4" stroke="${color(s.m)}" stroke-width="2" stroke-dasharray="${s.dash}"/></svg>${esc(s.name)}</span>`).join("");
+  $("chartInfo").textContent = "Mittleres logit(P(top1)) der Semantik-Stellen je Stufe. Durchgezogen: dieses Fachgebiet (live nur, wenn alle Stellen der Stufe abgefragt sind). Gestrichelt: Mittel aus results/analysis.json.";
+}
+
+function render() { renderControls(); renderCode(); renderDetail(); renderTable(); renderChart(); renderLiveInfo(); }
+
+// --- live queries ---
+let apiKey = "", abort = null;
+function keyType(k) {
+  k = k.trim();
+  if (!k) return null;
+  if (k.startsWith("sk-or-")) return "openrouter";
+  if (k.startsWith("sk-")) return "openai";
+  return "unknown";
+}
+const DEFAULT_MODELS = { openai: "gpt-6.1-terra, gpt-6-sol, gpt-5.6-luna", openrouter: "openai/gpt-6.1-terra, openai/gpt-6-sol, openai/gpt-5.6-luna" };
+const ENDPOINT = { openai: "https://api.openai.com/v1", openrouter: "https://openrouter.ai/api/v1" };
+$("apiKey").addEventListener("input", () => {
+  apiKey = $("apiKey").value.trim();
+  const t = keyType(apiKey);
+  $("keyType").textContent = t === "openai" ? "OpenAI-Key erkannt" : t === "openrouter" ? "OpenRouter-Key erkannt" : t === "unknown" ? "unbekanntes Format" : "kein Key";
+  const cur = $("liveModels").value.trim();
+  if (t && t !== "unknown" && (!cur || Object.values(DEFAULT_MODELS).includes(cur))) $("liveModels").value = DEFAULT_MODELS[t];
+  $("flex").disabled = t !== "openai";
+  renderLiveInfo();
+});
+function buildBody(type, model, prefix) {
+  const messages = [{ role: "system", content: DATA.system }, { role: "user", content: prefix }];
+  const body = { model, messages, logprobs: true, top_logprobs: 5 };
+  if (type === "openai") {
+    body.max_completion_tokens = 4; body.seed = 1;
+    if ($("noReasoning").checked) body.reasoning_effort = "none";
+    if ($("flex").checked) body.service_tier = "flex";
+  } else {
+    body.max_tokens = 4; body.provider = { require_parameters: true };
+    if ($("noReasoning").checked) body.reasoning = { enabled: false };
+  }
+  return body;
+}
+function liveModels() { return $("liveModels").value.split(",").map(s => s.trim()).filter(Boolean); }
+function jobsFor(scope) {
+  const out = [];
+  const sc = state.scenario;
+  const variants = scope === "ladder" ? LADDERS[state.ladder] : [state.level];
+  for (const v of variants) {
+    const e = entry(sc, v);
+    for (const s of e.sites) if (scope !== "site" || s.id === state.site) out.push({ sc, v, s, prefix: e.code.slice(0, s.pos) });
+  }
+  return out;
+}
+function renderLiveInfo() {
+  const t = keyType(apiKey), ms = liveModels();
+  const n = { site: state.site ? 1 : 0, variant: entry().sites.length, ladder: LADDERS[state.ladder].reduce((a, v) => a + entry(state.scenario, v).sites.length, 0) };
+  const chars = jobsFor("variant").reduce((a, j) => a + j.prefix.length + DATA.system.length, 0) / Math.max(1, n.variant);
+  const tok = Math.round(chars / 3.2 + 12);
+  $("liveEstimate").textContent = `Je Modell: Stelle 1, Stufe ${n.variant}, Leiter ${n.ladder} Anfragen; im Mittel ca. ${tok} Eingabe-Tokens und höchstens 4 Ausgabe-Tokens je Anfrage. ${ms.length} Modell(e) gewählt.`;
+  const ok = t === "openai" || t === "openrouter";
+  $("runSite").disabled = !ok || !state.site || !!abort;
+  $("runVariant").disabled = $("runLadder").disabled = !ok || !!abort;
+  $("loadModels").disabled = !ok;
+  const j = jobsFor("site")[0] || jobsFor("variant")[0];
+  if (j) {
+    const shown = buildBody(ok ? t : "openai", ms[0] || "<modell>", j.prefix);
+    shown.messages[1].content = "… " + j.prefix.slice(-160);
+    $("reqPreview").textContent = `POST ${ENDPOINT[ok ? t : "openai"]}/chat/completions\n` + JSON.stringify(shown, null, 2);
+  }
+}
+async function query(type, model, job, signal) {
+  const res = await fetch(`${ENDPOINT[type]}/chat/completions`, {
+    method: "POST", signal,
+    headers: { "Content-Type": "application/json", "Authorization": `Bearer ${apiKey}`, ...(type === "openrouter" ? { "X-Title": "logprob-ladders (local)" } : {}) },
+    body: JSON.stringify(buildBody(type, model, job.prefix)),
+  });
+  const text = await res.text();
+  let json; try { json = JSON.parse(text); } catch { json = null; }
+  if (!res.ok || !json || json.error) {
+    const msg = json && json.error ? (json.error.message || JSON.stringify(json.error)) : text.slice(0, 300);
+    return { error: `HTTP ${res.status}: ${msg}`, fatal: res.status === 401 || res.status === 403 || res.status === 404 || res.status === 400, retry: res.status === 429 || res.status >= 500 };
+  }
+  const ch = json.choices && json.choices[0];
+  const lp = ch && ch.logprobs && ch.logprobs.content && ch.logprobs.content[0];
+  const u = json.usage || {};
+  const usage = `Modell laut Antwort: ${json.model || "?"} · Tokens ein/aus ${u.prompt_tokens ?? "?"}/${u.completion_tokens ?? "?"}` + (u.completion_tokens_details && u.completion_tokens_details.reasoning_tokens ? ` · Reasoning ${u.completion_tokens_details.reasoning_tokens}` : "") + (u.cost != null ? ` · ${u.cost} $` : "") + (json.provider ? ` · ${json.provider}` : "");
+  if (!lp || !lp.top_logprobs || !lp.top_logprobs.length) return { error: `keine Logprobs in der Antwort (Text: ${JSON.stringify(ch && ch.message && ch.message.content)}). ${usage}` };
+  const top = lp.top_logprobs.filter(t => t.logprob > -9000).map(t => [t.token, Math.min(t.logprob, 0)]);
+  return { top, ...measure(top, job.s.gold), usage, text: ch.message && ch.message.content };
+}
+async function runLive(scope) {
+  const type = keyType(apiKey), ms = liveModels();
+  if (!(type === "openai" || type === "openrouter") || !ms.length) return;
+  const jobs = jobsFor(scope).flatMap(j => ms.map(m => ({ ...j, m })));
+  for (const m of ms) { const k = "live:" + m; if (!state.liveOrder.includes(k)) state.liveOrder.push(k); state.shown.add(k); state.live[k] ||= {}; }
+  abort = new AbortController(); $("stop").disabled = false; $("liveErrors").textContent = "";
+  let done = 0, failed = 0; const t0 = performance.now(); const deadModels = new Set();
+  const status = () => $("liveStatus").textContent = `${done + failed}/${jobs.length} · ${failed} Fehler · ${((performance.now() - t0) / 1000).toFixed(0)} s`;
+  renderLiveInfo(); status();
+  const queue = jobs.slice();
+  async function worker() {
+    while (queue.length && !abort.signal.aborted) {
+      const job = queue.shift();
+      const key = "live:" + job.m;
+      if (deadModels.has(key)) { state.live[key][liveKey(job.sc, job.v, job.s.id)] = { error: "übersprungen: dieses Modell lieferte zuvor einen Fehler, der sich wiederholen würde", top: [] }; failed++; continue; }
+      let r;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try { r = await query(type, job.m, job, abort.signal); } catch (e) { r = { error: e.name === "AbortError" ? "abgebrochen" : String(e), retry: e.name !== "AbortError" }; }
+        if (!r.retry) break;
+        await new Promise(res => setTimeout(res, 1500 * (attempt + 1)));
+      }
+      state.live[key][liveKey(job.sc, job.v, job.s.id)] = r.error ? { error: r.error, top: [] } : r;
+      if (r.error) { failed++; $("liveErrors").textContent += `${job.m} ${job.sc}/${job.v}/${job.s.id}: ${r.error}\n`; if (r.fatal) deadModels.add(key); }
+      else done++;
+      status();
+      if ((done + failed) % 4 === 0 || !queue.length) render();
+    }
+  }
+  await Promise.all(Array.from({ length: +$("conc").value }, worker));
+  const stopped = abort.signal.aborted;
+  abort = null; $("stop").disabled = true;
+  $("liveStatus").textContent += stopped ? " · gestoppt" : " · fertig";
+  if (deadModels.size) $("liveErrors").textContent += `Abgebrochen für ${[...deadModels].map(k => k.slice(5)).join(", ")}: der Fehler wiederholt sich bei jeder Anfrage.\n`;
+  render();
+}
+$("runSite").onclick = () => runLive("site");
+$("runVariant").onclick = () => runLive("variant");
+$("runLadder").onclick = () => runLive("ladder");
+$("stop").onclick = () => abort && abort.abort();
+$("liveModels").addEventListener("input", renderLiveInfo);
+$("noReasoning").onchange = $("flex").onchange = renderLiveInfo;
+$("loadModels").onclick = async () => {
+  const type = keyType(apiKey);
+  try {
+    const res = await fetch(`${ENDPOINT[type]}/models`, { headers: { Authorization: `Bearer ${apiKey}` } });
+    const json = await res.json();
+    if (!res.ok) throw new Error(`HTTP ${res.status}: ${json.error && json.error.message || ""}`);
+    let ids = (json.data || []).map(m => m.id);
+    if (type === "openrouter") ids = (json.data || []).filter(m => (m.supported_parameters || []).includes("top_logprobs")).map(m => m.id);
+    ids.sort();
+    $("modelList").innerHTML = ids.map(id => `<option value="${esc(id)}">`).join("");
+    $("liveStatus").textContent = `${ids.length} Modelle geladen${type === "openrouter" ? " (nur solche, die top_logprobs angeben)" : ""}. Liste: Eingabefeld leeren und tippen.`;
+  } catch (e) { $("liveErrors").textContent = "Modellliste: " + e.message; }
+};
+$("exportLive").onclick = () => {
+  const blob = new Blob([JSON.stringify({ exported: new Date().toISOString(), system: DATA.system, results: state.live }, null, 1)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "live-logprobs.json"; a.click(); URL.revokeObjectURL(a.href);
+};
+$("clearLive").onclick = () => { for (const k of state.liveOrder) state.shown.delete(k); state.live = {}; state.liveOrder = []; $("liveErrors").textContent = ""; $("liveStatus").textContent = ""; render(); };
+
+$("scenario").onchange = () => { state.scenario = $("scenario").value; keepSite(); render(); };
+$("colorBy").onchange = () => { state.colorBy = $("colorBy").value; render(); };
+$("preset").onclick = () => { Object.assign(state, { scenario: "warehouse", ladder: "dose", level: "D2", site: "c096" }); render(); };
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+// Start on a held-out domain, first non-syntax site by position: a fixed rule, not chosen by effect size.
+state.site = firstSite(entry());
+$("infoBtn").onclick = () => $("info").showModal();
+$("infoClose").onclick = () => $("info").close();
+$("info").addEventListener("click", ev => { if (ev.target === $("info")) $("info").close(); });
+render();
+</script>
+</body>
+</html>

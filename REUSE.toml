@@ -1,0 +1,73 @@
+version = 1
+SPDX-PackageName = "context-rot-experiments"
+SPDX-PackageDownloadLocation = "https://github.com/geggo98/context-rot-experiments"
+
+# Default: everything the author wrote or measured.
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "NONE"
+SPDX-License-Identifier = "CC0-1.0"
+
+# Excerpts of Apache Commons Lang 3.17.0 (filler text), see THIRD_PARTY_NOTICES.md.
+[[annotations]]
+path = [
+  "study4/corpus/fillers/code-1k.txt",
+  "study4/corpus/fillers/code-4k.txt",
+  "study4/corpus/fillers/code-16k.txt",
+  "study4/corpus/fillers/code-64k.txt",
+  "study4/corpus/fillers/code-128k.txt",
+  "study8/corpus/fillers/code-7k.txt",
+  "study9/corpus/pieces/code.json",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2001-2024 The Apache Software Foundation"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Filler text that mixes Commons Lang with Project Gutenberg excerpts.
+[[annotations]]
+path = "study8/corpus/fillers/mixed-7k.txt"
+precedence = "override"
+SPDX-FileCopyrightText = "2001-2024 The Apache Software Foundation"
+SPDX-License-Identifier = "Apache-2.0 AND LicenseRef-Public-Domain"
+
+# Excerpts of Moby-Dick and Calculus Made Easy (public domain, via Project Gutenberg).
+[[annotations]]
+path = [
+  "study4/corpus/fillers/prose-1k.txt",
+  "study4/corpus/fillers/prose-4k.txt",
+  "study4/corpus/fillers/prose-16k.txt",
+  "study4/corpus/fillers/prose-64k.txt",
+  "study4/corpus/fillers/prose-128k.txt",
+  "study4/corpus/fillers/math-1k.txt",
+  "study4/corpus/fillers/math-4k.txt",
+  "study4/corpus/fillers/math-16k.txt",
+  "study4/corpus/fillers/math-64k.txt",
+  "study4/corpus/fillers/math-128k.txt",
+  "study6/corpus/rules/prose-ctl.txt",
+  "study8/corpus/fillers/prose-4k.txt",
+  "study8/corpus/fillers/prose-7k.txt",
+  "study8/corpus/fillers/math-7k.txt",
+  "study9/corpus/pieces/prose.json",
+  "study9/corpus/pieces/math.json",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "NONE"
+SPDX-License-Identifier = "LicenseRef-Public-Domain"
+
+# Databases that hold such excerpts in a column (artifacts.text or requests.body).
+[[annotations]]
+path = [
+  "study4/results/experiment.sqlite.gz",
+  "study8/results/experiment.sqlite.gz",
+  "study9/results/experiment.sqlite.gz",
+]
+precedence = "override"
+SPDX-FileCopyrightText = ["NONE", "2001-2024 The Apache Software Foundation (excerpts)"]
+SPDX-License-Identifier = "CC0-1.0 AND Apache-2.0 AND LicenseRef-Public-Domain"
+
+[[annotations]]
+path = "study6/results/experiment.sqlite.gz"
+precedence = "override"
+SPDX-FileCopyrightText = "NONE"
+SPDX-License-Identifier = "CC0-1.0 AND LicenseRef-Public-Domain"

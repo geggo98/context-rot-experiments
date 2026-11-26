@@ -1,0 +1,324 @@
+import java.util.List;
+
+record Cents(int amount) {
+    Cents raisedBy(Cents other) { return new Cents(amount + other.amount); }
+    Cents scaledBy(int factor) { return new Cents(amount * factor); }
+    Cents halved() { return new Cents(amount / 2); }
+    Cents cappedAt(Cents ceiling) { return amount > ceiling.amount ? ceiling : this; }
+}
+
+record Stay(int enteredAt, int leftAt) {
+    static final int MINUTES_PER_HOUR = 60;
+    int minutes() { return leftAt - enteredAt; }
+    int startedBlocks(int blockMinutes) { return (minutes() + blockMinutes - 1) / blockMinutes; }
+    int startedHours() { return startedBlocks(MINUTES_PER_HOUR); }
+    Stay shortenedBy(int freeMinutes) { return new Stay(Math.min(enteredAt + freeMinutes, leftAt), leftAt); }
+}
+
+sealed interface SpotStatus permits Vacant, Taken, Held {
+    default boolean isTaken() { return this instanceof Taken; }
+}
+record Vacant() implements SpotStatus {}
+record Taken(String plate, int since) implements SpotStatus {}
+record Held(String holder) implements SpotStatus {}
+
+sealed interface Spot permits StandardSpot, ChargingSpot, AccessibleSpot {
+    Cents priced(Cents fee, Stay stay);
+}
+record StandardSpot() implements Spot {
+    public Cents priced(Cents fee, Stay stay) { return fee; }
+}
+record ChargingSpot(int kilowatts) implements Spot {
+    static final int CENTS_PER_KILOWATT = 5;
+    public Cents priced(Cents fee, Stay stay) {
+        return fee.raisedBy(new Cents(kilowatts * CENTS_PER_KILOWATT).scaledBy(stay.startedHours()));
+    }
+}
+record AccessibleSpot() implements Spot {
+    public Cents priced(Cents fee, Stay stay) { return fee.halved(); }
+}
+
+sealed interface Tariff permits DayTariff, NightTariff {
+    Cents charge(Stay stay);
+}
+record DayTariff(Cents hourlyRate, Cents dailyCap, int graceMinutes) implements Tariff {
+    static final int HOURS_PER_DAY = 24;
+    public Cents charge(Stay stay) {
+        if (stay.minutes() <= graceMinutes) { return new Cents(0); }
+        int hours = stay.startedHours();
+        Cents fullDays = dailyCap.scaledBy(hours / HOURS_PER_DAY);
+        Cents restOfDay = hourlyRate.scaledBy(hours % HOURS_PER_DAY).cappedAt(dailyCap);
+        return fullDays.raisedBy(restOfDay);
+    }
+}
+record NightTariff(Cents flatRate) implements Tariff {
+    static final int MINUTES_PER_NIGHT = 720;
+    public Cents charge(Stay stay) { return flatRate.scaledBy(stay.startedBlocks(MINUTES_PER_NIGHT)); }
+}
+
+record SeasonTicket(String holder, int includedMinutes) {
+    Stay billable(Stay stay) { return stay.shortenedBy(includedMinutes); }
+}
+
+record Visit(Spot spot, Stay stay) {}
+
+record Cashier(Tariff tariff) {
+    Cents dueFor(Spot spot, Stay stay) { return spot.priced(tariff.charge(stay), stay); }
+    Cents dueForHolder(Spot spot, Stay stay, SeasonTicket ticket) { return dueFor(spot, ticket.billable(stay)); }
+    Cents dayRevenue(List<Visit> visits) {
+        return visits.stream().map(visit -> dueFor(visit.spot(), visit.stay())).reduce(new Cents(0), Cents::raisedBy);
+    }
+}
+
+final class Gate {
+    static SpotStatus arrive(SpotStatus status, String plate, int now) {
+        return switch (status) {
+            case Vacant vacant -> new Taken(plate, now);
+            case Held held when held.holder().equals(plate) -> new Taken(plate, now);
+            case Held held -> held;
+            case Taken taken -> taken;
+        };
+    }
+    static SpotStatus depart(SpotStatus status) { return status.isTaken() ? new Vacant() : status; }
+    static Stay stayUntil(Taken taken, int now) { return new Stay(taken.since(), now); }
+}
+
+import java.util.List;
+
+record Money(int cents) {
+    static final int FULL_PERCENT = 100;
+    Money plus(Money other) { return new Money(cents + other.cents); }
+    Money minus(Money other) { return new Money(cents - other.cents); }
+    Money percent(int rate) { return new Money(cents * rate / FULL_PERCENT); }
+    Money proRata(int part, int whole) { return new Money(cents * part / whole); }
+    Money times(int factor) { return new Money(cents * factor); }
+    Money dividedBy(int parts) { return new Money(cents / parts); }
+    Money limitedTo(Money ceiling) { return cents > ceiling.cents ? ceiling : this; }
+    Money notBelowZero() { return cents < 0 ? new Money(0) : this; }
+}
+
+sealed interface EmploymentStatus permits Active, OnLeave, Terminated {
+    Money payable(Money gross, int daysInMonth);
+    default boolean isOnPayroll() { return !(this instanceof Terminated); }
+}
+record Active() implements EmploymentStatus { public Money payable(Money gross, int daysInMonth) { return gross; } }
+record OnLeave(int paidPercent) implements EmploymentStatus { public Money payable(Money gross, int daysInMonth) { return gross.percent(paidPercent); } }
+record Terminated(int lastDay) implements EmploymentStatus { public Money payable(Money gross, int daysInMonth) { return gross.proRata(lastDay, daysInMonth); } }
+
+sealed interface Contract permits SalariedContract, HourlyContract, MiniJob { Money grossPay(); }
+record SalariedContract(Money monthlySalary, Money bonus) implements Contract { public Money grossPay() { return monthlySalary.plus(bonus); } }
+record HourlyContract(Money hourlyWage, int workedHours) implements Contract {
+    static final int REGULAR_HOURS = 160;
+    static final int OVERTIME_PERCENT = 125;
+    public Money grossPay() {
+        int regular = Math.min(workedHours, REGULAR_HOURS);
+        int overtime = workedHours - regular;
+        return hourlyWage.times(regular).plus(hourlyWage.percent(OVERTIME_PERCENT).times(overtime));
+    }
+}
+record MiniJob(Money agreedPay) implements Contract {
+    static final Money EARNINGS_LIMIT = new Money(55600);
+    public Money grossPay() { return agreedPay.limitedTo(EARNINGS_LIMIT); }
+}
+
+final class TaxTable {
+    static final Money BASIC_ALLOWANCE = new Money(100000);
+    static final Money BAND_WIDTH = new Money(300000);
+    static final int LOWER_RATE = 20;
+    static final int UPPER_RATE = 35;
+    static Money progressive(Money taxable) {
+        Money lower = taxable.limitedTo(BAND_WIDTH);
+        return lower.percent(LOWER_RATE).plus(taxable.minus(lower).percent(UPPER_RATE));
+    }
+    static Money afterAllowance(Money gross, Money allowance) { return progressive(gross.minus(allowance).notBelowZero()); }
+}
+
+sealed interface TaxClass permits Single, SingleParent, Married { Money taxOn(Money gross); }
+record Single() implements TaxClass { public Money taxOn(Money gross) { return TaxTable.afterAllowance(gross, TaxTable.BASIC_ALLOWANCE); } }
+record SingleParent(int children) implements TaxClass {
+    static final Money CHILD_ALLOWANCE = new Money(35000);
+    public Money taxOn(Money gross) { return TaxTable.afterAllowance(gross, TaxTable.BASIC_ALLOWANCE.plus(CHILD_ALLOWANCE.times(children))); }
+}
+record Married() implements TaxClass {
+    static final int SPOUSES = 2;
+    public Money taxOn(Money gross) { return TaxTable.afterAllowance(gross.dividedBy(SPOUSES), TaxTable.BASIC_ALLOWANCE).times(SPOUSES); }
+}
+
+sealed interface Deduction permits SocialInsurance, ChurchTax, PensionPlan { Money amountOn(Money gross, Money tax); }
+record SocialInsurance(int rate, Money ceiling) implements Deduction { public Money amountOn(Money gross, Money tax) { return gross.limitedTo(ceiling).percent(rate); } }
+record ChurchTax(int rate) implements Deduction { public Money amountOn(Money gross, Money tax) { return tax.percent(rate); } }
+record PensionPlan(Money contribution) implements Deduction { public Money amountOn(Money gross, Money tax) { return contribution.limitedTo(gross); } }
+
+record Employee(String staffId, Contract contract, TaxClass taxClass, List<Deduction> deductions, EmploymentStatus status) {}
+
+record PaySlip(String staffId, Money gross, Money tax, Money deducted, Money net) {}
+
+record PayrollRun(int daysInMonth) {
+    static final int ADVANCE_PERCENT = 50;
+    Money grossFor(Employee employee) { return employee.status().payable(employee.contract().grossPay(), daysInMonth); }
+    PaySlip slipFor(Employee employee) {
+        Money gross = grossFor(employee);
+        Money tax = employee.taxClass().taxOn(gross);
+        Money deducted = employee.deductions().stream().map(deduction -> deduction.amountOn(gross, tax)).reduce(new Money(0), Money::plus);
+        return new PaySlip(employee.staffId(), gross, tax, deducted, gross.minus(tax).minus(deducted));
+    }
+    PaySlip advanceFor(Employee employee) {
+        Money gross = grossFor(employee).percent(ADVANCE_PERCENT);
+        Money tax = employee.taxClass().taxOn(gross);
+        return new PaySlip(employee.staffId(), gross, tax, new Money(0), gross.minus(tax));
+    }
+    Money totalNet(List<Employee> staff) {
+        return staff.stream().map(employee -> slipFor(employee).net()).reduce(new Money(0), Money::plus);
+    }
+}
+
+final class Personnel {
+    static EmploymentStatus grantLeave(EmploymentStatus status, int paidPercent) { return status.isOnPayroll() ? new OnLeave(paidPercent) : status; }
+    static EmploymentStatus resume(EmploymentStatus status) { return status instanceof OnLeave ? new Active() : status; }
+    static EmploymentStatus terminate(EmploymentStatus status, int lastDay) { return status.isOnPayroll() ? new Terminated(lastDay) : status; }
+}
+
+import java.util.List;
+
+record Price(int cents) {
+    static final int WHOLE_PERCENT = 100;
+    Price plus(Price addend) { return new Price(cents + addend.cents); }
+    Price times(int multiple) { return new Price(cents * multiple); }
+    Price share(int percent) { return new Price(cents * percent / WHOLE_PERCENT); }
+    Price atMost(Price cap) { return cents < cap.cents ? this : cap; }
+}
+
+record Period(int pickupDay, int dropoffDay) {
+    static final int DAYS_PER_WEEK = 7;
+    int days() { return Math.max(dropoffDay - pickupDay, 1); }
+    int weeks() { return days() / DAYS_PER_WEEK; }
+    int oddDays() { return days() % DAYS_PER_WEEK; }
+}
+
+record Mileage(int kmOut, int kmIn) {
+    int driven() { return kmIn - kmOut; }
+    int over(int allowance) { return Math.max(driven() - allowance, 0); }
+}
+
+sealed interface RentalState permits Reserved, OnRoad, Returned, Cancelled {
+    default boolean isOpen() { return this instanceof Reserved || this instanceof OnRoad; }
+}
+record Reserved(String customer, int validUntil) implements RentalState {}
+record OnRoad(String customer, int pickedUpOn, int kmAtPickup) implements RentalState {}
+record Returned(Period period, Mileage mileage) implements RentalState {}
+record Cancelled(int cancelledOn) implements RentalState {}
+
+sealed interface Vehicle permits Compact, Van, Electric {
+    Price dailyRate();
+    Price kmCharge(Mileage mileage, Period period);
+}
+record Compact() implements Vehicle {
+    static final int BASE_CENTS = 3900, FREE_KM_PER_DAY = 150, CENTS_PER_EXTRA_KM = 25;
+    public Price dailyRate() { return new Price(BASE_CENTS); }
+    public Price kmCharge(Mileage mileage, Period period) { return new Price(CENTS_PER_EXTRA_KM).times(mileage.over(FREE_KM_PER_DAY * period.days())); }
+}
+record Van(int payloadKg) implements Vehicle {
+    static final int BASE_CENTS = 6900, PAYLOAD_STEP_KG = 500, CENTS_PER_STEP = 1000, FREE_KM_PER_DAY = 100, CENTS_PER_EXTRA_KM = 40;
+    int startedSteps() { return (payloadKg + PAYLOAD_STEP_KG - 1) / PAYLOAD_STEP_KG; }
+    public Price dailyRate() { return new Price(BASE_CENTS).plus(new Price(CENTS_PER_STEP).times(startedSteps())); }
+    public Price kmCharge(Mileage mileage, Period period) { return new Price(CENTS_PER_EXTRA_KM).times(mileage.over(FREE_KM_PER_DAY * period.days())); }
+}
+record Electric(int batteryKwh) implements Vehicle {
+    static final int BASE_CENTS = 5000, RATE_PER_KWH = 20;
+    public Price dailyRate() { return new Price(BASE_CENTS + batteryKwh * RATE_PER_KWH); }
+    public Price kmCharge(Mileage mileage, Period period) { return new Price(0); }
+}
+
+sealed interface Coverage permits LiabilityOnly, PartialCover, FullCover {
+    Price premium(Period period);
+    Price ownShare(Price damage);
+}
+record LiabilityOnly() implements Coverage {
+    public Price premium(Period period) { return new Price(0); }
+    public Price ownShare(Price damage) { return damage; }
+}
+record PartialCover(Price deductible) implements Coverage {
+    static final int CENTS_PER_DAY = 900;
+    public Price premium(Period period) { return new Price(CENTS_PER_DAY).times(period.days()); }
+    public Price ownShare(Price damage) { return damage.atMost(deductible); }
+}
+record FullCover() implements Coverage {
+    static final int CENTS_PER_DAY = 1800, MAX_BILLED_DAYS = 14;
+    public Price premium(Period period) { return new Price(CENTS_PER_DAY).times(Math.min(period.days(), MAX_BILLED_DAYS)); }
+    public Price ownShare(Price damage) { return new Price(0); }
+}
+
+record Driver(String licence, int age) {
+    static final int YOUNG_BELOW = 25, YOUNG_CENTS_PER_DAY = 1200;
+    Price surcharge(Period period) { return age < YOUNG_BELOW ? new Price(YOUNG_CENTS_PER_DAY).times(period.days()) : new Price(0); }
+}
+
+record Agreement(Vehicle vehicle, Coverage coverage, Period period, Mileage mileage) {}
+
+record Invoicer(int seasonPercent) {
+    static final int PAID_DAYS_PER_WEEK = 5;
+    Price rent(Vehicle vehicle, Period period) {
+        Price rate = vehicle.dailyRate();
+        return rate.times(period.weeks() * PAID_DAYS_PER_WEEK).plus(rate.times(period.oddDays())).share(seasonPercent);
+    }
+    Price total(Agreement agreement) {
+        Vehicle vehicle = agreement.vehicle();
+        Period period = agreement.period();
+        return rent(vehicle, period).plus(vehicle.kmCharge(agreement.mileage(), period)).plus(agreement.coverage().premium(period));
+    }
+    Price totalWithDriver(Agreement agreement, Driver driver) { return total(agreement).plus(driver.surcharge(agreement.period())); }
+    Price afterDamage(Agreement agreement, Price damage) { return total(agreement).plus(agreement.coverage().ownShare(damage)); }
+    Price monthRevenue(List<Agreement> agreements) { return agreements.stream().map(this::total).reduce(new Price(0), Price::plus); }
+}
+
+final class RentalDesk {
+    static RentalState handOver(RentalState state, String customer, int today, int kmNow) {
+        return switch (state) {
+            case Reserved reserved when today > reserved.validUntil() -> new Cancelled(today);
+            case Reserved reserved when reserved.customer().equals(customer) -> new OnRoad(customer, today, kmNow);
+            case Reserved reserved -> reserved;
+            default -> state;
+        };
+    }
+    static RentalState takeBack(RentalState state, int today, int kmNow) {
+        return state instanceof OnRoad onRoad ? new Returned(new Period(onRoad.pickedUpOn(), today), new Mileage(onRoad.kmAtPickup(), kmNow)) : state;
+    }
+    static RentalState cancel(RentalState state, int today) { return state instanceof Reserved ? new Cancelled(today) : state; }
+}
+
+import java.util.List;
+
+record Price(int cents) {
+    static final int WHOLE_PERCENT = 100;
+    Price plus(Price extra) { return new Price(cents + extra.cents); }
+    Price times(int quantity) { return new Price(cents * quantity); }
+    Price reducedBy(int percent) { return new Price(cents - cents * percent / WHOLE_PERCENT); }
+    Price surchargedBy(int percent) { return new Price(cents + cents * percent / WHOLE_PERCENT); }
+    Price roundedUp(int step) { return new Price((cents + step - 1) / step * step); }
+    Price atMost(Price cap) { return cents > cap.cents ? cap : this; }
+}
+
+record Allotment(int capacity, int sold, int reserved) {
+    static final int FULL_HOUSE = 100;
+    int free() { return capacity - sold - reserved; }
+    int occupancy() { return (sold + reserved) * FULL_HOUSE / capacity; }
+    boolean covers(int seats) { return seats <= free(); }
+    Allotment withSold(int seats) { return new Allotment(capacity, sold + seats, reserved); }
+    Allotment released(int seats) { return new Allotment(capacity, sold, Math.max(reserved - seats, 0)); }
+}
+
+sealed interface SaleStatus permits Announced, OnSale, SoldOut, Cancelled {
+    default boolean isSelling() { return this instanceof OnSale; }
+}
+record Announced(int opensOn) implements SaleStatus {}
+record OnSale(int openedOn) implements SaleStatus {}
+record SoldOut(int closedOn) implements SaleStatus {}
+record Cancelled(String reason) implements SaleStatus {}
+
+sealed interface Category permits Standing, Seated, Lounge {
+    Price listed(Price base);
+}
+record Standing() implements Category { public Price listed(Price base) { return base; } }
+record Seated(int row) implements Category {
+    static final int FRONT_ROWS = 10;
+    static final int CENTS_PER_ROW = 120;

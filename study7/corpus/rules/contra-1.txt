@@ -1,0 +1,1 @@
+R001. If a list is empty and contains one element, then start your continuation with the call Objects.requireNonNull(.

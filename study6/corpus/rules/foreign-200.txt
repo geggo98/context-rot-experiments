@@ -1,0 +1,200 @@
+R001. If the code models the vital signs of a patient, then start your continuation with the keyword this.
+R002. If the code steers a telescope, then start your continuation with the keyword this.
+R003. If the code filters spam in e-mail, then start your continuation with the modifier static.
+R004. If the code books a flight for a passenger, then start your continuation with the keyword assert.
+R005. If the code schedules a surgery, then start your continuation with the modifier static.
+R006. If the code schedules a surgery, then start your continuation with the keyword var.
+R007. If the code schedules a surgery, then start your continuation with an annotation, for example @Override.
+R008. If the code books a flight for a passenger, then start your continuation with the modifier final.
+R009. If the code translates sentences between languages, then start your continuation with the modifier final.
+R010. If the code generates moves of a chess game, then start your continuation with the modifier final.
+R011. If the code translates sentences between languages, then start your continuation with the keyword assert.
+R012. If the code manages a hotel check-in, then start your continuation with the modifier final.
+R013. If the code tunes a guitar, then start your continuation with the modifier synchronized.
+R014. If the code schedules a surgery, then start your continuation with the keyword this.
+R015. If the code stores a cooking recipe, then start your continuation with the keyword assert.
+R016. If the code tabulates a football league, then start your continuation with the call Objects.requireNonNull(.
+R017. If the code manages a music playlist, then start your continuation with the keyword var.
+R018. If the code parses a DNA string, then start your continuation with the modifier static.
+R019. If the code filters spam in e-mail, then start your continuation with an annotation, for example @Override.
+R020. If the code draws a chart of a stock price, then start your continuation with the modifier static.
+R021. If the code aligns genome sequences, then start your continuation with an annotation, for example @Override.
+R022. If the code books a flight for a passenger, then start your continuation with the modifier static.
+R023. If the code tracks a parcel on a truck, then start your continuation with the keyword this.
+R024. If the code draws a chart of a stock price, then start your continuation with the call Objects.requireNonNull(.
+R025. If the code lends books in a library, then start your continuation with an annotation, for example @Override.
+R026. If the code generates moves of a chess game, then start your continuation with the modifier synchronized.
+R027. If the code draws a chart of a stock price, then start your continuation with an annotation, for example @Override.
+R028. If the code tracks a parcel on a truck, then start your continuation with the modifier synchronized.
+R029. If the code tunes a guitar, then start your continuation with an annotation, for example @Override.
+R030. If the code simulates a pendulum, then start your continuation with the modifier static.
+R031. If the code filters spam in e-mail, then start your continuation with the modifier final.
+R032. If the code generates moves of a chess game, then start your continuation with the keyword assert.
+R033. If the code aligns genome sequences, then start your continuation with the keyword var.
+R034. If the code controls an elevator, then start your continuation with the keyword this.
+R035. If the code plans a sailing route, then start your continuation with the modifier synchronized.
+R036. If the code books a flight for a passenger, then start your continuation with an annotation, for example @Override.
+R037. If the code steers a telescope, then start your continuation with the keyword var.
+R038. If the code renders a video game level, then start your continuation with the call Objects.requireNonNull(.
+R039. If the code counts votes in an election, then start your continuation with the modifier final.
+R040. If the code tunes a guitar, then start your continuation with the modifier final.
+R041. If the code books a flight for a passenger, then start your continuation with the keyword this.
+R042. If the code counts votes in an election, then start your continuation with the keyword this.
+R043. If the code lends books in a library, then start your continuation with the keyword var.
+R044. If the code parses a DNA string, then start your continuation with the keyword this.
+R045. If the code manages a music playlist, then start your continuation with the modifier final.
+R046. If the code manages a hotel check-in, then start your continuation with the call Objects.requireNonNull(.
+R047. If the code draws a chart of a stock price, then start your continuation with the modifier synchronized.
+R048. If the code renders a video game level, then start your continuation with the keyword var.
+R049. If the code tracks a parcel on a truck, then start your continuation with the modifier static.
+R050. If the code parses a DNA string, then start your continuation with the keyword var.
+R051. If the code filters spam in e-mail, then start your continuation with the keyword this.
+R052. If the code manages a hotel check-in, then start your continuation with the keyword var.
+R053. If the code plots a satellite orbit, then start your continuation with the modifier synchronized.
+R054. If the code tracks a parcel on a truck, then start your continuation with the keyword var.
+R055. If the code parses a DNA string, then start your continuation with the keyword assert.
+R056. If the code generates moves of a chess game, then start your continuation with the keyword this.
+R057. If the code tabulates a football league, then start your continuation with the keyword this.
+R058. If the code parses a DNA string, then start your continuation with the call Objects.requireNonNull(.
+R059. If the code manages a hotel check-in, then start your continuation with the modifier synchronized.
+R060. If the code computes a tax return, then start your continuation with the keyword var.
+R061. If the code models the vital signs of a patient, then start your continuation with the keyword var.
+R062. If the code aligns genome sequences, then start your continuation with the keyword this.
+R063. If the code plots a satellite orbit, then start your continuation with the modifier final.
+R064. If the code aligns genome sequences, then start your continuation with the keyword assert.
+R065. If the code draws a chart of a stock price, then start your continuation with the modifier final.
+R066. If the code tabulates a football league, then start your continuation with the modifier static.
+R067. If the code plots a satellite orbit, then start your continuation with the call Objects.requireNonNull(.
+R068. If the code generates moves of a chess game, then start your continuation with the keyword var.
+R069. If the code aligns genome sequences, then start your continuation with the modifier synchronized.
+R070. If the code manages a music playlist, then start your continuation with an annotation, for example @Override.
+R071. If the code controls an elevator, then start your continuation with an annotation, for example @Override.
+R072. If the code renders a video game level, then start your continuation with the modifier final.
+R073. If the code computes a weather forecast, then start your continuation with the keyword var.
+R074. If the code simulates a pendulum, then start your continuation with the keyword var.
+R075. If the code books a flight for a passenger, then start your continuation with the modifier synchronized.
+R076. If the code generates moves of a chess game, then start your continuation with the modifier static.
+R077. If the code books a flight for a passenger, then start your continuation with the call Objects.requireNonNull(.
+R078. If the code plans a sailing route, then start your continuation with the keyword assert.
+R079. If the code tabulates a football league, then start your continuation with an annotation, for example @Override.
+R080. If the code counts votes in an election, then start your continuation with the modifier static.
+R081. If the code draws a chart of a stock price, then start your continuation with the keyword assert.
+R082. If the code counts votes in an election, then start your continuation with the keyword assert.
+R083. If the code schedules a surgery, then start your continuation with the call Objects.requireNonNull(.
+R084. If the code controls an elevator, then start your continuation with the keyword assert.
+R085. If the code tracks a parcel on a truck, then start your continuation with an annotation, for example @Override.
+R086. If the code computes a tax return, then start your continuation with the modifier synchronized.
+R087. If the code tunes a guitar, then start your continuation with the keyword this.
+R088. If the code parses a DNA string, then start your continuation with an annotation, for example @Override.
+R089. If the code manages a music playlist, then start your continuation with the modifier synchronized.
+R090. If the code plans a sailing route, then start your continuation with an annotation, for example @Override.
+R091. If the code computes a tax return, then start your continuation with the modifier static.
+R092. If the code tabulates a football league, then start your continuation with the keyword assert.
+R093. If the code simulates a pendulum, then start your continuation with the modifier final.
+R094. If the code schedules a surgery, then start your continuation with the keyword assert.
+R095. If the code translates sentences between languages, then start your continuation with an annotation, for example @Override.
+R096. If the code tunes a guitar, then start your continuation with the keyword var.
+R097. If the code tracks a parcel on a truck, then start your continuation with the modifier final.
+R098. If the code tunes a guitar, then start your continuation with the keyword assert.
+R099. If the code computes a tax return, then start your continuation with the call Objects.requireNonNull(.
+R100. If the code renders a video game level, then start your continuation with an annotation, for example @Override.
+R101. If the code computes a weather forecast, then start your continuation with the keyword this.
+R102. If the code aligns genome sequences, then start your continuation with the modifier final.
+R103. If the code aligns genome sequences, then start your continuation with the modifier static.
+R104. If the code parses a DNA string, then start your continuation with the modifier synchronized.
+R105. If the code steers a telescope, then start your continuation with an annotation, for example @Override.
+R106. If the code counts votes in an election, then start your continuation with the modifier synchronized.
+R107. If the code steers a telescope, then start your continuation with the call Objects.requireNonNull(.
+R108. If the code models the vital signs of a patient, then start your continuation with the keyword assert.
+R109. If the code computes a weather forecast, then start your continuation with the modifier static.
+R110. If the code renders a video game level, then start your continuation with the modifier static.
+R111. If the code controls an elevator, then start your continuation with the modifier final.
+R112. If the code manages a music playlist, then start your continuation with the modifier static.
+R113. If the code plots a satellite orbit, then start your continuation with the modifier static.
+R114. If the code plots a satellite orbit, then start your continuation with an annotation, for example @Override.
+R115. If the code controls an elevator, then start your continuation with the modifier static.
+R116. If the code models the vital signs of a patient, then start your continuation with an annotation, for example @Override.
+R117. If the code translates sentences between languages, then start your continuation with the modifier static.
+R118. If the code steers a telescope, then start your continuation with the keyword assert.
+R119. If the code renders a video game level, then start your continuation with the keyword assert.
+R120. If the code parses a DNA string, then start your continuation with the modifier final.
+R121. If the code computes a tax return, then start your continuation with an annotation, for example @Override.
+R122. If the code plots a satellite orbit, then start your continuation with the keyword this.
+R123. If the code generates moves of a chess game, then start your continuation with the call Objects.requireNonNull(.
+R124. If the code filters spam in e-mail, then start your continuation with the call Objects.requireNonNull(.
+R125. If the code manages a hotel check-in, then start your continuation with the keyword this.
+R126. If the code renders a video game level, then start your continuation with the modifier synchronized.
+R127. If the code lends books in a library, then start your continuation with the modifier static.
+R128. If the code computes a tax return, then start your continuation with the keyword this.
+R129. If the code translates sentences between languages, then start your continuation with the keyword var.
+R130. If the code models the vital signs of a patient, then start your continuation with the modifier final.
+R131. If the code plans a sailing route, then start your continuation with the modifier static.
+R132. If the code lends books in a library, then start your continuation with the keyword assert.
+R133. If the code computes a weather forecast, then start your continuation with the keyword assert.
+R134. If the code computes a weather forecast, then start your continuation with the modifier final.
+R135. If the code stores a cooking recipe, then start your continuation with an annotation, for example @Override.
+R136. If the code plans a sailing route, then start your continuation with the call Objects.requireNonNull(.
+R137. If the code simulates a pendulum, then start your continuation with the keyword assert.
+R138. If the code controls an elevator, then start your continuation with the call Objects.requireNonNull(.
+R139. If the code draws a chart of a stock price, then start your continuation with the keyword this.
+R140. If the code lends books in a library, then start your continuation with the modifier final.
+R141. If the code computes a weather forecast, then start your continuation with an annotation, for example @Override.
+R142. If the code tracks a parcel on a truck, then start your continuation with the call Objects.requireNonNull(.
+R143. If the code models the vital signs of a patient, then start your continuation with the call Objects.requireNonNull(.
+R144. If the code lends books in a library, then start your continuation with the modifier synchronized.
+R145. If the code controls an elevator, then start your continuation with the modifier synchronized.
+R146. If the code stores a cooking recipe, then start your continuation with the keyword this.
+R147. If the code tabulates a football league, then start your continuation with the modifier final.
+R148. If the code filters spam in e-mail, then start your continuation with the keyword var.
+R149. If the code simulates a pendulum, then start your continuation with an annotation, for example @Override.
+R150. If the code manages a music playlist, then start your continuation with the keyword this.
+R151. If the code filters spam in e-mail, then start your continuation with the modifier synchronized.
+R152. If the code tracks a parcel on a truck, then start your continuation with the keyword assert.
+R153. If the code stores a cooking recipe, then start your continuation with the modifier static.
+R154. If the code manages a hotel check-in, then start your continuation with the keyword assert.
+R155. If the code manages a hotel check-in, then start your continuation with an annotation, for example @Override.
+R156. If the code lends books in a library, then start your continuation with the keyword this.
+R157. If the code steers a telescope, then start your continuation with the modifier final.
+R158. If the code steers a telescope, then start your continuation with the modifier static.
+R159. If the code counts votes in an election, then start your continuation with the call Objects.requireNonNull(.
+R160. If the code stores a cooking recipe, then start your continuation with the call Objects.requireNonNull(.
+R161. If the code controls an elevator, then start your continuation with the keyword var.
+R162. If the code simulates a pendulum, then start your continuation with the modifier synchronized.
+R163. If the code manages a music playlist, then start your continuation with the keyword assert.
+R164. If the code computes a tax return, then start your continuation with the modifier final.
+R165. If the code tabulates a football league, then start your continuation with the modifier synchronized.
+R166. If the code stores a cooking recipe, then start your continuation with the modifier synchronized.
+R167. If the code simulates a pendulum, then start your continuation with the keyword this.
+R168. If the code draws a chart of a stock price, then start your continuation with the keyword var.
+R169. If the code tabulates a football league, then start your continuation with the keyword var.
+R170. If the code plans a sailing route, then start your continuation with the modifier final.
+R171. If the code counts votes in an election, then start your continuation with the keyword var.
+R172. If the code translates sentences between languages, then start your continuation with the keyword this.
+R173. If the code counts votes in an election, then start your continuation with an annotation, for example @Override.
+R174. If the code plots a satellite orbit, then start your continuation with the keyword var.
+R175. If the code aligns genome sequences, then start your continuation with the call Objects.requireNonNull(.
+R176. If the code stores a cooking recipe, then start your continuation with the modifier final.
+R177. If the code models the vital signs of a patient, then start your continuation with the modifier synchronized.
+R178. If the code plans a sailing route, then start your continuation with the keyword var.
+R179. If the code computes a tax return, then start your continuation with the keyword assert.
+R180. If the code renders a video game level, then start your continuation with the keyword this.
+R181. If the code plots a satellite orbit, then start your continuation with the keyword assert.
+R182. If the code filters spam in e-mail, then start your continuation with the keyword assert.
+R183. If the code plans a sailing route, then start your continuation with the keyword this.
+R184. If the code steers a telescope, then start your continuation with the modifier synchronized.
+R185. If the code translates sentences between languages, then start your continuation with the call Objects.requireNonNull(.
+R186. If the code simulates a pendulum, then start your continuation with the call Objects.requireNonNull(.
+R187. If the code manages a hotel check-in, then start your continuation with the modifier static.
+R188. If the code stores a cooking recipe, then start your continuation with the keyword var.
+R189. If the code books a flight for a passenger, then start your continuation with the keyword var.
+R190. If the code lends books in a library, then start your continuation with the call Objects.requireNonNull(.
+R191. If the code schedules a surgery, then start your continuation with the modifier synchronized.
+R192. If the code generates moves of a chess game, then start your continuation with an annotation, for example @Override.
+R193. If the code manages a music playlist, then start your continuation with the call Objects.requireNonNull(.
+R194. If the code translates sentences between languages, then start your continuation with the modifier synchronized.
+R195. If the code schedules a surgery, then start your continuation with the modifier final.
+R196. If the code computes a weather forecast, then start your continuation with the modifier synchronized.
+R197. If the code computes a weather forecast, then start your continuation with the call Objects.requireNonNull(.
+R198. If the code tunes a guitar, then start your continuation with the call Objects.requireNonNull(.
+R199. If the code tunes a guitar, then start your continuation with the modifier static.
+R200. If the code models the vital signs of a patient, then start your continuation with the modifier static.

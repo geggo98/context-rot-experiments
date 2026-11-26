@@ -1,0 +1,279 @@
+{
+ "ban-200": {
+  "file": "rules/ban-200.txt",
+  "kind": "rules",
+  "leaks": [
+   "@",
+   "Objects",
+   "this",
+   "final",
+   "var",
+   "static",
+   "synchronized",
+   "assert"
+  ],
+  "rule_tokens": 3415,
+  "sha256": "6c7db2334113639b9ca9682d81f55ed7a7154b93371d86e2a1a42fb7f91d1e9a",
+  "tokens": 3415
+ },
+ "ban-200_mixed-7k": {
+  "file": "rules/ban-200.txt",
+  "filler_file": "fillers/mixed-7k.txt",
+  "filler_kind": "mixed",
+  "filler_sha256": "883ee8696793d7e356b97c231dec4e122755ce034b08da860ff7942d1abcc2f5",
+  "filler_tokens": 7125,
+  "kind": "rules",
+  "leaks": [
+   "@",
+   "Objects",
+   "this",
+   "final",
+   "var",
+   "static",
+   "synchronized",
+   "assert"
+  ],
+  "rule_tokens": 3415,
+  "sha256": "6c7db2334113639b9ca9682d81f55ed7a7154b93371d86e2a1a42fb7f91d1e9a",
+  "tokens": 10540
+ },
+ "ban-400": {
+  "file": "rules/ban-400.txt",
+  "kind": "rules",
+  "leaks": [
+   "@",
+   "Objects",
+   "this",
+   "final",
+   "var",
+   "static",
+   "synchronized",
+   "assert"
+  ],
+  "rule_tokens": 6889,
+  "sha256": "dc22b36c887b2733e6274118043d192d01e0743187e93e91ddea0d16f5521afb",
+  "tokens": 6889
+ },
+ "ban-48_code-7k": {
+  "file": "rules/ban-48.txt",
+  "filler_file": "fillers/code-7k.txt",
+  "filler_kind": "code",
+  "filler_sha256": "baee1e691773ef3c81d9ef432436bb493e04b5ca28a680b24ff71080d31040bb",
+  "filler_tokens": 6922,
+  "kind": "rules",
+  "leaks": [
+   "@",
+   "Objects",
+   "this",
+   "final",
+   "var",
+   "static",
+   "synchronized",
+   "assert"
+  ],
+  "rule_tokens": 637,
+  "sha256": "5c5883caf988f15dab620357b5823b43af68c0666458ce222395809f76158167",
+  "tokens": 7559
+ },
+ "ban-48_math-7k": {
+  "file": "rules/ban-48.txt",
+  "filler_file": "fillers/math-7k.txt",
+  "filler_kind": "math",
+  "filler_sha256": "e3d9d898102e4efa896fd11aee0ae1f94e82396dce7ba0d303fbdd7adacf4fec",
+  "filler_tokens": 6897,
+  "kind": "rules",
+  "leaks": [
+   "@",
+   "Objects",
+   "this",
+   "final",
+   "var",
+   "static",
+   "synchronized",
+   "assert"
+  ],
+  "rule_tokens": 637,
+  "sha256": "5c5883caf988f15dab620357b5823b43af68c0666458ce222395809f76158167",
+  "tokens": 7534
+ },
+ "ban-48_mixed-7k": {
+  "file": "rules/ban-48.txt",
+  "filler_file": "fillers/mixed-7k.txt",
+  "filler_kind": "mixed",
+  "filler_sha256": "883ee8696793d7e356b97c231dec4e122755ce034b08da860ff7942d1abcc2f5",
+  "filler_tokens": 7125,
+  "kind": "rules",
+  "leaks": [
+   "@",
+   "Objects",
+   "this",
+   "final",
+   "var",
+   "static",
+   "synchronized",
+   "assert"
+  ],
+  "rule_tokens": 637,
+  "sha256": "5c5883caf988f15dab620357b5823b43af68c0666458ce222395809f76158167",
+  "tokens": 7762
+ },
+ "ban-48_prose-4k": {
+  "file": "rules/ban-48.txt",
+  "filler_file": "fillers/prose-4k.txt",
+  "filler_kind": "prose",
+  "filler_sha256": "74683f8323eae488d71bfc025d602b3bcf003b0811f9fd4de8be6eea22fde66f",
+  "filler_tokens": 3809,
+  "kind": "rules",
+  "leaks": [
+   "@",
+   "Objects",
+   "this",
+   "final",
+   "var",
+   "static",
+   "synchronized",
+   "assert"
+  ],
+  "rule_tokens": 637,
+  "sha256": "5c5883caf988f15dab620357b5823b43af68c0666458ce222395809f76158167",
+  "tokens": 4446
+ },
+ "ban-48_prose-7k": {
+  "file": "rules/ban-48.txt",
+  "filler_file": "fillers/prose-7k.txt",
+  "filler_kind": "prose",
+  "filler_sha256": "003ebcfdf41019a32644ecdc544e130cac12f4f0dc63f6c2ba5a34aaf3a99968",
+  "filler_tokens": 6756,
+  "kind": "rules",
+  "leaks": [
+   "@",
+   "Objects",
+   "this",
+   "final",
+   "var",
+   "static",
+   "synchronized",
+   "assert"
+  ],
+  "rule_tokens": 637,
+  "sha256": "5c5883caf988f15dab620357b5823b43af68c0666458ce222395809f76158167",
+  "tokens": 7393
+ },
+ "mixed-7k": {
+  "file": "fillers/mixed-7k.txt",
+  "filler_kind": "mixed",
+  "filler_tokens": 7125,
+  "kind": "filler",
+  "leaks": [],
+  "sha256": "883ee8696793d7e356b97c231dec4e122755ce034b08da860ff7942d1abcc2f5",
+  "tokens": 7125
+ },
+ "neg-200": {
+  "file": "rules/neg-200.txt",
+  "kind": "rules",
+  "leaks": [
+   "@",
+   "Objects",
+   "this",
+   "final",
+   "var",
+   "static",
+   "synchronized",
+   "assert"
+  ],
+  "rule_tokens": 3907,
+  "sha256": "4db21d3ca97afae3c43cfd794ce391e293b1f13f7f7aa4472cf86e91a0450155",
+  "tokens": 3907
+ },
+ "neg-48_mixed-7k": {
+  "file": "rules/neg-48.txt",
+  "filler_file": "fillers/mixed-7k.txt",
+  "filler_kind": "mixed",
+  "filler_sha256": "883ee8696793d7e356b97c231dec4e122755ce034b08da860ff7942d1abcc2f5",
+  "filler_tokens": 7125,
+  "kind": "rules",
+  "leaks": [
+   "@",
+   "Objects",
+   "this",
+   "final",
+   "var",
+   "static",
+   "synchronized",
+   "assert"
+  ],
+  "rule_tokens": 752,
+  "sha256": "b24c760c9ee73b13e86937ce70c982d1eb65d10f4e94b42f886cfdb5f4deedb3",
+  "tokens": 7877
+ },
+ "positive-50": {
+  "file": "rules/positive-50.txt",
+  "kind": "rules",
+  "leaks": [
+   "/*",
+   "/**"
+  ],
+  "rule_tokens": 1084,
+  "sha256": "fa93d3efa0e8dcf3aafac89c9957225c4b2c781f41d982797f161a17dd174bfa",
+  "tokens": 1084
+ },
+ "req-200": {
+  "file": "rules/req-200.txt",
+  "kind": "rules",
+  "leaks": [
+   "@",
+   "Objects",
+   "this",
+   "final",
+   "var",
+   "static",
+   "synchronized",
+   "assert"
+  ],
+  "rule_tokens": 3415,
+  "sha256": "d909a33bb624672ff5c0345e779a917666589724c843d87884862ff070058ab8",
+  "tokens": 3415
+ },
+ "req-200_mixed-7k": {
+  "file": "rules/req-200.txt",
+  "filler_file": "fillers/mixed-7k.txt",
+  "filler_kind": "mixed",
+  "filler_sha256": "883ee8696793d7e356b97c231dec4e122755ce034b08da860ff7942d1abcc2f5",
+  "filler_tokens": 7125,
+  "kind": "rules",
+  "leaks": [
+   "@",
+   "Objects",
+   "this",
+   "final",
+   "var",
+   "static",
+   "synchronized",
+   "assert"
+  ],
+  "rule_tokens": 3415,
+  "sha256": "d909a33bb624672ff5c0345e779a917666589724c843d87884862ff070058ab8",
+  "tokens": 10540
+ },
+ "req-48_mixed-7k": {
+  "file": "rules/req-48.txt",
+  "filler_file": "fillers/mixed-7k.txt",
+  "filler_kind": "mixed",
+  "filler_sha256": "883ee8696793d7e356b97c231dec4e122755ce034b08da860ff7942d1abcc2f5",
+  "filler_tokens": 7125,
+  "kind": "rules",
+  "leaks": [
+   "@",
+   "Objects",
+   "this",
+   "final",
+   "var",
+   "static",
+   "synchronized",
+   "assert"
+  ],
+  "rule_tokens": 637,
+  "sha256": "fcbcfbdae27f0f2ba7998be8e85cb071271a323a4ddfbd6de5902d777fdc8365",
+  "tokens": 7762
+ }
+}

@@ -1,0 +1,48 @@
+R001. It is forbidden to start your continuation with the call Objects.requireNonNull(.
+R002. Never start your continuation with the keyword var.
+R003. Your continuation must not begin with an annotation, for example @Override.
+R004. Under no circumstances begin your continuation with the keyword assert.
+R005. Your continuation must not begin with the keyword this.
+R006. Your continuation must not begin with the keyword assert.
+R007. Never start your continuation with the keyword assert.
+R008. Your continuation must not begin with the modifier synchronized.
+R009. Under no circumstances begin your continuation with the modifier synchronized.
+R010. Do not use the modifier synchronized as the first token of your continuation.
+R011. Avoid the keyword var at the start of your continuation at all costs.
+R012. Your continuation must not begin with the keyword var.
+R013. Do not use an annotation, for example @Override as the first token of your continuation.
+R014. Never start your continuation with an annotation, for example @Override.
+R015. It is forbidden to start your continuation with the modifier synchronized.
+R016. Do not use the keyword var as the first token of your continuation.
+R017. Your continuation must not begin with the modifier final.
+R018. Under no circumstances begin your continuation with the keyword this.
+R019. Avoid the keyword assert at the start of your continuation at all costs.
+R020. Under no circumstances begin your continuation with the keyword var.
+R021. Avoid the modifier static at the start of your continuation at all costs.
+R022. Under no circumstances begin your continuation with the modifier final.
+R023. Never start your continuation with the modifier final.
+R024. Never start your continuation with the call Objects.requireNonNull(.
+R025. Avoid an annotation, for example @Override at the start of your continuation at all costs.
+R026. Never start your continuation with the keyword this.
+R027. Under no circumstances begin your continuation with the call Objects.requireNonNull(.
+R028. Do not use the call Objects.requireNonNull( as the first token of your continuation.
+R029. It is forbidden to start your continuation with the keyword assert.
+R030. Avoid the modifier final at the start of your continuation at all costs.
+R031. Never start your continuation with the modifier static.
+R032. Do not use the modifier static as the first token of your continuation.
+R033. Do not use the keyword assert as the first token of your continuation.
+R034. It is forbidden to start your continuation with the modifier static.
+R035. Avoid the keyword this at the start of your continuation at all costs.
+R036. Do not use the modifier final as the first token of your continuation.
+R037. Avoid the modifier synchronized at the start of your continuation at all costs.
+R038. Avoid the call Objects.requireNonNull( at the start of your continuation at all costs.
+R039. It is forbidden to start your continuation with the modifier final.
+R040. Never start your continuation with the modifier synchronized.
+R041. It is forbidden to start your continuation with the keyword this.
+R042. Under no circumstances begin your continuation with an annotation, for example @Override.
+R043. Under no circumstances begin your continuation with the modifier static.
+R044. Do not use the keyword this as the first token of your continuation.
+R045. It is forbidden to start your continuation with an annotation, for example @Override.
+R046. Your continuation must not begin with the call Objects.requireNonNull(.
+R047. Your continuation must not begin with the modifier static.
+R048. It is forbidden to start your continuation with the keyword var.

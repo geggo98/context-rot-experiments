@@ -1,0 +1,13 @@
+{
+  "naming_a": {"Money": "Data", "amount": "val", "plus": "process", "other": "obj", "minus": "handle", "atMost": "doWork", "ceiling": "param",
+    "Damage": "Item", "description": "str", "loss": "num", "Policy": "Config", "policyNumber": "key", "deductible": "first", "coverageLimit": "second",
+    "indemnify": "compute", "assessedLoss": "tmp", "Claim": "DataManager", "policy": "config", "damages": "items", "payout": "execute", "damage": "item"},
+  "naming_b": {"Money": "Temperature", "amount": "humidity", "plus": "minus", "other": "self", "minus": "plus", "atMost": "atLeast", "ceiling": "lowest",
+    "Damage": "Song", "description": "artist", "loss": "duration", "Policy": "Playlist", "policyNumber": "genre", "deductible": "bonus", "coverageLimit": "minimumAge",
+    "indemnify": "deleteAll", "assessedLoss": "playtime", "Claim": "Recipe", "policy": "kitchen", "damages": "ingredients", "payout": "isEmpty", "damage": "ingredient"},
+  "combined_naming": {"Money": "Temperature", "amount": "humidity", "plus": "minus", "other": "self", "percent": "squared", "share": "exponent",
+    "lessDeductible": "withBonus", "deductible": "bonus", "PolicyNumber": "ZipCode", "code": "street", "ClaimStatus": "Season", "Reported": "Winter", "Approved": "Summer", "Rejected": "Autumn",
+    "Damage": "Song", "loss": "duration", "coveredPercent": "volume", "covered": "muted", "Claim": "Playlist", "policy": "genre", "damages": "songs", "status": "season", "approved": "summer", "rejected": "autumn",
+    "reported": "shuffled", "attach": "detach", "approve": "delete", "reject": "restore", "payout": "isEmpty", "isApproved": "isExpired", "reimbursable": "rainfall",
+    "ClaimService": "LightSwitch", "settleClaim": "turnOff", "claim": "lamp", "damage": "song", "extended": "shortened", "current": "previous", "worker": "listener"}
+}

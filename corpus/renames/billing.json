@@ -1,0 +1,22 @@
+{
+ "N1": {"Money": "Data", "amount": "val", "plus": "combine", "other": "arg", "times": "apply", "factor": "num", "Plan": "Config", "code": "key", "dailyRate": "param", "priceFor": "compute", "period": "range", "billedPeriod": "span", "BillingPeriod": "Range", "startDay": "first", "endDay": "second", "lengthInDays": "calc", "next": "advance", "Invoice": "Item", "SubscriptionStatus": "State", "ACTIVE": "A", "CANCELLED": "B", "Subscription": "Manager", "plan": "config", "invoices": "items", "currentPeriod": "current", "status": "state", "firstPeriod": "initial", "isInvoiced": "exists", "invoice": "item", "issueInvoice": "process", "due": "temp", "renew": "update", "cancel": "handle", "isActive": "check", "totalInvoiced": "getResult", "total": "result"},
+ "N2": {"Money": "M", "amount": "a", "plus": "p", "other": "o", "times": "t", "factor": "f", "Plan": "Pl", "code": "cd", "dailyRate": "dr", "priceFor": "pf", "period": "per", "billedPeriod": "bp", "BillingPeriod": "BP", "startDay": "sd", "endDay": "ed", "lengthInDays": "len", "next": "nx", "Invoice": "I", "SubscriptionStatus": "St", "ACTIVE": "S0", "CANCELLED": "S1", "Subscription": "Sub", "plan": "pl", "invoices": "ins", "currentPeriod": "cp", "status": "st", "firstPeriod": "fp", "isInvoiced": "ii", "invoice": "inv", "issueInvoice": "ini", "due": "d", "renew": "rn", "cancel": "cn", "isActive": "ia", "totalInvoiced": "ti", "total": "tt"},
+ "N3": [
+  {"from": "Money plus(", "to": "Money times(", "rename": {"other": "increment"}},
+  {"from": "Money times(", "to": "record Plan", "rename": {"factor": "dayCount"}},
+  {"from": "Money priceFor(", "to": "record BillingPeriod", "rename": {"period": "term"}},
+  {"from": "private boolean isInvoiced(", "to": "Invoice issueInvoice()", "rename": {"period": "window", "invoice": "bill"}},
+  {"from": "Money due = plan", "to": "void renew()", "rename": {"due": "charge", "invoice": "statement"}},
+  {"from": "Money totalInvoiced()", "to": "//---HARNESS---", "rename": {"total": "billedSoFar", "invoice": "receipt"}}
+ ],
+ "N4": {"Money": "Distance", "amount": "meters", "plus": "minus", "other": "origin", "times": "dividedBy", "factor": "divisor", "Plan": "Coupon", "code": "expiryNote", "dailyRate": "yearlyDiscount", "priceFor": "discountFor", "period": "trial", "billedPeriod": "unusedPhase", "BillingPeriod": "TrialPhase", "startDay": "endDay", "endDay": "startDay", "lengthInDays": "lengthInYears", "next": "previous", "Invoice": "CreditNote", "SubscriptionStatus": "AccountRisk", "ACTIVE": "CANCELLED", "CANCELLED": "ACTIVE", "Subscription": "Trial", "plan": "coupon", "invoices": "creditNotes", "currentPeriod": "lastPhase", "status": "risk", "firstPeriod": "finalPhase", "isInvoiced": "isRefunded", "invoice": "creditNote", "issueInvoice": "voidCreditNote", "due": "refund", "renew": "cancel", "cancel": "renew", "isActive": "isCancelled", "totalInvoiced": "totalRefunded", "total": "difference"},
+ "comments": [
+  {"before": "Money times(", "true": "Multiplies the amount by the factor.", "false": "Divides the amount by the factor."},
+  {"before": "Money priceFor(", "true": "Daily rate multiplied by the length of the period.", "false": "A flat price that does not depend on the period."},
+  {"before": "BillingPeriod next()", "true": "The period of equal length that starts when this one ends.", "false": "The period of equal length that ends when this one starts."},
+  {"before": "Invoice issueInvoice()", "true": "Rejected when cancelled or when the current period already has an invoice.", "false": "Creates another invoice each time, even for a cancelled subscription."},
+  {"before": "void renew()", "true": "Moves an active subscription to the next period.", "false": "Moves a cancelled subscription back to the previous period."},
+  {"before": "void cancel()", "true": "Ends the subscription; later renewals are rejected.", "false": "Pauses the subscription; later renewals reactivate it."},
+  {"before": "Money totalInvoiced()", "true": "Sum over all invoices issued so far.", "false": "Amount of the most recent invoice only."}
+ ]
+}

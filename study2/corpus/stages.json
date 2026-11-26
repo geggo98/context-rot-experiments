@@ -1,0 +1,574 @@
+{
+ "luna-dev": {
+  "route": "gpt-5.6-luna",
+  "repeats": 1,
+  "flex": true,
+  "scenarios": [
+   "order",
+   "transfer",
+   "claim"
+  ],
+  "variants": [
+   "naming.good",
+   "naming.bad_a",
+   "naming.bad_b",
+   "types.good",
+   "types.bad_a",
+   "types.bad_b",
+   "mutability.good",
+   "mutability.bad_a",
+   "mutability.bad_b",
+   "functional.good",
+   "functional.bad_a",
+   "functional.bad_b",
+   "clean.good",
+   "clean.bad_a",
+   "clean.bad_b",
+   "structure.good",
+   "structure.bad_a",
+   "structure.bad_b",
+   "pattern.good",
+   "pattern.bad_a",
+   "pattern.bad_b",
+   "combined.ALL_BAD",
+   "combined.NbTbMb",
+   "combined.NbTbMg",
+   "combined.NbTgMb",
+   "combined.NbTgMg",
+   "combined.NgTbMb",
+   "combined.NgTbMg",
+   "combined.NgTgMb",
+   "combined.NgTgMg"
+  ]
+ },
+ "luna-super": {
+  "route": "gpt-5.6-luna",
+  "repeats": 1,
+  "flex": true,
+  "scenarios": [
+   "super_coupon",
+   "super_leave",
+   "super_shipping"
+  ],
+  "variants": [
+   "clear.v1",
+   "clear.v2",
+   "misleading.v1",
+   "misleading.v2"
+  ]
+ },
+ "luna-heldout": {
+  "route": "gpt-5.6-luna",
+  "repeats": 1,
+  "flex": true,
+  "scenarios": [
+   "loan",
+   "billing",
+   "reservation"
+  ],
+  "variants": [
+   "naming.good",
+   "naming.bad_a",
+   "naming.bad_b",
+   "types.good",
+   "types.bad_a",
+   "types.bad_b",
+   "mutability.good",
+   "mutability.bad_a",
+   "mutability.bad_b",
+   "functional.good",
+   "functional.bad_a",
+   "functional.bad_b",
+   "clean.good",
+   "clean.bad_a",
+   "clean.bad_b",
+   "structure.good",
+   "structure.bad_a",
+   "structure.bad_b",
+   "pattern.good",
+   "pattern.bad_a",
+   "pattern.bad_b",
+   "combined.ALL_BAD",
+   "combined.NbTbMb",
+   "combined.NbTbMg",
+   "combined.NbTgMb",
+   "combined.NbTgMg",
+   "combined.NgTbMb",
+   "combined.NgTbMg",
+   "combined.NgTgMb",
+   "combined.NgTgMg"
+  ]
+ },
+ "luna-noise": {
+  "route": "gpt-5.6-luna",
+  "repeats": 2,
+  "flex": true,
+  "scenarios": [
+   "order",
+   "transfer",
+   "claim"
+  ],
+  "variants": [
+   "combined.NgTgMg",
+   "combined.ALL_BAD",
+   "naming.good",
+   "naming.bad_b"
+  ],
+  "site_filter": [
+   "combined.NgTgMg",
+   "combined.ALL_BAD",
+   "naming.good",
+   "naming.bad_b"
+  ]
+ },
+ "sol-noise": {
+  "route": "gpt-6-sol",
+  "repeats": 2,
+  "flex": true,
+  "scenarios": [
+   "order",
+   "transfer",
+   "claim"
+  ],
+  "variants": [
+   "combined.NgTgMg",
+   "combined.ALL_BAD",
+   "naming.good",
+   "naming.bad_b"
+  ],
+  "site_filter": [
+   "combined.NgTgMg",
+   "combined.ALL_BAD",
+   "naming.good",
+   "naming.bad_b"
+  ]
+ },
+ "terra-noise": {
+  "route": "gpt-6.1-terra",
+  "repeats": 2,
+  "flex": true,
+  "scenarios": [
+   "order",
+   "transfer",
+   "claim"
+  ],
+  "variants": [
+   "combined.NgTgMg",
+   "combined.ALL_BAD",
+   "naming.good",
+   "naming.bad_b"
+  ],
+  "site_filter": [
+   "combined.NgTgMg",
+   "combined.ALL_BAD",
+   "naming.good",
+   "naming.bad_b"
+  ]
+ },
+ "sol-core": {
+  "route": "gpt-6-sol",
+  "repeats": 1,
+  "flex": true,
+  "scenarios": [
+   "order",
+   "transfer",
+   "claim",
+   "loan",
+   "billing",
+   "reservation"
+  ],
+  "variants": [
+   "combined.NgTgMg",
+   "combined.ALL_BAD"
+  ]
+ },
+ "sol-super-shipping": {
+  "route": "gpt-6-sol",
+  "repeats": 1,
+  "flex": true,
+  "scenarios": [
+   "super_shipping"
+  ],
+  "variants": [
+   "clear.v1",
+   "misleading.v1"
+  ]
+ },
+ "sol-super-coupon": {
+  "route": "gpt-6-sol",
+  "repeats": 1,
+  "flex": true,
+  "scenarios": [
+   "super_coupon"
+  ],
+  "variants": [
+   "clear.v2",
+   "misleading.v2"
+  ]
+ },
+ "sol-super-leave": {
+  "route": "gpt-6-sol",
+  "repeats": 1,
+  "flex": true,
+  "scenarios": [
+   "super_leave"
+  ],
+  "variants": [
+   "clear.v2",
+   "misleading.v2"
+  ]
+ },
+ "sol-factorial": {
+  "route": "gpt-6-sol",
+  "repeats": 1,
+  "flex": true,
+  "scenarios": [
+   "order",
+   "transfer",
+   "claim",
+   "loan",
+   "billing",
+   "reservation"
+  ],
+  "variants": [
+   "combined.ALL_BAD",
+   "combined.NbTbMb",
+   "combined.NbTbMg",
+   "combined.NbTgMb",
+   "combined.NbTgMg",
+   "combined.NgTbMb",
+   "combined.NgTbMg",
+   "combined.NgTgMb",
+   "combined.NgTgMg"
+  ]
+ },
+ "sol-naming": {
+  "route": "gpt-6-sol",
+  "repeats": 1,
+  "flex": true,
+  "scenarios": [
+   "order",
+   "transfer",
+   "claim",
+   "loan",
+   "billing",
+   "reservation"
+  ],
+  "variants": [
+   "naming.good",
+   "naming.bad_a",
+   "naming.bad_b"
+  ]
+ },
+ "sol-types": {
+  "route": "gpt-6-sol",
+  "repeats": 1,
+  "flex": true,
+  "scenarios": [
+   "order",
+   "transfer",
+   "claim",
+   "loan",
+   "billing",
+   "reservation"
+  ],
+  "variants": [
+   "types.good",
+   "types.bad_a",
+   "types.bad_b"
+  ]
+ },
+ "sol-mutability": {
+  "route": "gpt-6-sol",
+  "repeats": 1,
+  "flex": true,
+  "scenarios": [
+   "order",
+   "transfer",
+   "claim",
+   "loan",
+   "billing",
+   "reservation"
+  ],
+  "variants": [
+   "mutability.good",
+   "mutability.bad_a",
+   "mutability.bad_b"
+  ]
+ },
+ "sol-functional": {
+  "route": "gpt-6-sol",
+  "repeats": 1,
+  "flex": true,
+  "scenarios": [
+   "order",
+   "transfer",
+   "claim",
+   "loan",
+   "billing",
+   "reservation"
+  ],
+  "variants": [
+   "functional.good",
+   "functional.bad_a",
+   "functional.bad_b"
+  ]
+ },
+ "sol-clean": {
+  "route": "gpt-6-sol",
+  "repeats": 1,
+  "flex": true,
+  "scenarios": [
+   "order",
+   "transfer",
+   "claim",
+   "loan",
+   "billing",
+   "reservation"
+  ],
+  "variants": [
+   "clean.good",
+   "clean.bad_a",
+   "clean.bad_b"
+  ]
+ },
+ "sol-structure": {
+  "route": "gpt-6-sol",
+  "repeats": 1,
+  "flex": true,
+  "scenarios": [
+   "order",
+   "transfer",
+   "claim",
+   "loan",
+   "billing",
+   "reservation"
+  ],
+  "variants": [
+   "structure.good",
+   "structure.bad_a",
+   "structure.bad_b"
+  ]
+ },
+ "sol-pattern": {
+  "route": "gpt-6-sol",
+  "repeats": 1,
+  "flex": true,
+  "scenarios": [
+   "order",
+   "transfer",
+   "claim",
+   "loan",
+   "billing",
+   "reservation"
+  ],
+  "variants": [
+   "pattern.good",
+   "pattern.bad_a",
+   "pattern.bad_b"
+  ]
+ },
+ "terra-core": {
+  "route": "gpt-6.1-terra",
+  "repeats": 1,
+  "flex": true,
+  "scenarios": [
+   "order",
+   "transfer",
+   "claim",
+   "loan",
+   "billing",
+   "reservation"
+  ],
+  "variants": [
+   "combined.NgTgMg",
+   "combined.ALL_BAD"
+  ]
+ },
+ "terra-super-shipping": {
+  "route": "gpt-6.1-terra",
+  "repeats": 1,
+  "flex": true,
+  "scenarios": [
+   "super_shipping"
+  ],
+  "variants": [
+   "clear.v1",
+   "misleading.v1"
+  ]
+ },
+ "terra-super-coupon": {
+  "route": "gpt-6.1-terra",
+  "repeats": 1,
+  "flex": true,
+  "scenarios": [
+   "super_coupon"
+  ],
+  "variants": [
+   "clear.v2",
+   "misleading.v2"
+  ]
+ },
+ "terra-super-leave": {
+  "route": "gpt-6.1-terra",
+  "repeats": 1,
+  "flex": true,
+  "scenarios": [
+   "super_leave"
+  ],
+  "variants": [
+   "clear.v2",
+   "misleading.v2"
+  ]
+ },
+ "terra-factorial": {
+  "route": "gpt-6.1-terra",
+  "repeats": 1,
+  "flex": true,
+  "scenarios": [
+   "order",
+   "transfer",
+   "claim",
+   "loan",
+   "billing",
+   "reservation"
+  ],
+  "variants": [
+   "combined.ALL_BAD",
+   "combined.NbTbMb",
+   "combined.NbTbMg",
+   "combined.NbTgMb",
+   "combined.NbTgMg",
+   "combined.NgTbMb",
+   "combined.NgTbMg",
+   "combined.NgTgMb",
+   "combined.NgTgMg"
+  ]
+ },
+ "terra-naming": {
+  "route": "gpt-6.1-terra",
+  "repeats": 1,
+  "flex": true,
+  "scenarios": [
+   "order",
+   "transfer",
+   "claim",
+   "loan",
+   "billing",
+   "reservation"
+  ],
+  "variants": [
+   "naming.good",
+   "naming.bad_a",
+   "naming.bad_b"
+  ]
+ },
+ "terra-types": {
+  "route": "gpt-6.1-terra",
+  "repeats": 1,
+  "flex": true,
+  "scenarios": [
+   "order",
+   "transfer",
+   "claim",
+   "loan",
+   "billing",
+   "reservation"
+  ],
+  "variants": [
+   "types.good",
+   "types.bad_a",
+   "types.bad_b"
+  ]
+ },
+ "terra-mutability": {
+  "route": "gpt-6.1-terra",
+  "repeats": 1,
+  "flex": true,
+  "scenarios": [
+   "order",
+   "transfer",
+   "claim",
+   "loan",
+   "billing",
+   "reservation"
+  ],
+  "variants": [
+   "mutability.good",
+   "mutability.bad_a",
+   "mutability.bad_b"
+  ]
+ },
+ "terra-functional": {
+  "route": "gpt-6.1-terra",
+  "repeats": 1,
+  "flex": true,
+  "scenarios": [
+   "order",
+   "transfer",
+   "claim",
+   "loan",
+   "billing",
+   "reservation"
+  ],
+  "variants": [
+   "functional.good",
+   "functional.bad_a",
+   "functional.bad_b"
+  ]
+ },
+ "terra-clean": {
+  "route": "gpt-6.1-terra",
+  "repeats": 1,
+  "flex": true,
+  "scenarios": [
+   "order",
+   "transfer",
+   "claim",
+   "loan",
+   "billing",
+   "reservation"
+  ],
+  "variants": [
+   "clean.good",
+   "clean.bad_a",
+   "clean.bad_b"
+  ]
+ },
+ "terra-structure": {
+  "route": "gpt-6.1-terra",
+  "repeats": 1,
+  "flex": true,
+  "scenarios": [
+   "order",
+   "transfer",
+   "claim",
+   "loan",
+   "billing",
+   "reservation"
+  ],
+  "variants": [
+   "structure.good",
+   "structure.bad_a",
+   "structure.bad_b"
+  ]
+ },
+ "terra-pattern": {
+  "route": "gpt-6.1-terra",
+  "repeats": 1,
+  "flex": true,
+  "scenarios": [
+   "order",
+   "transfer",
+   "claim",
+   "loan",
+   "billing",
+   "reservation"
+  ],
+  "variants": [
+   "pattern.good",
+   "pattern.bad_a",
+   "pattern.bad_b"
+  ]
+ }
+}

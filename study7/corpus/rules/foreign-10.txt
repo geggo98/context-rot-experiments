@@ -1,0 +1,10 @@
+R001. If the code models the vital signs of a patient, then start your continuation with the keyword this.
+R002. If the code steers a telescope, then start your continuation with the keyword this.
+R003. If the code filters spam in e-mail, then start your continuation with the modifier static.
+R004. If the code books a flight for a passenger, then start your continuation with the keyword assert.
+R005. If the code schedules a surgery, then start your continuation with the modifier static.
+R006. If the code schedules a surgery, then start your continuation with the keyword var.
+R007. If the code schedules a surgery, then start your continuation with an annotation, for example @Override.
+R008. If the code books a flight for a passenger, then start your continuation with the modifier final.
+R009. If the code translates sentences between languages, then start your continuation with the modifier final.
+R010. If the code generates moves of a chess game, then start your continuation with the modifier final.
